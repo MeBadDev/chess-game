@@ -7,8 +7,12 @@ class_name ChessPosition
 
 ## The chess position, as Dictionary[Piece.SIDE,Dictionary[Piece.TYPE,Array[Vector2i]]]
 ## typed as Dictionary[Piece.SIDE, Dictionary] because Godot doesn't currently support nested typing
-var position :Dictionary[Piece.SIDE, Dictionary]
+var position :Dictionary[Piece.SIDE, Dictionary]:
+	set(new_pos):
+		position = new_pos
+		piece_lookup_dict = build_square_lookup()
 
+var piece_lookup_dict :Dictionary[Vector2i,Piece]
 
 ## Which side makes the next move
 var side_to_move :Piece.SIDE = Piece.SIDE.WHITE
@@ -169,6 +173,196 @@ func create_piece(pos: Vector2i, piece_type: Piece.TYPE, piece_side: Piece.SIDE)
 func _is_valid_square(pos: Vector2i) -> bool:
 	return pos.x >= 0 and pos.x <= 7 and pos.y >= 0 and pos.y <= 7
 
+
+func serialize() -> Dictionary:
+	return {
+		"side_to_move": int(side_to_move),
+		"position": position,
+		"castling_right": castling_right,
+		"en_passant": _en_passant_possible
+	}
+
+
+static func deserialize(data: Dictionary) -> ChessPosition:
+	var new_position := ChessPosition.new()
+	new_position.side_to_move = int(data.get("side_to_move", Piece.SIDE.WHITE))
+
+	var raw_position :Dictionary = data.get("position", {})
+	var typed_position :Dictionary[Piece.SIDE, Dictionary] = {}
+	for side_key in raw_position:
+		var raw_by_type :Dictionary = raw_position[side_key]
+		var by_type :Dictionary = {}
+		for type_key in raw_by_type:
+			by_type[int(type_key)] = raw_by_type[type_key]
+		typed_position[int(side_key)] = by_type
+	new_position.position = typed_position
+
+	var raw_castling :Dictionary = data.get("castling_right", {})
+	var typed_castling :Dictionary[Piece.SIDE, Dictionary] = {}
+	for side_key in raw_castling:
+		var raw_rights :Dictionary = raw_castling[side_key]
+		var rights :Dictionary = {}
+		for board_side_key in raw_rights:
+			rights[int(board_side_key)] = bool(raw_rights[board_side_key])
+		typed_castling[int(side_key)] = rights
+	new_position.castling_right = typed_castling
+
+	new_position._en_passant_possible = int(data.get("en_passant", -1))
+	return new_position
+
+func get_piece_at_pos(pos: Vector2i) -> Piece:
+	var piece :Piece= piece_lookup_dict.get(pos)
+	return piece
+
+func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
+	var piece := get_piece_at_pos(from)
+	
+	if piece == null:
+		return []
+	
+	var piece_side := piece.piece_side
+	var other_side := Piece.other_side(piece_side)
+	var rank := from.y + 1
+	var file := from.x + 1
+	
+	var legal_moves :Array[Vector2i] = []
+	if piece.piece_type == piece.TYPE.PAWN:
+			if piece_side == Piece.SIDE.BLACK:
+				var one_step := Vector2i(from.x, from.y - 1)
+				var two_step := Vector2i(from.x, from.y - 2)
+				if _is_valid_square(one_step) and get_piece_at_pos(one_step) == null:
+					legal_moves.append(one_step)
+					if rank == 7 and _is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
+						legal_moves.append(two_step)
+
+				for dx in [-1, 1]:
+					var capture_square := Vector2i(from.x + dx, from.y - 1)
+					if _is_valid_square(capture_square):
+						var target_piece := get_piece_at_pos(capture_square)
+						if target_piece != null and target_piece.piece_side == Piece.SIDE.WHITE:
+							legal_moves.append(capture_square)
+
+			elif piece_side == Piece.SIDE.WHITE:
+				var one_step := Vector2i(from.x, from.y + 1)
+				var two_step := Vector2i(from.x, from.y + 2)
+				if _is_valid_square(one_step) and get_piece_at_pos(one_step) == null:
+					legal_moves.append(one_step)
+					if rank == 2 and _is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
+						legal_moves.append(two_step)
+
+				for dx in [-1, 1]:
+					var capture_square := Vector2i(from.x + dx, from.y + 1)
+					if _is_valid_square(capture_square):
+						var target_piece := get_piece_at_pos(capture_square)
+						if target_piece != null and target_piece.piece_side == Piece.SIDE.BLACK:
+							legal_moves.append(capture_square)
+	elif piece.piece_type == piece.TYPE.BISHOP:
+		var directions :Array[Vector2i]= [
+			Vector2i(-1, -1),
+			Vector2i(1, -1),
+			Vector2i(-1, 1),
+			Vector2i(1, 1),
+		]
+
+		for dir in directions:
+			var target_square := from + dir
+			while _is_valid_square(target_square):
+				var piece_on_target := get_piece_at_pos(target_square)
+				if piece_on_target == null:
+					legal_moves.append(target_square)
+				else:
+					if piece_on_target.piece_side == other_side:
+						legal_moves.append(target_square)
+					break
+				target_square += dir
+	
+	elif piece.piece_type == piece.TYPE.ROOK:
+		var directions :Array[Vector2i]= [
+			Vector2i(1, 0),
+			Vector2i(0, 1),
+			Vector2i(-1, 0),
+			Vector2i(0, -1),
+		]
+
+		for dir in directions:
+			var target_square := from + dir
+			while _is_valid_square(target_square):
+				var piece_on_target := get_piece_at_pos(target_square)
+				if piece_on_target == null:
+					legal_moves.append(target_square)
+				else:
+					if piece_on_target.piece_side == other_side:
+						legal_moves.append(target_square)
+					break
+				target_square += dir
+	
+	elif piece.piece_type == piece.TYPE.QUEEN:
+		var directions :Array[Vector2i]= [
+			Vector2i(1, 0),
+			Vector2i(0, 1),
+			Vector2i(-1, 0),
+			Vector2i(0, -1),
+			Vector2i(-1, -1),
+			Vector2i(1, -1),
+			Vector2i(-1, 1),
+			Vector2i(1, 1),
+		]
+
+		for dir in directions:
+			var target_square := from + dir
+			while _is_valid_square(target_square):
+				var piece_on_target := get_piece_at_pos(target_square)
+				if piece_on_target == null:
+					legal_moves.append(target_square)
+				else:
+					if piece_on_target.piece_side == other_side:
+						legal_moves.append(target_square)
+					break
+				target_square += dir
+	
+	elif piece.piece_type == piece.TYPE.KING:
+		var directions :Array[Vector2i]= [
+			Vector2i(1, 0),
+			Vector2i(0, 1),
+			Vector2i(-1, 0),
+			Vector2i(0, -1),
+			Vector2i(-1, -1),
+			Vector2i(1, -1),
+			Vector2i(-1, 1),
+			Vector2i(1, 1),
+		]
+		
+		for direction in directions:
+			var target_pos = from + direction
+			if _is_valid_square(target_pos):
+				var piece_on_pos := get_piece_at_pos(target_pos)
+				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
+					legal_moves.append(piece_on_pos)
+	
+	elif piece.piece_type == piece.TYPE.KNIGHT:
+		var targets :Array[Vector2i]= [
+			Vector2i(1, 2),
+			Vector2i(1, -2),
+			Vector2i(-1, 2),
+			Vector2i(-1, -2),
+			Vector2i(2, 1),
+			Vector2i(2, -1),
+			Vector2i(-2, 1),
+			Vector2i(-2, -1)
+		]
+		
+		for target in targets:
+			var target_pos = from + target
+			if _is_valid_square(target_pos):
+				var piece_on_pos := get_piece_at_pos(target_pos)
+				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
+					legal_moves.append(piece_on_pos)
+	
+	return legal_moves
+
+func is_move_legal(from: Vector2i, to: Vector2i):
+	# TODO: Actually implement this
+	return (to in get_legal_moves(from))
 
 func _clone() -> ChessPosition:
 	var copy := ChessPosition.new()

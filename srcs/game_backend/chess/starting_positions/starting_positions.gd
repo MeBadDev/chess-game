@@ -3,7 +3,8 @@
 extends ChessPosition
 class_name OpeningPosition
 
-@export var name := "Standard Opening Position"
+
+@export var name := "Standard Position"
 @export var description := "The ancient position that every chess nerd knows and loves!"
 
 

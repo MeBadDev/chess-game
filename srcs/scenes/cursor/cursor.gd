@@ -12,6 +12,7 @@ const cursor_texture :Dictionary[Input.CursorShape, Texture2D] = {
 	Input.CursorShape.CURSOR_DRAG: preload("res://srcs/textures/cursor/kenney_cursor-pack/Vector/Outline/hand_open.svg"),
 	Input.CursorShape.CURSOR_CAN_DROP: preload("res://srcs/textures/cursor/kenney_cursor-pack/Vector/Outline/hand_closed.svg"),
 	Input.CursorShape.CURSOR_BUSY: preload("res://srcs/textures/cursor/kenney_cursor-pack/Vector/Outline/busy_circle.svg"),
+	Input.CursorShape.CURSOR_POINTING_HAND: preload("res://srcs/textures/cursor/kenney_cursor-pack/Vector/Outline/hand_point.svg")
 }
 
 func _ready() -> void:

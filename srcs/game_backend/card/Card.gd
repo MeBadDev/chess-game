@@ -3,6 +3,11 @@
 extends Resource
 class_name Card
 
+@export var type_id :StringName = &"card":
+	set(new_id):
+		type_id = new_id
+		emit_changed()
+
 @export var front_graphics :Texture2D = preload("res://srcs/textures/card/prototype_front.png"):
 	set(new):
 		front_graphics = new

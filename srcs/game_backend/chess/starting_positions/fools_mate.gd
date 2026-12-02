@@ -3,6 +3,8 @@
 extends OpeningPosition
 
 class_name FoolsMate
+
+
 func _init() -> void:
 	name = "Fool's Mate"
 	description = "how not to play chess"

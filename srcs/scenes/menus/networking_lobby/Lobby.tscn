@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bf8jg03ks2gfu"]
+
+[ext_resource type="Script" uid="uid://fttklg5a6jn5" path="res://srcs/scenes/menus/networking_lobby/lobby.gd" id="1_lobby"]
+
+[node name="Lobby" type="Control" unique_id=275506514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1824638138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20930621, 0.25760075, 0.31650198, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=619565532]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -241.0
+offset_right = 243.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=1967291052]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=313192229]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "LOBBY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoomNameLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1313526455]
+layout_mode = 2
+text = "Room"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1325889132]
+layout_mode = 2
+
+[node name="PlayersLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1626336168]
+layout_mode = 2
+text = "Players:"
+
+[node name="PlayerList" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=537341297]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator2" type="HSeparator" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=288532613]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1836776899]
+layout_mode = 2
+
+[node name="LeaveButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=518581178]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Leave"
+
+[node name="StartButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1203469883]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start"

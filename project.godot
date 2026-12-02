@@ -11,14 +11,13 @@ config_version=5
 [application]
 
 config/name="chess-game"
-run/main_scene="uid://yj21jue76ce5"
+run/main_scene="uid://cdmjj4ibvx0ln"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Cursor="*uid://dyx4rwcrwxbfj"
-Game="*uid://obxolxepxb2q"
 Networking="*uid://cy6cnvj7a3odd"
 
 [display]

@@ -3,6 +3,8 @@
 extends OpeningPosition
 
 class_name SicilianNajdorf
+
+
 func _init() -> void:
 	name = "Sicilian Defense: Najdorf Variation"
 	description = "wow najdorf sicilian i feel like a grandmaster just watching this"

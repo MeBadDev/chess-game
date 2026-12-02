@@ -1,14 +1,24 @@
 [gd_scene format=3 uid="uid://yj21jue76ce5"]
 
-[ext_resource type="Script" uid="uid://dwyle6akqf8h" path="res://srcs/scenes/board/board.gd" id="1_awes0"]
-[ext_resource type="Script" uid="uid://b51t7tymwmc37" path="res://srcs/game_backend/chess/starting_positions/four_knights_italian_game.gd" id="2_wskiv"]
+[ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="1_y4m6f"]
+[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="2_wskiv"]
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="3_wskiv"]
+[ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="4_jpwqy"]
+[ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/board/useless_tip_box.gd" id="6_b2suf"]
+[ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/board/game_controller.gd" id="6_ctrl"]
 
-[sub_resource type="Resource" id="Resource_wskiv"]
+[sub_resource type="Resource" id="Resource_y4m6f"]
 script = ExtResource("2_wskiv")
-name = "Four Knights Game: Italian Variation"
-description = "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"
-metadata/_custom_type_script = "uid://b51t7tymwmc37"
+name = "Standard Opening Position"
+metadata/_custom_type_script = "uid://dh7y6vvohote"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_37y46"]
+shader = ExtResource("4_jpwqy")
+shader_parameter/blur_amount = 2.8110001335225
+shader_parameter/tint_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37y46"]
+bg_color = Color(0.17550641, 0.36448157, 0.4257892, 1)
 
 [node name="Game" type="Control" unique_id=1540590080]
 layout_mode = 3
@@ -17,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("6_ctrl")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1002838186]
 layout_mode = 1
@@ -25,40 +36,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 
-[node name="Board" type="Control" parent="." unique_id=734829977]
-custom_minimum_size = Vector2(512, 512)
+[node name="Board" parent="." unique_id=2076508139 instance=ExtResource("1_y4m6f")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -260.0
-offset_right = 256.0
-offset_bottom = 252.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_awes0")
-square_size = 64
-dark_square_color = Color(0.54901963, 0.7882353, 0.21176471, 1)
-light_square_color = Color(1, 0.9490196, 0.83137256, 1)
-opening_position = SubResource("Resource_wskiv")
+opening_position = SubResource("Resource_y4m6f")
 
-[node name="Background" type="GridContainer" parent="Board" unique_id=1976662061]
-layout_mode = 1
+[node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("3_wskiv")]
+
+[node name="BlackSelectOpenings" type="CanvasLayer" parent="." unique_id=1650223454]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="BlackSelectOpenings" unique_id=1418593039]
+material = SubResource("ShaderMaterial_37y46")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-columns = 8
 
-[node name="Pieces" type="Control" parent="Board" unique_id=1770059278]
+[node name="MarginContainer" type="MarginContainer" parent="BlackSelectOpenings/ColorRect" unique_id=150192482]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,5 +64,99 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
 
-[node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("3_wskiv")]
+[node name="VBoxContainer" type="VBoxContainer" parent="BlackSelectOpenings/ColorRect/MarginContainer" unique_id=9874657]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=990283906]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You're Playing as Black!"
+horizontal_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=489538450]
+layout_mode = 2
+bbcode_enabled = true
+text = "Choose one of these [i]totally[/i] randomly selected, completely fair positions :)"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=526056821]
+custom_minimum_size = Vector2(0, 62.245)
+layout_mode = 2
+
+[node name="OpeningDisplayContainer" type="HBoxContainer" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=337351841]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="WhiteSelectOpenings" type="CanvasLayer" parent="." unique_id=144714968]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="WhiteSelectOpenings" unique_id=545570198]
+material = SubResource("ShaderMaterial_37y46")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="WhiteSelectOpenings/ColorRect" unique_id=1612620230]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -184.5
+offset_right = 184.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer" unique_id=1572905494]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=1954911263]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You're Playing as White!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=464678844]
+layout_mode = 2
+text = "Waiting for Black to select the starting position. In the meantime here's
+some random tips to keep you entertained"
+horizontal_alignment = 1
+
+[node name="UselessTipBox" type="PanelContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=2116704549]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_37y46")
+script = ExtResource("6_b2suf")
+
+[node name="MarginContainer" type="MarginContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox" unique_id=863635878]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox/MarginContainer" unique_id=954072841]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox/MarginContainer/VBoxContainer" unique_id=461363932]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Did you know?"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox/MarginContainer/VBoxContainer" unique_id=571775118]
+layout_mode = 2
+text = "Despite popular beliefs, En Passant isn't a forced move!"
+horizontal_alignment = 1

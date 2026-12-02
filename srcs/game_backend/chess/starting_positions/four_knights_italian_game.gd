@@ -3,6 +3,8 @@
 extends OpeningPosition
 
 class_name FourKnightsGame
+
+
 func _init() -> void:
 	name = "Four Knights Game: Italian Variation"
 	description = "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"

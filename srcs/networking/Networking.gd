@@ -10,7 +10,21 @@ var websocket_url := "ws://localhost"
 
 var player_profile := Profile.new()
 
+var current_room :Room
+var current_room_id := -1
+
 signal _client_initialized
+signal room_list_received(room_list: Array)
+signal joined_room(room: Room)
+signal room_updated(room: Room)
+signal kicked_from_room
+signal game_start
+
+signal game_started(side: int, phase: int, state: Dictionary)
+signal game_opening_choice(openings: Array)
+signal game_state_updated(state: Dictionary, event: StringName, event_data: Dictionary)
+signal game_error(code: StringName, message: String)
+signal game_ended(progress: int, state: Dictionary)
 
 
 func state_ready():
@@ -29,7 +43,7 @@ func _start_server():
 	add_child(server)
 	server.start(PORT)
 	
-	var plugins :Array[ServerPlugin]= [PlayerProfilePlugin.new(), RoomsPlugin.new()]
+	var plugins :Array[ServerPlugin]= [PlayerProfilePlugin.new(), RoomsPlugin.new(), GamePlugin.new()]
 	
 	for plugin in plugins:
 		server.register_plugin(plugin)
@@ -45,6 +59,8 @@ func _ready():
 
 		_client_initialized.emit()
 		Networking.client.register_channel("profile").connect(_profile_channel)
+		Networking.client.register_channel("room").connect(_room_channel)
+		Networking.client.register_channel("game").connect(_game_channel)
 		
 		await client.connected
 
@@ -55,3 +71,63 @@ func _profile_channel(data: Dictionary):
 	
 	if action == "update":
 		player_profile = Profile.deserialize(data.get("profile"))
+
+func _room_channel(data: Dictionary) -> void:
+	var action :String = data.get("action", "")
+	
+	match action:
+		"list":
+			room_list_received.emit(data.get("list", []))
+		"ack":
+			if data.get("accepted", false):
+				current_room = Room.deserialize(data.get("room", {}))
+				current_room_id = current_room.id
+				joined_room.emit(current_room)
+		"update":
+			current_room = Room.deserialize(data.get("room", {}))
+			current_room_id = current_room.id
+			room_updated.emit(current_room)
+		"kicked":
+			current_room = null
+			current_room_id = -1
+			kicked_from_room.emit()
+		"start":
+			game_start.emit()
+
+
+func _game_channel(data: Dictionary) -> void:
+	var action := StringName(data.get("action", &""))
+	
+	match action:
+		&"started":
+			game_started.emit(
+				int(data.get("side", Piece.SIDE.WHITE)),
+				int(data.get("phase", 0)),
+				data.get("state", {})
+			)
+		&"opening_choice":
+			game_opening_choice.emit(data.get("openings", []))
+		&"state":
+			game_state_updated.emit(
+				data.get("state", {}),
+				StringName(data.get("event", &"")),
+				data.get("event_data", {})
+			)
+		&"error":
+			game_error.emit(
+				StringName(data.get("code", &"")),
+				str(data.get("message", ""))
+			)
+		&"ended":
+			game_ended.emit(
+				int(data.get("progress", 0)),
+				data.get("state", {})
+			)
+
+
+func send_game_action(action: StringName, payload: Dictionary = {}) -> void:
+	if client == null:
+		return
+	var data := payload.duplicate()
+	data["action"] = action
+	client.send_message(Packet.create(&"game", data))

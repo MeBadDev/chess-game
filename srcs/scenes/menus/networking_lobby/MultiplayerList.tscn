@@ -49,10 +49,6 @@ text = "ROOM LIST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RefreshRoomButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1173618548]
-layout_mode = 2
-text = "Refresh"
-
 [node name="ScrollContainer" type="ScrollContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=658241661]
 layout_mode = 2
 size_flags_vertical = 3
@@ -108,6 +104,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "My Awesome Room! "
 max_length = 15
+
+[node name="HostSideOption" type="OptionButton" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1884926732]
+layout_mode = 2
 
 [node name="CreateRoom" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=268835957]
 layout_mode = 2

@@ -63,7 +63,6 @@ func _ready() -> void:
 	mouse_exited.connect(func(): is_mouse_hovering = false)
 
 func _update():
-	
 	if not texture_rect:
 		return
 	size = Vector2.ONE * piece_size

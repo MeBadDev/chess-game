@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cl0x6atnyp6pj"]
+
+[ext_resource type="Script" uid="uid://clnt2jjcwnah8" path="res://srcs/scenes/board/opening_display.gd" id="1_f3si1"]
+[ext_resource type="Script" uid="uid://b51t7tymwmc37" path="res://srcs/game_backend/chess/starting_positions/four_knights_italian_game.gd" id="2_4lp7y"]
+[ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="2_f3si1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2suf"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="Resource" id="Resource_4lp7y"]
+script = ExtResource("2_4lp7y")
+name = "Four Knights Game: Italian Variation"
+description = "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"
+metadata/_custom_type_script = "uid://b51t7tymwmc37"
+
+[node name="OpeningDisplay" type="PanelContainer" unique_id=88317354]
+offset_right = 208.0
+offset_bottom = 376.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b2suf")
+script = ExtResource("1_f3si1")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1986221282]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="OpeningDispalyer" type="VBoxContainer" parent="MarginContainer" unique_id=2007336115]
+layout_mode = 2
+
+[node name="OpeningName" type="Label" parent="MarginContainer/OpeningDispalyer" unique_id=1465684044]
+custom_minimum_size = Vector2(192, 0)
+custom_maximum_size = Vector2(192, -1)
+layout_mode = 2
+text = "Four Knights Game: Italian Variation"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Board" parent="MarginContainer/OpeningDispalyer" unique_id=2076508139 instance=ExtResource("2_f3si1")]
+custom_minimum_size = Vector2(192, 192)
+custom_maximum_size = Vector2(192, 192)
+layout_mode = 2
+mouse_filter = 2
+square_size = 24
+opening_position = SubResource("Resource_4lp7y")
+disable_child_input = true
+disable_self_input = true
+
+[node name="OpeningDescription" type="Label" parent="MarginContainer/OpeningDispalyer" unique_id=372250436]
+custom_minimum_size = Vector2(192, 0)
+custom_maximum_size = Vector2(192, -1)
+layout_mode = 2
+size_flags_vertical = 6
+text = "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"
+horizontal_alignment = 1
+autowrap_mode = 3

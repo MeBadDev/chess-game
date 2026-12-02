@@ -30,7 +30,6 @@ const VALUE :Dictionary[TYPE, int] = {
 	TYPE.QUEEN: 9
 }
 
-
 @export var piece_type: TYPE:
 	set(new_type):
 		piece_type = new_type
@@ -41,6 +40,8 @@ const VALUE :Dictionary[TYPE, int] = {
 		piece_side = new_side
 		changed.emit()
 
+static func other_side(side: Piece.SIDE) -> Piece.SIDE:
+	return Piece.SIDE.BLACK if side == Piece.SIDE.WHITE else Piece.SIDE.WHITE
 
 static func create(type: TYPE, side: SIDE) -> Piece:
 	var new_piece := Piece.new()
