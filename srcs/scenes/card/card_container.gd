@@ -14,13 +14,13 @@ func _ready() -> void:
 	input_blocker.visible = is_visible
 
 
-func render_hand(entries: Array) -> void:
+func render_hand(entries: Array[Dictionary]) -> void:
 	for child in hbox.get_children():
 		child.queue_free()
 	
 	for entry: Dictionary in entries:
 		var type_id := StringName(entry.get("type", &""))
-		var card_definition := CardCatalog.get_card(type_id)
+		var card_definition := CardCatalog.get_effect_card(type_id)
 		if card_definition == null:
 			continue
 		

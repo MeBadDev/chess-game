@@ -68,7 +68,7 @@ func start_game(room: Room) -> bool:
 	state.current_side = Piece.SIDE.WHITE
 	state.current_progress = GameProgress.PROGRESS.CONTINUE
 
-	for type_id: StringName in CardCatalog.build_default_deck():
+	for type_id: StringName in CardCatalog.default_deck():
 		state.add_card_to_deck(type_id)
 	state.deck.shuffle()
 	state.draw(Piece.SIDE.WHITE, 3)
@@ -403,6 +403,7 @@ func _handle_surrender(peer_id: int) -> void:
 
 
 func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
+	session.state.moves_passed += 1
 	var next_progress := session.state.end_condition.check(session.state) if session.state.end_condition else GameProgress.PROGRESS.CONTINUE
 	session.state.current_progress = next_progress
 

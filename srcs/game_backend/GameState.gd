@@ -9,7 +9,7 @@ var current_position :ChessPosition
 var end_condition :EndConditionCard
 var current_side := Piece.SIDE.WHITE
 var chess_move_left_this_turn := 1
-
+var moves_passed := 0
 var deck :Array[int] = []
 var cards :Dictionary[int, CardInstance] = {}
 var hand :Dictionary[Piece.SIDE, Array] = {
