@@ -103,6 +103,7 @@ func _handle_create(peer: int, msg: Dictionary) -> void:
 	_next_room_id += 1
 	room.name = requested_room.name
 	room.owner = player_profile
+	room.config = requested_room.config
 	room.player_limit = requested_room.player_limit
 	room.players.append(player_profile)
 	

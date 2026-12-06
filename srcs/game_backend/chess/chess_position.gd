@@ -337,7 +337,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 			if _is_valid_square(target_pos):
 				var piece_on_pos := get_piece_at_pos(target_pos)
 				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
-					legal_moves.append(piece_on_pos)
+					legal_moves.append(target_pos)
 	
 	elif piece.piece_type == piece.TYPE.KNIGHT:
 		var targets :Array[Vector2i]= [
@@ -356,7 +356,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 			if _is_valid_square(target_pos):
 				var piece_on_pos := get_piece_at_pos(target_pos)
 				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
-					legal_moves.append(piece_on_pos)
+					legal_moves.append(target_pos)
 	
 	return legal_moves
 
