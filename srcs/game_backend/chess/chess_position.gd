@@ -214,6 +214,7 @@ func get_piece_at_pos(pos: Vector2i) -> Piece:
 	var piece :Piece= piece_lookup_dict.get(pos)
 	return piece
 
+
 func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 	var piece := get_piece_at_pos(from)
 	
@@ -361,7 +362,6 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 	return legal_moves
 
 func is_move_legal(from: Vector2i, to: Vector2i):
-	# TODO: Actually implement this
 	return (to in get_legal_moves(from))
 
 func _clone() -> ChessPosition:

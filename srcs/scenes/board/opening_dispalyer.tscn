@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cl0x6atnyp6pj"]
 
 [ext_resource type="Script" uid="uid://clnt2jjcwnah8" path="res://srcs/scenes/board/opening_display.gd" id="1_f3si1"]
-[ext_resource type="Script" uid="uid://b51t7tymwmc37" path="res://srcs/game_backend/chess/starting_positions/four_knights_italian_game.gd" id="2_4lp7y"]
 [ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="2_f3si1"]
+[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="3_mkn6f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2suf"]
 bg_color = Color(0, 0, 0, 1)
@@ -11,11 +11,8 @@ border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
 
-[sub_resource type="Resource" id="Resource_4lp7y"]
-script = ExtResource("2_4lp7y")
-name = "Four Knights Game: Italian Variation"
-description = "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"
-metadata/_custom_type_script = "uid://b51t7tymwmc37"
+[sub_resource type="Resource" id="Resource_f3si1"]
+script = ExtResource("3_mkn6f")
 
 [node name="OpeningDisplay" type="PanelContainer" unique_id=88317354]
 offset_right = 208.0
@@ -48,7 +45,8 @@ custom_maximum_size = Vector2(192, 192)
 layout_mode = 2
 mouse_filter = 2
 square_size = 24
-opening_position = SubResource("Resource_4lp7y")
+default_position = SubResource("Resource_f3si1")
+flipped = false
 disable_child_input = true
 disable_self_input = true
 

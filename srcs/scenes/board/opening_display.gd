@@ -10,6 +10,13 @@ signal clicked(opener_id: StringName)
 @onready var opening_name_label :Label = $MarginContainer/OpeningDispalyer/OpeningName
 @onready var opening_description_label :Label = $MarginContainer/OpeningDispalyer/OpeningDescription
 
+var board_flipped := false:
+	set(flipped):
+		if flipped == board_flipped:
+			return
+		
+		board_flipped = flipped
+		board.flipped = board_flipped
 var _position_id :StringName
 
 

@@ -6,6 +6,7 @@ extends Control
 @onready var black_openings_menu :CanvasLayer = $BlackSelectOpenings
 @onready var white_openings_menu :CanvasLayer = $WhiteSelectOpenings
 
+@onready var game_over_menu: GameOverUI = $GameOverUI
 var opening_displayer :PackedScene = preload("res://srcs/scenes/board/opening_dispalyer.tscn")
 
 var local_side :Piece.SIDE = Piece.SIDE.WHITE
@@ -42,8 +43,11 @@ func _build_opening_buttons(openings: Array[StringName]) -> void:
 		var displayer: OpeningDisplay = opening_displayer.instantiate()
 		container.add_child(displayer)
 		
-		
 		displayer.display_position_id(opening_id)
+		
+		if local_side == Piece.SIDE.BLACK:
+			displayer.board_flipped = true
+		
 		displayer.clicked.connect(_on_opening_selected)
 
 func _on_opening_selected(opening_id: StringName) -> void:
@@ -63,6 +67,9 @@ func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictio
 	
 	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
 		set_opening_menu_state(true)
+	
+	if local_side == Piece.SIDE.BLACK:
+		board.flipped = true
 
 func _apply_state(state: Dictionary) -> void:
 	if state.is_empty():
@@ -115,4 +122,5 @@ func _on_game_error(code: StringName, message: String) -> void:
 func _on_game_ended(progress: int, state: Dictionary) -> void:
 	current_state = state
 	_apply_state(state)
-	print("Game ended with progress %d." % progress)
+	
+	game_over_menu.display(progress)

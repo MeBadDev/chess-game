@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://yj21jue76ce5"]
 
 [ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="1_y4m6f"]
+[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="2_wskiv"]
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="3_wskiv"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="4_jpwqy"]
 [ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/board/useless_tip_box.gd" id="6_b2suf"]
 [ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/board/game_controller.gd" id="6_ctrl"]
+[ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/board/game_over_ui.gd" id="7_nn7s8"]
+
+[sub_resource type="Resource" id="Resource_b2suf"]
+script = ExtResource("2_wskiv")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_37y46"]
 shader = ExtResource("4_jpwqy")
@@ -35,6 +40,8 @@ color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 
 [node name="Board" parent="." unique_id=2076508139 instance=ExtResource("1_y4m6f")]
 layout_mode = 1
+default_position = SubResource("Resource_b2suf")
+flipped = false
 
 [node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("3_wskiv")]
 
@@ -152,4 +159,50 @@ horizontal_alignment = 1
 [node name="Label2" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox/MarginContainer/VBoxContainer" unique_id=571775118]
 layout_mode = 2
 text = "Despite popular beliefs, En Passant isn't a forced move!"
+horizontal_alignment = 1
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=590531793]
+visible = false
+script = ExtResource("7_nn7s8")
+
+[node name="ColorRect" type="ColorRect" parent="GameOverUI" unique_id=283394603]
+material = SubResource("ShaderMaterial_37y46")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="GameOverUI/ColorRect" unique_id=2068336859]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -184.5
+offset_right = 184.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/ColorRect/MarginContainer" unique_id=1664076406]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=842474683]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Game Over!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=282861635]
+layout_mode = 2
+text = "[insert why game overed here]"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=569259666]
+layout_mode = 2
+text = "yes ill implement an actual game over screen later promise"
 horizontal_alignment = 1
