@@ -5,13 +5,13 @@ signal card_play_requested(instance_id: int)
 @onready var hbox := $CardContainer/HBoxContainer2/HBoxContainer
 @onready var input_blocker := $InputBlocker
 
-var is_visible := false
+var currently_visible := false
 var card_scene := preload("res://srcs/scenes/card/card.tscn")
 
 
 func _ready() -> void:
-	hbox.visible = is_visible
-	input_blocker.visible = is_visible
+	hbox.visible = currently_visible
+	input_blocker.visible = currently_visible
 
 
 func render_hand(entries: Array[Dictionary]) -> void:
@@ -36,7 +36,7 @@ func _on_card_gui_input(event: InputEvent, card_node: VisualCard) -> void:
 		card_play_requested.emit(int(card_node.get_meta("instance_id", -1)))
 
 func _on_show_pressed() -> void:
-	is_visible = !is_visible
-	$CardContainer/HBoxContainer2/Show.text = "HIDE" if is_visible else "SHOW"
-	hbox.visible = is_visible
-	input_blocker.visible = is_visible
+	currently_visible = !currently_visible
+	$CardContainer/HBoxContainer2/Show.text = "HIDE" if currently_visible else "SHOW"
+	hbox.visible = currently_visible
+	input_blocker.visible = currently_visible

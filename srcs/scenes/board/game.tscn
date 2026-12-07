@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://yj21jue76ce5"]
 
 [ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="1_y4m6f"]
-[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="2_wskiv"]
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="3_wskiv"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="4_jpwqy"]
 [ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/board/useless_tip_box.gd" id="6_b2suf"]
 [ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/board/game_controller.gd" id="6_ctrl"]
-
-[sub_resource type="Resource" id="Resource_y4m6f"]
-script = ExtResource("2_wskiv")
-name = "Standard Opening Position"
-metadata/_custom_type_script = "uid://dh7y6vvohote"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_37y46"]
 shader = ExtResource("4_jpwqy")
@@ -41,7 +35,6 @@ color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 
 [node name="Board" parent="." unique_id=2076508139 instance=ExtResource("1_y4m6f")]
 layout_mode = 1
-opening_position = SubResource("Resource_y4m6f")
 
 [node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("3_wskiv")]
 

@@ -32,7 +32,7 @@ static func pick_random_id() -> StringName:
 	var ids := get_ids()
 	return ids.pick_random()
 
-static func get_by_id(id:StringName) -> ChessPosition:
+static func get_by_id(id:StringName) -> OpeningPosition:
 	return create(id)
 
 static func list_for_choice() -> Array[Dictionary]:

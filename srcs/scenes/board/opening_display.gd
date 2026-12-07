@@ -10,22 +10,12 @@ signal clicked(opener_id: StringName)
 @onready var opening_name_label :Label = $MarginContainer/OpeningDispalyer/OpeningName
 @onready var opening_description_label :Label = $MarginContainer/OpeningDispalyer/OpeningDescription
 
-@export var position_id:StringName:
-	set(new_position):
-		position_id = new_position
-		display_position = OpeningCatalog.get_by_id(position_id)
-		if not board:
-			return
-		board.opening_position = display_position
-		board._update_ui()
+var _position_id :StringName
 
-var display_position :OpeningPosition= null
+
 func _ready() -> void:
 	mouse_entered.connect(func(): is_mouse_hovering = true)
 	mouse_exited.connect(func(): is_mouse_hovering = false)
-	
-	board.updated.connect(board_updated)
-	board_updated()
 
 func _gui_input(event: InputEvent) -> void:
 	if not is_mouse_hovering:
@@ -37,19 +27,19 @@ func _gui_input(event: InputEvent) -> void:
 	event = event as InputEventMouseButton
 	if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		print('clicked')
-		clicked.emit(position_id)
+		clicked.emit(_position_id)
 
 
-func board_updated():
+func display_position_id(position_id: StringName):
 	if board == null:
 		return
 	
-	if board.opening_position == null:
-		return
+	_position_id = position_id
+	var display_position := OpeningCatalog.get_by_id(position_id)
+	var new_board_name := display_position.name
+	var new_board_description := display_position.description
 	
-	display_position = OpeningCatalog.get_by_id(position_id)
-	var new_board_name := board.opening_position.name
-	var new_board_description := board.opening_position.description
+	board.render_position(display_position)
 	
 	opening_name_label.custom_minimum_size.x = board.square_size * 8
 	opening_name_label.custom_maximum_size.x = board.square_size * 8

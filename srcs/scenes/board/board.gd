@@ -15,14 +15,22 @@ class_name ChessboardVisualizer
 		light_square_color = new_color
 		_update_ui()
 
-@export var opening_position:= OpeningPosition.new():
+@export var default_position:= OpeningPosition.new():
 	set(new_opening_pos):
-		opening_position = new_opening_pos
+		default_position = new_opening_pos
 		_update_ui()
-
+@export var flipped := false:
+	set(new_state):
+		if new_state == flipped:
+			return
+		
+		flipped = new_state
+		_update_ui()
 @export var disable_child_input := false
 @export var disable_self_input := false
 @onready var background_grid :GridContainer = $Background
+
+var _current_position :ChessPosition = null
 
 var is_mouse_hovering := false
 var square_scene := preload("res://srcs/scenes/board/square.tscn")
@@ -60,20 +68,21 @@ func _update_background_squares():
 	_free_all_child(background_grid)
 	custom_minimum_size = Vector2.ONE * square_size * 8
 	custom_maximum_size = Vector2.ONE * square_size * 8
-	for x in 8:
-		for y in 8:
+	for row in 8:
+		for col in 8:
+			var board_pos := _display_to_real(Vector2i(col, row))
+			
 			var new_square :ChessboardSquare = square_scene.instantiate()
 			background_grid.add_child(new_square)
-			var square_color := dark_square_color
-			var is_light_square := ((x + y) % 2 == 0)
-
-			if is_light_square:
-				square_color = light_square_color
+			
+			var is_light_square := (board_pos.x + board_pos.y) % 2 == 1
+			var square_color := light_square_color if is_light_square else dark_square_color
 			
 			if disable_child_input:
 				new_square.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			new_square.set_meta("board_pos", Vector2i(x, 7 - y))
-			new_square.gui_input.connect(_on_square_gui_input.bind(Vector2i(x, 7 - y)))
+			
+			new_square.square_pos_on_board = board_pos
+			new_square.gui_input.connect(_on_square_gui_input.bind(board_pos))
 			new_square.setup(square_size, square_color)
 
 
@@ -81,11 +90,17 @@ func _on_square_gui_input(event: InputEvent, board_pos: Vector2i) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		square_clicked.emit(board_pos)
 
-func _setup_starting_position():
-	render_position(opening_position)
+func _display_to_real(display_coord: Vector2i) -> Vector2i:
+	return Vector2i(7 - display_coord.x, display_coord.y) if flipped else Vector2i(display_coord.x, 7 - display_coord.y)
 
+func _real_to_display(real_coord: Vector2i) -> Vector2i:
+	return Vector2i(7 - real_coord.x, real_coord.y) if flipped else Vector2i(real_coord.x, 7 - real_coord.y)
 
-func render_position(chess_position: ChessPosition) -> void:
+func render_position(chess_position: ChessPosition):
+	_current_position = chess_position
+	_draw_position(chess_position)
+
+func _draw_position(chess_position: ChessPosition) -> void:
 	if get_node_or_null("Pieces") == null:
 		return
 	_free_all_child($Pieces)
@@ -104,14 +119,13 @@ func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vec
 	var piece_node :VisualChessPiece= piece_node_scene.instantiate()
 	piece_node.piece_size = square_size
 	piece_node.piece = piece
-	piece_node.position = Vector2(piece_pos.x * square_size, (7 - piece_pos.y) * square_size)
+	piece_node.position = _real_to_display(piece_pos) * square_size
 	piece_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Pieces.add_child(piece_node)
 
 func _update_ui():
 	_update_background_squares()
-	_setup_starting_position()
 	updated.emit()
-	
+	render_position(_current_position)
 	if disable_self_input:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -39,12 +39,11 @@ func _build_opening_buttons(openings: Array[StringName]) -> void:
 		child.queue_free()
 	
 	for opening_id: StringName in openings:
-		print(opening_id)
 		var displayer: OpeningDisplay = opening_displayer.instantiate()
 		container.add_child(displayer)
 		
 		
-		displayer.position_id = opening_id
+		displayer.display_position_id(opening_id)
 		displayer.clicked.connect(_on_opening_selected)
 
 func _on_opening_selected(opening_id: StringName) -> void:

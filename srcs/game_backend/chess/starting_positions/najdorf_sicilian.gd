@@ -12,7 +12,7 @@ func _init() -> void:
 		Piece.SIDE.WHITE: {
 			Piece.TYPE.PAWN: encode_arr_as_vec(["a2", "b2", "c2", "e4", "f2", "g2", "h2"]),
 			Piece.TYPE.ROOK: encode_arr_as_vec(["a1", "h1"]),
-			Piece.TYPE.KNIGHT: encode_arr_as_vec(["c3", "d4", "f3"]),
+			Piece.TYPE.KNIGHT: encode_arr_as_vec(["c3", "d4",]),
 			Piece.TYPE.BISHOP: encode_arr_as_vec(["c1", "f1"]),
 			Piece.TYPE.KING: encode_arr_as_vec(["e1"]),
 			Piece.TYPE.QUEEN: encode_arr_as_vec(["d1"])
