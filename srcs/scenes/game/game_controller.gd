@@ -13,7 +13,7 @@ var local_side :Piece.SIDE = Piece.SIDE.WHITE
 var current_state :Dictionary = {}
 var selected_square := Vector2i(-1, -1)
 
-
+var current_position :ChessPosition
 func _ready() -> void:
 	Networking.game_opening_choice.connect(_on_opening_choice)
 	Networking.game_state_updated.connect(_on_state_updated)
@@ -78,31 +78,50 @@ func _apply_state(state: Dictionary) -> void:
 	
 	var position_data :Dictionary = state.get("position", {})
 	if not position_data.is_empty():
-		board.render_position(ChessPosition.deserialize(position_data))
+		var chess_pos := ChessPosition.deserialize(position_data)
+		
+		current_position = chess_pos
+		board.render_position(current_position)
 	
 	card_container.render_hand(state.get("hand", []))
 	
 
+func _on_first_selection(pos: Vector2i) -> void:
+	selected_square = pos
+
+	if not current_position.get_piece_at_pos(pos):
+		selected_square = Vector2i(-1, -1)
+		return
+	
+	var piece_on_square :VisualChessPiece = board.pieces.get(pos)
+	if piece_on_square:
+		piece_on_square.tween_jump()
+	return
 func _on_square_clicked(pos: Vector2i) -> void:
 	if current_state.is_empty():
 		return
 	if int(current_state.get("current_side", -1)) != int(local_side):
 		return
 	
-	if selected_square == Vector2i(-1, -1):
-		selected_square = pos
-		return
+	var selecting_new_square := (selected_square == Vector2i(-1, -1))
 	
-	if pos == selected_square:
-		selected_square = Vector2i(-1, -1)
-		return
-	
-	Networking.send_game_action(&"play_move", {
-		"from": selected_square,
-		"to": pos
-	})
-	selected_square = Vector2i(-1, -1)
+	if selecting_new_square:
+		_on_first_selection(pos)
+	else:
+		if pos == selected_square:
+			selected_square = Vector2i(-1, -1)
+			return
 
+		var is_move_legal := current_position.is_move_legal(selected_square, pos)
+		
+		if is_move_legal:
+			Networking.send_game_action(&"play_move", {
+				"from": selected_square,
+				"to": pos
+			})
+			selected_square = Vector2i(-1, -1)
+		else:
+			_on_first_selection(pos)
 
 func _on_card_play_requested(instance_id: int) -> void:
 	if current_state.is_empty():

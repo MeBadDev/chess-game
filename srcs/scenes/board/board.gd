@@ -34,11 +34,13 @@ var _current_position :ChessPosition = null
 
 var is_mouse_hovering := false
 var square_scene := preload("res://srcs/scenes/board/square/square.tscn")
-var piece_node_scene := preload("res://srcs/scenes/pieces/ChessPiece.tscn")
+var piece_node_scene := preload("res://srcs/scenes/board/pieces/ChessPiece.tscn")
 
 signal clicked
 signal square_clicked(pos: Vector2i)
 signal updated
+
+var pieces :Dictionary[Vector2i, VisualChessPiece] = {}
 
 func _on_mouse_entered():
 	var hovered_control :Control = get_viewport().gui_get_hovered_control()
@@ -53,7 +55,6 @@ func _ready() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			print("clicked!")
 			clicked.emit()
 
 func _free_all_child(node: Node):
@@ -101,6 +102,7 @@ func render_position(chess_position: ChessPosition):
 	_draw_position(chess_position)
 
 func _draw_position(chess_position: ChessPosition) -> void:
+	pieces = {}
 	if get_node_or_null("Pieces") == null:
 		return
 	_free_all_child($Pieces)
@@ -122,6 +124,8 @@ func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vec
 	piece_node.position = _real_to_display(piece_pos) * square_size
 	piece_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Pieces.add_child(piece_node)
+	
+	pieces[piece_pos] = piece_node
 
 func _update_ui():
 	_update_background_squares()

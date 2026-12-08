@@ -12,6 +12,7 @@ class_name VisualChessPiece
 @onready var texture_rect :TextureRect = $TextureRect
 var fade_in_time := 0.08
 var fade_out_time := 0.15
+
 var is_mouse_hovering := false:
 	set(new_state):
 		if new_state == is_mouse_hovering:
@@ -62,6 +63,18 @@ func _ready() -> void:
 	mouse_entered.connect(func(): is_mouse_hovering = true)
 	mouse_exited.connect(func(): is_mouse_hovering = false)
 
+
+func tween_jump() -> void:
+	var tween := get_tree().create_tween()
+	var jump_target := Vector2(0, -24)
+
+	tween.tween_property(texture_rect, "offset_transform_position", jump_target, 0.08) \
+		.set_trans(Tween.TRANS_QUAD) \
+		.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(texture_rect, "offset_transform_position", Vector2.ZERO, 0.08) \
+		.set_trans(Tween.TRANS_QUAD) \
+		.set_ease(Tween.EASE_IN)
 func _update():
 	if not texture_rect:
 		return

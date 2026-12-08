@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bc1runcycnwp"]
 
 [ext_resource type="Script" uid="uid://dwyle6akqf8h" path="res://srcs/scenes/board/board.gd" id="1_4uqcf"]
+[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="2_gufav"]
+
+[sub_resource type="Resource" id="Resource_whuxc"]
+script = ExtResource("2_gufav")
 
 [node name="Board" type="Control" unique_id=2076508139]
 custom_minimum_size = Vector2(512, 512)
@@ -21,7 +25,7 @@ script = ExtResource("1_4uqcf")
 square_size = 64
 dark_square_color = Color(0.54901963, 0.7882353, 0.21176471, 1)
 light_square_color = Color(1, 0.9490196, 0.83137256, 1)
-flipped = null
+default_position = SubResource("Resource_whuxc")
 
 [node name="Background" type="GridContainer" parent="." unique_id=903619301]
 layout_mode = 1

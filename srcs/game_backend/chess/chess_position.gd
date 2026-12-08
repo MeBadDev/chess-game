@@ -361,7 +361,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 	
 	return legal_moves
 
-func is_move_legal(from: Vector2i, to: Vector2i):
+func is_move_legal(from: Vector2i, to: Vector2i) -> bool:
 	return (to in get_legal_moves(from))
 
 func _clone() -> ChessPosition:
