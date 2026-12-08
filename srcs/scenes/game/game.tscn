@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://yj21jue76ce5"]
 
-[ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="1_y4m6f"]
-[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="2_wskiv"]
-[ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="3_wskiv"]
-[ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="4_jpwqy"]
-[ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/board/useless_tip_box.gd" id="6_b2suf"]
-[ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/board/game_controller.gd" id="6_ctrl"]
-[ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/board/game_over_ui.gd" id="7_nn7s8"]
+[ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/game/game_controller.gd" id="1_j2uxf"]
+[ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="2_tvp1w"]
+[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="3_viour"]
+[ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="4_dmmvp"]
+[ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="5_5i7k8"]
+[ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/useless_tip_box.gd" id="6_5kw6m"]
+[ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/game/game_over_ui.gd" id="7_j2uxf"]
 
 [sub_resource type="Resource" id="Resource_b2suf"]
-script = ExtResource("2_wskiv")
+script = ExtResource("3_viour")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_37y46"]
-shader = ExtResource("4_jpwqy")
+shader = ExtResource("5_5i7k8")
 shader_parameter/blur_amount = 2.8110001335225
 shader_parameter/tint_color = Color(0, 0, 0, 0.8)
 
@@ -26,7 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("6_ctrl")
+script = ExtResource("1_j2uxf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1002838186]
 layout_mode = 1
@@ -38,12 +38,12 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 
-[node name="Board" parent="." unique_id=2076508139 instance=ExtResource("1_y4m6f")]
+[node name="Board" parent="." unique_id=2076508139 instance=ExtResource("2_tvp1w")]
 layout_mode = 1
 default_position = SubResource("Resource_b2suf")
 flipped = false
 
-[node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("3_wskiv")]
+[node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("4_dmmvp")]
 
 [node name="BlackSelectOpenings" type="CanvasLayer" parent="." unique_id=1650223454]
 visible = false
@@ -138,7 +138,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_styles/panel = SubResource("StyleBoxFlat_37y46")
-script = ExtResource("6_b2suf")
+script = ExtResource("6_5kw6m")
 
 [node name="MarginContainer" type="MarginContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox" unique_id=863635878]
 layout_mode = 2
@@ -163,7 +163,7 @@ horizontal_alignment = 1
 
 [node name="GameOverUI" type="CanvasLayer" parent="." unique_id=590531793]
 visible = false
-script = ExtResource("7_nn7s8")
+script = ExtResource("7_j2uxf")
 
 [node name="ColorRect" type="ColorRect" parent="GameOverUI" unique_id=283394603]
 material = SubResource("ShaderMaterial_37y46")

@@ -33,7 +33,7 @@ class_name ChessboardVisualizer
 var _current_position :ChessPosition = null
 
 var is_mouse_hovering := false
-var square_scene := preload("res://srcs/scenes/board/square.tscn")
+var square_scene := preload("res://srcs/scenes/board/square/square.tscn")
 var piece_node_scene := preload("res://srcs/scenes/pieces/ChessPiece.tscn")
 
 signal clicked

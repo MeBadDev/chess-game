@@ -7,7 +7,7 @@ extends Control
 @onready var white_openings_menu :CanvasLayer = $WhiteSelectOpenings
 
 @onready var game_over_menu: GameOverUI = $GameOverUI
-var opening_displayer :PackedScene = preload("res://srcs/scenes/board/opening_dispalyer.tscn")
+var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_displayer/opening_dispalyer.tscn")
 
 var local_side :Piece.SIDE = Piece.SIDE.WHITE
 var current_state :Dictionary = {}

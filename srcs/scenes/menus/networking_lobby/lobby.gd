@@ -5,7 +5,7 @@ extends Control
 @onready var leave_button :Button = $ColorRect/MarginContainer/VBoxContainer/HBoxContainer/LeaveButton
 @onready var start_button :Button = $ColorRect/MarginContainer/VBoxContainer/HBoxContainer/StartButton
 
-@onready var game_scene :PackedScene = preload("res://srcs/scenes/board/game.tscn")
+@onready var game_scene :PackedScene = preload("res://srcs/scenes/game/game.tscn")
 
 func _ready() -> void:
 	Networking.room_updated.connect(_on_room_updated)

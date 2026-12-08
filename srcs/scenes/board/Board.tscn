@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bc1runcycnwp"]
 
-[ext_resource type="Script" uid="uid://dwyle6akqf8h" path="res://srcs/scenes/board/board.gd" id="1_bnq05"]
+[ext_resource type="Script" uid="uid://dwyle6akqf8h" path="res://srcs/scenes/board/board.gd" id="1_4uqcf"]
 
 [node name="Board" type="Control" unique_id=2076508139]
 custom_minimum_size = Vector2(512, 512)
@@ -17,7 +17,7 @@ offset_right = 256.0
 offset_bottom = 252.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_bnq05")
+script = ExtResource("1_4uqcf")
 square_size = 64
 dark_square_color = Color(0.54901963, 0.7882353, 0.21176471, 1)
 light_square_color = Color(1, 0.9490196, 0.83137256, 1)

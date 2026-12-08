@@ -29,8 +29,11 @@ static func get_default_end_condition() -> EndConditionCard:
 
 static func default_deck() -> Array[StringName]:
 	var deck :Array[StringName] = []
-	deck.resize(15)
-	deck.fill(DEFAULT_EFFECT_TYPE)
+	for i in range(8):
+		deck.append(&"plus_2_mana")
+	for i in range(7):
+		deck.append(&"one_extra_turn")
+	
 	return deck
 
 
