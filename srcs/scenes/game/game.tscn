@@ -41,7 +41,15 @@ color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 [node name="Board" parent="." unique_id=2076508139 instance=ExtResource("2_tvp1w")]
 layout_mode = 1
 default_position = SubResource("Resource_b2suf")
-flipped = false
+
+[node name="LegalMoveIndicator" type="Control" parent="Board" unique_id=1838650763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("4_dmmvp")]
 

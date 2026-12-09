@@ -7,7 +7,10 @@ extends Control
 @onready var white_openings_menu :CanvasLayer = $WhiteSelectOpenings
 
 @onready var game_over_menu: GameOverUI = $GameOverUI
-var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_displayer/opening_dispalyer.tscn")
+@onready var legal_move_indicate_storer := $Board/LegalMoveIndicator
+
+var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_displayer/OpeningDisplayer.tscn")
+var legal_move_indicator :PackedScene = preload("res://srcs/scenes/board/legal_move_indicator/LegalMoveIndicator.tscn")
 
 var local_side :Piece.SIDE = Piece.SIDE.WHITE
 var current_state :Dictionary = {}
@@ -57,6 +60,15 @@ func _on_opening_selected(opening_id: StringName) -> void:
 	else:
 		white_openings_menu.hide()
 
+func indicate_move_legal(square_pos: Vector2i) -> void: 
+	var indicator :Control = legal_move_indicator.instantiate()
+	legal_move_indicate_storer.add_child(indicator)
+	indicator.position = board.real_to_display(square_pos) * board.square_size
+
+func clear_indicators() -> void:
+	for child in legal_move_indicate_storer.get_children():
+		child.queue_free()
+	
 func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictionary) -> void:
 	current_state = state
 	local_side = state["viewer"]
@@ -78,8 +90,9 @@ func _apply_state(state: Dictionary) -> void:
 	
 	var position_data :Dictionary = state.get("position", {})
 	if not position_data.is_empty():
-		var chess_pos := ChessPosition.deserialize(position_data)
+		clear_indicators()
 		
+		var chess_pos := ChessPosition.deserialize(position_data)
 		current_position = chess_pos
 		board.render_position(current_position)
 	
@@ -87,8 +100,9 @@ func _apply_state(state: Dictionary) -> void:
 	
 
 func _on_first_selection(pos: Vector2i) -> void:
+	clear_indicators()
 	selected_square = pos
-
+	
 	if not current_position.get_piece_at_pos(pos):
 		selected_square = Vector2i(-1, -1)
 		return
@@ -96,32 +110,50 @@ func _on_first_selection(pos: Vector2i) -> void:
 	var piece_on_square :VisualChessPiece = board.pieces.get(pos)
 	if piece_on_square:
 		piece_on_square.tween_jump()
+	
+	if piece_on_square.piece.piece_side != local_side:
+		selected_square = Vector2i(-1, -1)
+		return
+	
+	
+	var legal_moves_for_piece := current_position.get_legal_moves(selected_square)
+	for moves in legal_moves_for_piece:
+		indicate_move_legal(moves)
 	return
+
+
 func _on_square_clicked(pos: Vector2i) -> void:
 	if current_state.is_empty():
-		return
-	if int(current_state.get("current_side", -1)) != int(local_side):
 		return
 	
 	var selecting_new_square := (selected_square == Vector2i(-1, -1))
 	
+	if int(current_state.get("current_side", -1)) != int(local_side):
+		clear_indicators()
+		var piece :VisualChessPiece= board.pieces.get(pos)
+		if piece:
+			piece.tween_jump()
+		return
+	
 	if selecting_new_square:
 		_on_first_selection(pos)
+		return
+	
+	
+	if pos == selected_square:
+		selected_square = Vector2i(-1, -1)
+		return
+	var is_move_legal := current_position.is_move_legal(selected_square, pos)
+	
+	if is_move_legal:
+		Networking.send_game_action(&"play_move", {
+			"from": selected_square,
+			"to": pos
+		})
+		clear_indicators()
+		selected_square = Vector2i(-1, -1)
 	else:
-		if pos == selected_square:
-			selected_square = Vector2i(-1, -1)
-			return
-
-		var is_move_legal := current_position.is_move_legal(selected_square, pos)
-		
-		if is_move_legal:
-			Networking.send_game_action(&"play_move", {
-				"from": selected_square,
-				"to": pos
-			})
-			selected_square = Vector2i(-1, -1)
-		else:
-			_on_first_selection(pos)
+		_on_first_selection(pos)
 
 func _on_card_play_requested(instance_id: int) -> void:
 	if current_state.is_empty():

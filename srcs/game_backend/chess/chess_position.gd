@@ -10,7 +10,7 @@ class_name ChessPosition
 var position :Dictionary[Piece.SIDE, Dictionary]:
 	set(new_pos):
 		position = new_pos
-		piece_lookup_dict = build_square_lookup()
+		_rebuild_square_lookup()
 
 var piece_lookup_dict :Dictionary[Vector2i,Piece]
 
@@ -112,7 +112,7 @@ static func get_file(file: int) -> Array[Vector2i]:
 
 
 ## Returns a [code]Dictionary[Vector2i, Piece][/code] that maps position to piece
-func build_square_lookup() -> Dictionary[Vector2i, Piece]:
+func _rebuild_square_lookup() -> void:
 	var lookup: Dictionary[Vector2i, Piece] = {}
 
 	for side: Piece.SIDE in position:
@@ -123,7 +123,7 @@ func build_square_lookup() -> Dictionary[Vector2i, Piece]:
 			for square: Vector2i in squares:
 				lookup[square] = piece
 
-	return lookup
+	piece_lookup_dict = lookup
 
 ## Returns a new ChessPosition with the piece at [param pos] removed.
 ## If no piece is at [param pos], returns a copy with the same pieces.
@@ -140,8 +140,10 @@ func remove_piece(pos: Vector2i) -> ChessPosition:
 			var idx := squares.find(pos)
 			if idx != -1:
 				squares.remove_at(idx)
+				next_pos._rebuild_square_lookup()
 				return next_pos
-
+	
+	next_pos._rebuild_square_lookup()
 	return next_pos
 
 
@@ -166,7 +168,9 @@ func create_piece(pos: Vector2i, piece_type: Piece.TYPE, piece_side: Piece.SIDE)
 	var squares: Array[Vector2i] = by_type[piece_type]
 	if not squares.has(pos):
 		squares.append(pos)
-
+		
+	
+	next_pos._rebuild_square_lookup()
 	return next_pos
 
 

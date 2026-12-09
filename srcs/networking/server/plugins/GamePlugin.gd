@@ -344,16 +344,17 @@ func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"INVALID_SQUARE", "Move coordinates are out of bounds.")
 		return
 
-	var lookup := session.state.current_position.build_square_lookup()
-	if not lookup.has(from):
+	var position := session.state.current_position
+	var piece := position.get_piece_at_pos(from)
+	
+	
+	if not piece:
 		_send_error(peer_id, &"NO_PIECE_AT_SOURCE", "There is no piece on that square.")
 		return
 
-	var piece :Piece = lookup[from]
 	if piece.piece_side != side:
 		_send_error(peer_id, &"NOT_YOUR_PIECE", "That piece does not belong to you.")
 		return
-	var position := session.state.current_position
 	if not position.is_move_legal(from, to):
 		_send_error(peer_id, &"ILLEGAL_MOVE", "That move is not legal.")
 		return

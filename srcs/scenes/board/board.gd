@@ -71,7 +71,7 @@ func _update_background_squares():
 	custom_maximum_size = Vector2.ONE * square_size * 8
 	for row in 8:
 		for col in 8:
-			var board_pos := _display_to_real(Vector2i(col, row))
+			var board_pos := display_to_real(Vector2i(col, row))
 			
 			var new_square :ChessboardSquare = square_scene.instantiate()
 			background_grid.add_child(new_square)
@@ -91,10 +91,10 @@ func _on_square_gui_input(event: InputEvent, board_pos: Vector2i) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		square_clicked.emit(board_pos)
 
-func _display_to_real(display_coord: Vector2i) -> Vector2i:
+func display_to_real(display_coord: Vector2i) -> Vector2i:
 	return Vector2i(7 - display_coord.x, display_coord.y) if flipped else Vector2i(display_coord.x, 7 - display_coord.y)
 
-func _real_to_display(real_coord: Vector2i) -> Vector2i:
+func real_to_display(real_coord: Vector2i) -> Vector2i:
 	return Vector2i(7 - real_coord.x, real_coord.y) if flipped else Vector2i(real_coord.x, 7 - real_coord.y)
 
 func render_position(chess_position: ChessPosition):
@@ -121,7 +121,7 @@ func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vec
 	var piece_node :VisualChessPiece= piece_node_scene.instantiate()
 	piece_node.piece_size = square_size
 	piece_node.piece = piece
-	piece_node.position = _real_to_display(piece_pos) * square_size
+	piece_node.position = real_to_display(piece_pos) * square_size
 	piece_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Pieces.add_child(piece_node)
 	
