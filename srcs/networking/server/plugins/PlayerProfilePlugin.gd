@@ -14,7 +14,7 @@ func _init() -> void:
 	plugin_channels = [&"profile"]
 	plugin_id = &"profiles"
 
-func plugin_inited():
+func plugin_inited() -> void:
 	server.get_channel("profile").connect(on_player_profile_updated)
 	server.peer_connected.connect(on_server_peer_connected)
 	server.peer_disconnected.connect(on_server_peer_disconnected)
@@ -39,7 +39,7 @@ func get_by_peer_id(peer_id: int) -> Profile:
 func on_player_profile_updated(peer_id: int, new_profile: Dictionary) -> void:
 	var profile :Profile= Profile.deserialize(new_profile, "Player", peer_id)
 	
-	var reject := func(): server.send_to_peer(peer_id, Packet.create("profile", {
+	var reject := func() -> void: server.send_to_peer(peer_id, Packet.create("profile", {
 		"action": "ack",
 		"accepted": false
 		}
@@ -50,7 +50,7 @@ func on_player_profile_updated(peer_id: int, new_profile: Dictionary) -> void:
 		reject.call()
 		return
 
-	for words in BAD_WORDS:
+	for words: String in BAD_WORDS:
 		if words in profile.username:
 			reject.call()
 			return

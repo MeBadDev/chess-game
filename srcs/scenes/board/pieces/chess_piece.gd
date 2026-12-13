@@ -60,8 +60,8 @@ func _ready() -> void:
 	_update()
 	if Engine.is_editor_hint():
 		return
-	mouse_entered.connect(func(): is_mouse_hovering = true)
-	mouse_exited.connect(func(): is_mouse_hovering = false)
+	mouse_entered.connect(func() -> void: is_mouse_hovering = true)
+	mouse_exited.connect(func() -> void: is_mouse_hovering = false)
 
 
 func tween_jump() -> void:
@@ -75,7 +75,7 @@ func tween_jump() -> void:
 	tween.tween_property(texture_rect, "offset_transform_position", Vector2.ZERO, 0.08) \
 		.set_trans(Tween.TRANS_QUAD) \
 		.set_ease(Tween.EASE_IN)
-func _update():
+func _update() -> void:
 	if not texture_rect:
 		return
 	size = Vector2.ONE * piece_size

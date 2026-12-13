@@ -27,7 +27,7 @@ signal game_error(code: StringName, message: String)
 signal game_ended(progress: int, state: Dictionary)
 
 
-func state_ready():
+func state_ready() -> void:
 	if not is_node_ready():
 		await ready
 	if client == null:
@@ -36,7 +36,7 @@ func state_ready():
 		await client.connected
 	return
 
-func _start_server():
+func _start_server() -> void:
 	
 	server = Server.new()
 	is_server = true
@@ -49,7 +49,7 @@ func _start_server():
 		server.register_plugin(plugin)
 	server.finish_register_plugin()
 
-func _ready():
+func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
 		_start_server()
 	else:
@@ -66,7 +66,7 @@ func _ready():
 
 
 
-func _profile_channel(data: Dictionary):
+func _profile_channel(data: Dictionary) -> void:
 	var action :String= data.get("action")
 	
 	if action == "update":

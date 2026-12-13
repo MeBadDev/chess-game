@@ -94,7 +94,7 @@ func _process(_delta: float) -> void:
 		ws.accept_stream(_tcp_server.take_connection())
 		_peers[peer_id] = ws
 
-	for peer_id in _peers.keys():
+	for peer_id: int in _peers.keys():
 		var peer := _peers[peer_id]
 		peer.poll()
 
@@ -131,8 +131,8 @@ func register_plugin(plugin: ServerPlugin) -> void:
 	plugins[plugin.get_id()] = plugin
 	plugin.server = self
 
-func finish_register_plugin():
-	for plugin in plugins.values():
+func finish_register_plugin() -> void:
+	for plugin: ServerPlugin in plugins.values():
 		plugin.plugin_inited()
 	
 	all_plugins_inited.emit()

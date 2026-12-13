@@ -193,20 +193,20 @@ static func deserialize(data: Dictionary) -> ChessPosition:
 
 	var raw_position :Dictionary = data.get("position", {})
 	var typed_position :Dictionary[Piece.SIDE, Dictionary] = {}
-	for side_key in raw_position:
+	for side_key: Piece.SIDE in raw_position:
 		var raw_by_type :Dictionary = raw_position[side_key]
 		var by_type :Dictionary = {}
-		for type_key in raw_by_type:
+		for type_key: Piece.TYPE in raw_by_type:
 			by_type[int(type_key)] = raw_by_type[type_key]
 		typed_position[int(side_key)] = by_type
 	new_position.position = typed_position
 
 	var raw_castling :Dictionary = data.get("castling_right", {})
 	var typed_castling :Dictionary[Piece.SIDE, Dictionary] = {}
-	for side_key in raw_castling:
+	for side_key:Piece.SIDE in raw_castling:
 		var raw_rights :Dictionary = raw_castling[side_key]
 		var rights :Dictionary = {}
-		for board_side_key in raw_rights:
+		for board_side_key: Piece.SIDE in raw_rights:
 			rights[int(board_side_key)] = bool(raw_rights[board_side_key])
 		typed_castling[int(side_key)] = rights
 	new_position.castling_right = typed_castling
@@ -240,7 +240,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 					if rank == 7 and _is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
 						legal_moves.append(two_step)
 
-				for dx in [-1, 1]:
+				for dx: int in [-1, 1]:
 					var capture_square := Vector2i(from.x + dx, from.y - 1)
 					if _is_valid_square(capture_square):
 						var target_piece := get_piece_at_pos(capture_square)
@@ -255,7 +255,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 					if rank == 2 and _is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
 						legal_moves.append(two_step)
 
-				for dx in [-1, 1]:
+				for dx: int in [-1, 1]:
 					var capture_square := Vector2i(from.x + dx, from.y + 1)
 					if _is_valid_square(capture_square):
 						var target_piece := get_piece_at_pos(capture_square)
@@ -338,7 +338,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 		]
 		
 		for direction in directions:
-			var target_pos = from + direction
+			var target_pos :Vector2i= from + direction
 			if _is_valid_square(target_pos):
 				var piece_on_pos := get_piece_at_pos(target_pos)
 				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
@@ -357,7 +357,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 		]
 		
 		for target in targets:
-			var target_pos = from + target
+			var target_pos :Vector2i= from + target
 			if _is_valid_square(target_pos):
 				var piece_on_pos := get_piece_at_pos(target_pos)
 				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:

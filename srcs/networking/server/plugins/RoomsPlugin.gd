@@ -30,7 +30,7 @@ func send_room_list_to_peer(peer: int) -> void:
 
 func _serialized_room_list() -> Array[Dictionary]:
 	var serialized_rooms :Array[Dictionary] = []
-	for room in rooms.values():
+	for room: Room in rooms.values():
 		serialized_rooms.append(room.serialize())
 	return serialized_rooms
 

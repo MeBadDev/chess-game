@@ -55,7 +55,7 @@ func start_game(room: Room) -> bool:
 	if guest_peer == -1:
 		return false
 
-	var host_side := int(room.config.get("host_side", RoomConfig.HOST_SIDE.WHITE))
+	var host_side := int((room.config.get("host_side", RoomConfig.HOST_SIDE.WHITE) as RoomConfig.HOST_SIDE))
 	if host_side == RoomConfig.HOST_SIDE.RANDOM:
 		host_side = randi() % 2
 
@@ -198,8 +198,8 @@ func _send_error(peer_id: int, code: StringName, message: String) -> void:
 
 
 func _on_game_message(peer_id: int, msg: Dictionary) -> void:
-	var raw_action = msg.get("action")
-	if not (raw_action is String or raw_action is StringName):
+	var raw_action :Variant = msg.get("action")
+	if not (raw_action is StringName):
 		_send_error(peer_id, &"INVALID_ACTION", "Missing or invalid action.")
 		return
 
@@ -231,10 +231,7 @@ func _handle_choose_opening(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"NOT_BLACK", "Only black chooses the opening.")
 		return
 
-	var raw_opening_id = msg.get("opening_id")
-	if not (raw_opening_id is String or raw_opening_id is StringName):
-		_send_error(peer_id, &"INVALID_OPENING", "Missing or invalid opening id.")
-		return
+	var raw_opening_id :Variant= msg.get("opening_id")
 	
 	var opening_id := StringName(raw_opening_id)
 	var opening := OpeningCatalog.create(opening_id)
@@ -273,7 +270,7 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"NOT_YOUR_TURN", "It is not your turn.")
 		return
 
-	var raw_instance_id = msg.get("instance_id")
+	var raw_instance_id :Variant = msg.get("instance_id")
 	if not raw_instance_id is int:
 		_send_error(peer_id, &"CARD_NOT_IN_HAND", "Missing or invalid card instance id.")
 		return
@@ -296,7 +293,7 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"NOT_ENOUGH_MANA", "Not enough mana to play that card.")
 		return
 
-	var raw_targets = msg.get("targets", {})
+	var raw_targets :Variant = msg.get("targets", {})
 	var targets :Dictionary = raw_targets if raw_targets is Dictionary else {}
 	var next_state := card.activate(session.state, side, targets)
 	if next_state == null:
@@ -332,8 +329,8 @@ func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"NO_MOVES_LEFT", "You have no chess moves left this turn.")
 		return
 
-	var raw_from = msg.get("from")
-	var raw_to = msg.get("to")
+	var raw_from :Variant = msg.get("from")
+	var raw_to :Variant = msg.get("to")
 	if not raw_from is Vector2i or not raw_to is Vector2i:
 		_send_error(peer_id, &"INVALID_SQUARE", "Move coordinates are invalid.")
 		return
@@ -431,3 +428,9 @@ func _start_turn(state: GameState, side: Piece.SIDE) -> void:
 
 func _is_valid_square(pos: Vector2i) -> bool:
 	return pos.x >= 0 and pos.x <= 7 and pos.y >= 0 and pos.y <= 7
+
+func _build_move_data(from: Vector2i, to: Vector2i) -> Dictionary:
+	return {
+		"from": from,
+		"to": to
+	}

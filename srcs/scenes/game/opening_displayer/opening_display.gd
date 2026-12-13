@@ -21,8 +21,8 @@ var _position_id :StringName
 
 
 func _ready() -> void:
-	mouse_entered.connect(func(): is_mouse_hovering = true)
-	mouse_exited.connect(func(): is_mouse_hovering = false)
+	mouse_entered.connect(func() -> void: is_mouse_hovering = true)
+	mouse_exited.connect(func() -> void: is_mouse_hovering = false)
 
 func _gui_input(event: InputEvent) -> void:
 	if not is_mouse_hovering:
@@ -37,7 +37,7 @@ func _gui_input(event: InputEvent) -> void:
 		clicked.emit(_position_id)
 
 
-func display_position_id(position_id: StringName):
+func display_position_id(position_id: StringName) -> void:
 	if board == null:
 		return
 	

@@ -1,5 +1,5 @@
 extends CanvasLayer
-
+class_name CardContainer
 signal card_play_requested(instance_id: int)
 
 @onready var hbox := $CardContainer/HBoxContainer2/HBoxContainer

@@ -73,8 +73,8 @@ func _handle_state() -> void:
 		if not is_connected:
 			return
 		
-		var code = socket.get_close_code()
-		var reason = socket.get_close_reason()
+		var code := socket.get_close_code()
+		var reason := socket.get_close_reason()
 		print("WebSocket closed with code: %d, reason %s. Clean: %s" % [code, reason, code != -1])
 		
 		is_connected = false
@@ -82,19 +82,20 @@ func _handle_state() -> void:
 		
 		disconnected.emit()
 
-func send_message(packet: Packet):
+func send_message(packet: Packet) -> void:
 	if can_send_packets:
 		socket.send(packet.serialize(),WebSocketPeer.WRITE_MODE_BINARY)
 	else:
 		push_error("Can't send packets currently!")
 
-func handle_incoming_messages(raw_packet: PackedByteArray):
+func handle_incoming_messages(raw_packet: PackedByteArray) -> void:
 	var packet := Packet.deserialize(raw_packet)
 	var channel := packet.channel
 	if not channel in channel_signals:
 		print("Invalid Packet, channel is not registered!")
 		return
 	channel_signals[channel].emit(packet.data)
+
 func _process(_delta: float) -> void:
 	socket.poll()
 	_handle_state()

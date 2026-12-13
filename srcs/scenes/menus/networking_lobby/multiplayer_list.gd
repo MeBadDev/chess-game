@@ -52,7 +52,7 @@ func _on_room_card_pressed(room_id: int) -> void:
 func _on_joined_room(_room: Room) -> void:
 	get_tree().change_scene_to_file("res://srcs/scenes/menus/networking_lobby/Lobby.tscn")
 
-func _profile_channel(data: Dictionary):
+func _profile_channel(data: Dictionary) -> void:
 	var action :String= data.get("action")
 	if action == "ack":
 		if data.get("accepted", false):

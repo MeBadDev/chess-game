@@ -20,6 +20,13 @@ config/icon="res://icon.svg"
 Cursor="*uid://dyx4rwcrwxbfj"
 Networking="*uid://cy6cnvj7a3odd"
 
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/unsafe_void_return=2
+gdscript/warnings/confusable_local_declaration=2
+gdscript/warnings/confusable_local_usage=2
+
 [display]
 
 window/stretch/mode="canvas_items"

@@ -18,7 +18,7 @@ var is_mouse_hovering := false:
 		is_mouse_hovering = new_state
 
 var square_pos_on_board :Vector2i
-func setup(new_size:float, new_color:Color):
+func setup(new_size:float, new_color:Color) -> void:
 	custom_minimum_size = Vector2.ONE * new_size
 	color = new_color
 	square_color = color
@@ -26,5 +26,5 @@ func setup(new_size:float, new_color:Color):
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	mouse_entered.connect(func(): is_mouse_hovering = true)
-	mouse_exited.connect(func(): is_mouse_hovering = false)
+	mouse_entered.connect(func() -> void: is_mouse_hovering = true)
+	mouse_exited.connect(func() -> void: is_mouse_hovering = false)

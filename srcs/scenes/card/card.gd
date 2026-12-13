@@ -61,11 +61,11 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return warnings
 func _ready() -> void:
 	card.changed.connect(_update)
-	mouse_entered.connect(func(): is_mouse_hovering = true)
-	mouse_exited.connect(func(): is_mouse_hovering = false)
+	mouse_entered.connect(func() -> void: is_mouse_hovering = true)
+	mouse_exited.connect(func() -> void: is_mouse_hovering = false)
 	_update()
 
-func _update():
+func _update() -> void:
 	if not is_node_ready():
 		return
 	_active_side_node = _side_nodes[_active_side]

@@ -42,7 +42,7 @@ signal updated
 
 var pieces :Dictionary[Vector2i, VisualChessPiece] = {}
 
-func _on_mouse_entered():
+func _on_mouse_entered() -> void:
 	var hovered_control :Control = get_viewport().gui_get_hovered_control()
 	if hovered_control == self:
 		is_mouse_hovering = true
@@ -50,20 +50,21 @@ func _on_mouse_entered():
 func _ready() -> void:
 	_update_ui()
 	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(func(): is_mouse_hovering = false)
+	mouse_exited.connect(func() -> void: is_mouse_hovering = false)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		var mouse_button_event :InputEventMouseButton = event
+		if mouse_button_event.button_index == MOUSE_BUTTON_LEFT and mouse_button_event.is_pressed():
 			clicked.emit()
 
-func _free_all_child(node: Node):
+func _free_all_child(node: Node) -> void:
 	if not node:
 		return
 	for childs in node.get_children():
 		childs.queue_free()
 
-func _update_background_squares():
+func _update_background_squares() -> void:
 	if not background_grid:
 		return
 	_free_all_child(background_grid)
@@ -97,7 +98,7 @@ func display_to_real(display_coord: Vector2i) -> Vector2i:
 func real_to_display(real_coord: Vector2i) -> Vector2i:
 	return Vector2i(7 - real_coord.x, real_coord.y) if flipped else Vector2i(real_coord.x, 7 - real_coord.y)
 
-func render_position(chess_position: ChessPosition):
+func render_position(chess_position: ChessPosition) -> void:
 	_current_position = chess_position
 	_draw_position(chess_position)
 
@@ -114,7 +115,7 @@ func _draw_position(chess_position: ChessPosition) -> void:
 			for pos: Vector2i in chess_position.position[side][types]:
 				create_piece(types, side, pos)
 
-func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vector2i):
+func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vector2i) -> void:
 	if get_node_or_null("Pieces") == null:
 		return
 	var piece := Piece.create(piece_type, piece_side)
@@ -127,7 +128,7 @@ func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vec
 	
 	pieces[piece_pos] = piece_node
 
-func _update_ui():
+func _update_ui() -> void:
 	_update_background_squares()
 	updated.emit()
 	render_position(_current_position)

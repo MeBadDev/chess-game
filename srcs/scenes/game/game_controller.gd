@@ -2,7 +2,7 @@ extends Control
 
 
 @onready var board :ChessboardVisualizer = $Board
-@onready var card_container = $CardContainer
+@onready var card_container :CardContainer = $CardContainer
 @onready var black_openings_menu :CanvasLayer = $BlackSelectOpenings
 @onready var white_openings_menu :CanvasLayer = $WhiteSelectOpenings
 
@@ -27,7 +27,7 @@ func _ready() -> void:
 
 	Networking.send_game_action(&"request_state")
 
-func set_opening_menu_state(visible: bool):
+func set_opening_menu_state(visible: bool) -> void:
 	if local_side == Piece.SIDE.BLACK:
 		black_openings_menu.visible = visible
 	else:
@@ -75,7 +75,7 @@ func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictio
 	_apply_state(state)
 	if event == &"opening_chosen":
 		set_opening_menu_state(false)
-	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1))
+	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1) as int)
 	
 	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
 		set_opening_menu_state(true)
@@ -96,7 +96,8 @@ func _apply_state(state: Dictionary) -> void:
 		current_position = chess_pos
 		board.render_position(current_position)
 	
-	card_container.render_hand(state.get("hand", []))
+	var hand :Array[Dictionary] = state.get("hand", [])
+	card_container.render_hand(hand)
 	
 
 func _on_first_selection(pos: Vector2i) -> void:
@@ -128,7 +129,7 @@ func _on_square_clicked(pos: Vector2i) -> void:
 	
 	var selecting_new_square := (selected_square == Vector2i(-1, -1))
 	
-	if int(current_state.get("current_side", -1)) != int(local_side):
+	if int(current_state.get("current_side", -1) as Piece.SIDE) != int(local_side):
 		clear_indicators()
 		var piece :VisualChessPiece= board.pieces.get(pos)
 		if piece:
@@ -158,7 +159,7 @@ func _on_square_clicked(pos: Vector2i) -> void:
 func _on_card_play_requested(instance_id: int) -> void:
 	if current_state.is_empty():
 		return
-	if int(current_state.get("current_side", -1)) != int(local_side):
+	if int(current_state.get("current_side", -1) as Piece.SIDE) != int(local_side):
 		return
 	Networking.send_game_action(&"play_card", {
 		"instance_id": instance_id,
