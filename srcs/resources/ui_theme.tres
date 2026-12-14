@@ -1,0 +1,80 @@
+[gd_resource type="Theme" format=3 uid="uid://b0yfyiamluxj4"]
+
+[ext_resource type="FontFile" uid="uid://g2mdocy4rayh" path="res://srcs/fonts/Jua/Jua-Regular.ttf" id="1_fh8f6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fh8f6"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.4973135, 0.7418679, 0.87409216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fwbcu"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vs2e2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afmvy"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux0ev"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tb8o1"]
+bg_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+
+[resource]
+default_font = ExtResource("1_fh8f6")
+default_font_size = 24
+/fonts/Jua = ExtResource("1_fh8f6")
+Button/styles/hover = SubResource("StyleBoxFlat_fh8f6")
+Button/styles/normal = SubResource("StyleBoxFlat_fwbcu")
+ColorPickerButton/styles/normal = SubResource("StyleBoxFlat_vs2e2")
+Label/colors/font_outline_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+Label/constants/outline_size = 12
+LineEdit/styles/normal = SubResource("StyleBoxFlat_afmvy")
+RichTextLabel/colors/font_outline_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+RichTextLabel/constants/outline_size = 24
+TextEdit/styles/normal = SubResource("StyleBoxFlat_ux0ev")
+Tree/styles/panel = SubResource("StyleBoxFlat_tb8o1")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cdmjj4ibvx0ln"]
 
 [ext_resource type="Script" uid="uid://clm01gss3ebv3" path="res://srcs/scenes/menus/networking_lobby/multiplayer_list.gd" id="1_w86ib"]
+[ext_resource type="Material" uid="uid://dhfvyit84151v" path="res://srcs/resources/ui_background.tres" id="3_3v464"]
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="3_fwbcu"]
 
 [node name="MultiplayerList" type="Control" unique_id=703473660]
 layout_mode = 3
@@ -9,16 +11,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_fwbcu")
 script = ExtResource("1_w86ib")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1793405696]
+material = ExtResource("3_3v464")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.20930621, 0.25760075, 0.31650198, 1)
+color = Color(0.92941177, 0.96862745, 0.7411765, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=1516195852]
 layout_mode = 1
@@ -41,11 +45,15 @@ layout_mode = 2
 [node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1233927362]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=810155984]
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=959653949]
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 48
-text = "ROOM LIST"
+theme = ExtResource("3_fwbcu")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[wave]Anarchy Chess[/wave]"
+fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -107,6 +115,13 @@ max_length = 15
 
 [node name="HostSideOption" type="OptionButton" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1884926732]
 layout_mode = 2
+item_count = 3
+popup/item_0/text = "Black"
+popup/item_0/id = 0
+popup/item_1/text = "White"
+popup/item_1/id = 1
+popup/item_2/text = "Random"
+popup/item_2/id = 2
 
 [node name="CreateRoom" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=268835957]
 layout_mode = 2

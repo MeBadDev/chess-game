@@ -1,6 +1,26 @@
 [gd_scene format=3 uid="uid://bf8jg03ks2gfu"]
 
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="1_h5yj8"]
 [ext_resource type="Script" uid="uid://fttklg5a6jn5" path="res://srcs/scenes/menus/networking_lobby/lobby.gd" id="1_lobby"]
+[ext_resource type="Material" uid="uid://dhfvyit84151v" path="res://srcs/resources/ui_background.tres" id="3_n4tun"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37y46"]
+content_margin_left = 32.0
+content_margin_right = 32.0
+bg_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrsjc"]
+bg_color = Color(0.56173867, 0.43449205, 0.7967112, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.37506118, 0.15632331, 0.49908602, 1)
 
 [node name="Lobby" type="Control" unique_id=275506514]
 layout_mode = 3
@@ -9,9 +29,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_h5yj8")
 script = ExtResource("1_lobby")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1824638138]
+material = ExtResource("3_n4tun")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,60 +42,127 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.20930621, 0.25760075, 0.31650198, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=619565532]
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1748150093]
 layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -241.0
-offset_right = 243.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ColorRect/VBoxContainer" unique_id=1049615630]
+custom_maximum_size = Vector2(384, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_37y46")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/VBoxContainer/PanelContainer" unique_id=1037641324]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ColorRect/VBoxContainer/PanelContainer/VBoxContainer" unique_id=313192229]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "WAITING ROOM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoomNameLabel" type="Label" parent="ColorRect/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1313526455]
+layout_mode = 2
+text = "Room Title!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/VBoxContainer" unique_id=619565532]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=1967291052]
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/VBoxContainer/MarginContainer" unique_id=1967291052]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=313192229]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "LOBBY"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RoomNameLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1313526455]
-layout_mode = 2
-text = "Room"
-horizontal_alignment = 1
-
-[node name="HSeparator" type="HSeparator" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1325889132]
-layout_mode = 2
-
-[node name="PlayersLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1626336168]
+[node name="PlayersLabel" type="Label" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1626336168]
 layout_mode = 2
 text = "Players:"
 
-[node name="PlayerList" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=537341297]
+[node name="PlayerList" type="HBoxContainer" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer" unique_id=20997332]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HSeparator2" type="HSeparator" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=288532613]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1836776899]
-layout_mode = 2
-
-[node name="LeaveButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=518581178]
+[node name="FirstPlayerContainer" type="Panel" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList" unique_id=1257317496]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Leave"
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrsjc")
 
-[node name="StartButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1203469883]
-visible = false
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/FirstPlayerContainer" unique_id=2113847752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PlayerName" type="Label" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/FirstPlayerContainer/HBoxContainer" unique_id=574535059]
+layout_mode = 2
+text = "PLAYER NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerTitle" type="Label" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/FirstPlayerContainer/HBoxContainer" unique_id=1597652600]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7987912, 0.7987912, 0.79879117, 1)
+theme_override_colors/font_outline_color = Color(0.009459296, 0.052949212, 0.11201877, 1)
+text = "(host of the room)"
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList" unique_id=1505097604]
+layout_mode = 2
+text = "... VERSUS!!"
+
+[node name="SecondPlayerContainer" type="Panel" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList" unique_id=484620453]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Start"
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrsjc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/SecondPlayerContainer" unique_id=679492975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PlayerName" type="Label" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/SecondPlayerContainer/HBoxContainer" unique_id=2019534602]
+layout_mode = 2
+text = "PLAYER NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerTitle" type="Label" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/SecondPlayerContainer/HBoxContainer" unique_id=577631703]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7987912, 0.7987912, 0.79879117, 1)
+theme_override_colors/font_outline_color = Color(0.009459296, 0.052949212, 0.11201877, 1)
+text = "(host of the room)"
+
+[node name="Control" type="Control" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1892305855]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="VBoxContainer" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1472831122]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1203469883]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LET THE BATTLE START!"
+
+[node name="LeaveButton" type="Button" parent="ColorRect/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=518581178]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "I'd like to quit..."

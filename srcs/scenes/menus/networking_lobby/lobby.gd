@@ -1,12 +1,18 @@
 extends Control
 
-@onready var room_name_label :Label = $ColorRect/MarginContainer/VBoxContainer/RoomNameLabel
-@onready var player_list :VBoxContainer = $ColorRect/MarginContainer/VBoxContainer/PlayerList
-@onready var leave_button :Button = $ColorRect/MarginContainer/VBoxContainer/HBoxContainer/LeaveButton
-@onready var start_button :Button = $ColorRect/MarginContainer/VBoxContainer/HBoxContainer/StartButton
+@onready var room_name_label :Label = $ColorRect/VBoxContainer/PanelContainer/VBoxContainer/RoomNameLabel
+@onready var leave_button :Button = $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/LeaveButton
+@onready var start_button :Button = $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/StartButton
 
 @onready var game_scene :PackedScene = preload("res://srcs/scenes/game/game.tscn")
 
+@onready var local_player_name_label :Label= $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/FirstPlayerContainer/HBoxContainer/PlayerName
+@onready var opponent_player_name_label :Label= $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/SecondPlayerContainer/HBoxContainer/PlayerName
+
+@onready var local_player_title_label :Label = $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/FirstPlayerContainer/HBoxContainer/PlayerTitle
+@onready var opponent_player_title_label :Label = $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/PlayerList/SecondPlayerContainer/HBoxContainer/PlayerTitle
+var opponent :Profile
+var local_player :Profile
 func _ready() -> void:
 	Networking.room_updated.connect(_on_room_updated)
 	Networking.kicked_from_room.connect(_on_kicked)
@@ -19,35 +25,36 @@ func _on_room_updated(room: Room) -> void:
 	_render_room(room)
 
 func _render_room(room: Room) -> void:
-	for child in player_list.get_children():
-		child.queue_free()
-	
+	opponent = null
+	local_player = null
 	if room == null:
 		return
 	
 	room_name_label.text = room.name
 	
-	var local_peer_id := Networking.player_profile.peer_id
-	var is_host := room.owner.peer_id == local_peer_id
+	var is_host := room.owner.peer_id == Networking.player_profile.peer_id
 	start_button.visible = is_host
 	
 	for player in room.players:
-		var row := HBoxContainer.new()
-		
-		var name_label := Label.new()
-		name_label.text = player.username
-		if player.peer_id == room.owner.peer_id:
-			name_label.text += " (host)"
-		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(name_label)
-		
-		if is_host and player.peer_id != local_peer_id:
-			var kick_button := Button.new()
-			kick_button.text = "Kick"
-			kick_button.pressed.connect(_on_kick_pressed.bind(player.peer_id))
-			row.add_child(kick_button)
-		
-		player_list.add_child(row)
+		if player.peer_id == Networking.player_profile.peer_id:
+			local_player = player
+		else:
+			opponent = player
+	
+	if not opponent:
+		opponent_player_name_label.text = "Waiting for player..."
+		opponent_player_title_label.text = ""
+		return
+	local_player_name_label.text = local_player.username
+	opponent_player_name_label.text = opponent.username
+	
+	if is_host:
+		local_player_title_label.text = "(The Majesty)"
+		opponent_player_title_label.text = "(Traitor)"
+	else:
+		local_player_title_label.text = "(The Liberator)"
+		opponent_player_title_label.text = "(The Tyrant)"
+
 
 func _on_kick_pressed(peer_id: int) -> void:
 	Networking.client.send_message(Packet.create("room", {
