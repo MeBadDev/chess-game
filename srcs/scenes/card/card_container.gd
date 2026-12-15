@@ -37,6 +37,6 @@ func _on_card_gui_input(event: InputEvent, card_node: VisualCard) -> void:
 
 func _on_show_pressed() -> void:
 	currently_visible = !currently_visible
-	$CardContainer/HBoxContainer2/Show.text = "HIDE" if currently_visible else "SHOW"
+	$CardContainer/HBoxContainer2/Show.text = "HIDE CARDS..." if currently_visible else "SHOW CARDS!"
 	hbox.visible = currently_visible
 	input_blocker.visible = currently_visible

@@ -23,6 +23,8 @@ func _ready() -> void:
 	_refresh_rooms()
 
 func _refresh_rooms() -> void:
+	if not Networking.client.connected_to_server:
+		return
 	Networking.client.send_message(Packet.create("room", {"action": &"fetch"}))
 
 func _on_room_list_received(room_list: Array) -> void:
@@ -35,7 +37,7 @@ func _on_room_list_received(room_list: Array) -> void:
 		var owner_data :Dictionary = room_data.get("owner", {})
 		var room_card := room_card_template.duplicate() as Button
 		room_card.visible = true
-		room_card.text = "%s --- owned by %s" % [
+		room_card.text = "%s (Hosted by %s)" % [
 			room_data.get("name", "Room"),
 			owner_data.get("username", "Player")
 		]

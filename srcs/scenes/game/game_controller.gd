@@ -1,13 +1,13 @@
 extends Control
 
 
-@onready var board :ChessboardVisualizer = $Board
+@onready var board :ChessboardVisualizer = $PanelContainer/Board
 @onready var card_container :CardContainer = $CardContainer
 @onready var black_openings_menu :CanvasLayer = $BlackSelectOpenings
 @onready var white_openings_menu :CanvasLayer = $WhiteSelectOpenings
 
 @onready var game_over_menu: GameOverUI = $GameOverUI
-@onready var legal_move_indicate_storer := $Board/LegalMoveIndicator
+@onready var legal_move_indicate_storer := $PanelContainer/Board/LegalMoveIndicator
 
 var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_displayer/OpeningDisplayer.tscn")
 var legal_move_indicator :PackedScene = preload("res://srcs/scenes/board/legal_move_indicator/LegalMoveIndicator.tscn")
@@ -27,11 +27,11 @@ func _ready() -> void:
 
 	Networking.send_game_action(&"request_state")
 
-func set_opening_menu_state(visible: bool) -> void:
+func set_opening_menu_state(make_visible: bool) -> void:
 	if local_side == Piece.SIDE.BLACK:
-		black_openings_menu.visible = visible
+		black_openings_menu.visible = make_visible
 	else:
-		white_openings_menu.visible = visible
+		white_openings_menu.visible = make_visible
 
 func _on_opening_choice(openings: Array[StringName]) -> void:
 	_build_opening_buttons(openings)
@@ -75,7 +75,7 @@ func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictio
 	_apply_state(state)
 	if event == &"opening_chosen":
 		set_opening_menu_state(false)
-	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1) as int)
+	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1)) as GamePhase.PHASE
 	
 	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
 		set_opening_menu_state(true)

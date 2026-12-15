@@ -13,3 +13,5 @@ shader_parameter/scroll_speed = Vector2(0.35, 0.35)
 shader_parameter/wave_amp = 0.0249999994412
 shader_parameter/wave_freq = 0.60000000149012
 shader_parameter/wave_speed = 1.20000001788144
+shader_parameter/transparency = 1.0
+shader_parameter/darkness = 0.0

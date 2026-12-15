@@ -1,6 +1,6 @@
 extends Control
 
-@onready var room_name_label :Label = $ColorRect/VBoxContainer/PanelContainer/VBoxContainer/RoomNameLabel
+@onready var room_name_label :Label = $ColorRect/VBoxContainer/MarginContainer2/PanelContainer/VBoxContainer/RoomNameLabel
 @onready var leave_button :Button = $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/LeaveButton
 @onready var start_button :Button = $ColorRect/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/StartButton
 
@@ -42,6 +42,10 @@ func _render_room(room: Room) -> void:
 			opponent = player
 	
 	if not opponent:
+		# if opponent does not exists, player must be host
+		local_player_name_label.text = Networking.player_profile.username
+		local_player_title_label.text = "(The Majesty)"
+		
 		opponent_player_name_label.text = "Waiting for player..."
 		opponent_player_title_label.text = ""
 		return

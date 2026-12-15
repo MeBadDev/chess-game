@@ -28,8 +28,8 @@ static func deserialize(raw_data: PackedByteArray) -> Packet:
 
 	return new_packet
 
-static func create(channel_name: StringName, data: Dictionary) -> Packet:
+static func create(channel_name: StringName, payload: Dictionary) -> Packet:
 	var packet := Packet.new()
 	packet.channel = channel_name
-	packet.data = data
+	packet.data = payload
 	return packet

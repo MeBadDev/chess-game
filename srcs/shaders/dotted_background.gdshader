@@ -13,6 +13,8 @@ uniform float wave_amp : hint_range(0.0, 0.25, 0.005) = 0.04;
 uniform float wave_freq : hint_range(0.5, 15.0, 0.1) = 4.0;
 uniform float wave_speed : hint_range(0.0, 10.0, 0.1) = 2.0;
 
+// transparency
+uniform float gradiant_val: hint_range(0.0, 1.0, 0.01) = 1.0;
 void fragment() {
 	vec2 resolution = 1.0 / SCREEN_PIXEL_SIZE;
 	float min_dim = min(resolution.x, resolution.y);
@@ -35,7 +37,7 @@ void fragment() {
 		dist
 	);
 
-	float grad_value = mix(1.0, 0.5, UV.y - 0.2);
-	vec4 gradiant = vec4(grad_value, grad_value, grad_value, 1.0);
+	float grad_value = mix(1.0, 0.5, gradiant_val * (UV.y - 0.2));
+	vec4 gradiant = vec4(grad_value , grad_value, grad_value, 1);
 	COLOR = mix(bg_color, diamond_color, diamond_mask) * gradiant;
 }

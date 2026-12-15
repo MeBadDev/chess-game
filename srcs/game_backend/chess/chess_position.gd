@@ -189,7 +189,7 @@ func serialize() -> Dictionary:
 
 static func deserialize(data: Dictionary) -> ChessPosition:
 	var new_position := ChessPosition.new()
-	new_position.side_to_move = int(data.get("side_to_move", Piece.SIDE.WHITE))
+	new_position.side_to_move = int(data.get("side_to_move", Piece.SIDE.WHITE)) as Piece.SIDE
 
 	var raw_position :Dictionary = data.get("position", {})
 	var typed_position :Dictionary[Piece.SIDE, Dictionary] = {}
@@ -228,7 +228,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 	var piece_side := piece.piece_side
 	var other_side := Piece.other_side(piece_side)
 	var rank := from.y + 1
-	var file := from.x + 1
+	#var file := from.x + 1
 	
 	var legal_moves :Array[Vector2i] = []
 	if piece.piece_type == piece.TYPE.PAWN:

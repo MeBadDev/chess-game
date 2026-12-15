@@ -342,6 +342,9 @@ func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 		return
 
 	var position := session.state.current_position
+	if not position:
+		_send_error(peer_id, &"WTF", "no position??")
+		return
 	var piece := position.get_piece_at_pos(from)
 	
 	

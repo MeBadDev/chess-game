@@ -7,7 +7,7 @@ var socket := WebSocketPeer.new()
 signal connected
 signal disconnected
 
-var is_connected := false
+var connected_to_server := false
 var can_send_packets := false
 
 var channel_signals :Dictionary[StringName,Signal]
@@ -39,7 +39,7 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if not is_connected:
+		if not connected_to_server:
 			get_tree().quit()
 		socket.close()
 		await disconnected
@@ -57,10 +57,10 @@ func _handle_state() -> void:
 	var state := socket.get_ready_state()
 
 	if state == socket.STATE_OPEN:
-		if is_connected:
+		if connected_to_server:
 			return
 		
-		is_connected = true
+		connected_to_server = true
 		can_send_packets = true
 		connected.emit()
 	
@@ -70,14 +70,14 @@ func _handle_state() -> void:
 		can_send_packets = false
 	
 	if state == socket.STATE_CLOSED:
-		if not is_connected:
+		if not connected_to_server:
 			return
 		
 		var code := socket.get_close_code()
 		var reason := socket.get_close_reason()
 		print("WebSocket closed with code: %d, reason %s. Clean: %s" % [code, reason, code != -1])
 		
-		is_connected = false
+		connected_to_server = false
 		can_send_packets = false
 		
 		disconnected.emit()
@@ -85,8 +85,6 @@ func _handle_state() -> void:
 func send_message(packet: Packet) -> void:
 	if can_send_packets:
 		socket.send(packet.serialize(),WebSocketPeer.WRITE_MODE_BINARY)
-	else:
-		push_error("Can't send packets currently!")
 
 func handle_incoming_messages(raw_packet: PackedByteArray) -> void:
 	var packet := Packet.deserialize(raw_packet)
@@ -100,6 +98,6 @@ func _process(_delta: float) -> void:
 	socket.poll()
 	_handle_state()
 	
-	if is_connected:
+	if connected_to_server:
 		while socket.get_available_packet_count():
 			handle_incoming_messages(socket.get_packet())

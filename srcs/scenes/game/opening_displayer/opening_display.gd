@@ -1,4 +1,3 @@
-@tool
 extends PanelContainer
 class_name OpeningDisplay
 var is_mouse_hovering := false

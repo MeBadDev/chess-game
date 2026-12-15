@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://be0iacxmy8uoe" path="res://srcs/scenes/card/card.tscn" id="1_gvkeb"]
 [ext_resource type="Script" uid="uid://dbwjmx8m6yh2r" path="res://srcs/scenes/card/card_container.gd" id="1_ovd51"]
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="2_1fhn5"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=495353585]
 script = ExtResource("1_ovd51")
@@ -27,6 +28,7 @@ offset_top = -280.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+theme = ExtResource("2_1fhn5")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="CardContainer" unique_id=1099331453]
 layout_mode = 1
@@ -40,7 +42,7 @@ mouse_filter = 2
 [node name="Show" type="Button" parent="CardContainer/HBoxContainer2" unique_id=1938386166]
 z_index = 3
 layout_mode = 2
-text = "SHOW"
+text = "SHOW CARDS!"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CardContainer/HBoxContainer2" unique_id=111465795]
 visible = false
@@ -50,22 +52,32 @@ custom_maximum_size = Vector2(-1, 280)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_constants/separation = -40
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Card" parent="CardContainer/HBoxContainer2/HBoxContainer" unique_id=1281509487 instance=ExtResource("1_gvkeb")]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Card2" parent="CardContainer/HBoxContainer2/HBoxContainer" unique_id=1974005770 instance=ExtResource("1_gvkeb")]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Card3" parent="CardContainer/HBoxContainer2/HBoxContainer" unique_id=588414634 instance=ExtResource("1_gvkeb")]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Card4" parent="CardContainer/HBoxContainer2/HBoxContainer" unique_id=1401089238 instance=ExtResource("1_gvkeb")]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Card5" parent="CardContainer/HBoxContainer2/HBoxContainer" unique_id=985920739 instance=ExtResource("1_gvkeb")]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [connection signal="pressed" from="CardContainer/HBoxContainer2/Show" to="." method="_on_show_pressed"]

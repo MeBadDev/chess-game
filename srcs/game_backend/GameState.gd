@@ -4,24 +4,24 @@ class_name GameState
 
 const PROGRESS := GameProgress.PROGRESS
 
-var current_progress :GameProgress.PROGRESS = GameProgress.PROGRESS.CONTINUE
-var current_position :ChessPosition
-var end_condition :EndConditionCard
-var current_side := Piece.SIDE.WHITE
-var chess_move_left_this_turn := 1
-var moves_passed := 0
-var deck :Array[int] = []
-var cards :Dictionary[int, CardInstance] = {}
-var hand :Dictionary[Piece.SIDE, Array] = {
+@export_storage var current_progress :GameProgress.PROGRESS = GameProgress.PROGRESS.CONTINUE
+@export_storage var current_position :ChessPosition
+@export_storage var end_condition :EndConditionCard
+@export_storage var current_side := Piece.SIDE.WHITE
+@export_storage var chess_move_left_this_turn := 1
+@export_storage var moves_passed := 0
+@export_storage var deck :Array[int] = []
+@export_storage var cards :Dictionary[int, CardInstance] = {}
+@export_storage var hand :Dictionary[Piece.SIDE, Array] = {
 	Piece.SIDE.WHITE: [],
 	Piece.SIDE.BLACK: []
 }
-var mana :Dictionary[Piece.SIDE, int] = {
+@export_storage var mana :Dictionary[Piece.SIDE, int] = {
 	Piece.SIDE.WHITE: 0,
 	Piece.SIDE.BLACK: 0
 }
 
-var _next_card_instance_id := 1
+@export_storage var _next_card_instance_id := 1
 
 
 func add_card(type_id: StringName) -> CardInstance:

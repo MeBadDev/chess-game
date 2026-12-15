@@ -2,22 +2,66 @@
 
 [ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/game/game_controller.gd" id="1_j2uxf"]
 [ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="2_tvp1w"]
+[ext_resource type="Shader" uid="uid://rhsfs12mdg7r" path="res://srcs/shaders/dotted_background.gdshader" id="3_5i7k8"]
 [ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="3_viour"]
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="4_dmmvp"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="5_5i7k8"]
 [ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/useless_tip_box.gd" id="6_5kw6m"]
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="6_tvp1w"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="7_dmmvp"]
 [ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/game/game_over_ui.gd" id="7_j2uxf"]
+[ext_resource type="StyleBox" uid="uid://hkksn01o0at2" path="res://srcs/resources/style_boxes/important_panel.tres" id="7_viour"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5i7k8"]
+shader = ExtResource("3_5i7k8")
+shader_parameter/bg_color = Color(0.4099912, 0.53135026, 0.7821904, 1)
+shader_parameter/diamond_color = Color(0.6473993, 0.71510357, 0.9428212, 1)
+shader_parameter/diamond_density = 7.0
+shader_parameter/diamond_size = 0.35999999195328997
+shader_parameter/edge_softness = 0.0010000000475
+shader_parameter/scroll_speed = Vector2(0.343, -0.288)
+shader_parameter/wave_amp = 0.03999999910592
+shader_parameter/wave_freq = 5.70000007748624
+shader_parameter/wave_speed = 0.20000000298024
+shader_parameter/gradiant_val = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5i7k8"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.56078434, 0.43529412, 0.79607844, 1)
 
 [sub_resource type="Resource" id="Resource_b2suf"]
 script = ExtResource("3_viour")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrsjc"]
+shader = ExtResource("5_5i7k8")
+shader_parameter/blur_amount = 2.3330001108175
+shader_parameter/tint_color = Color(0.016533816, 0.024426617, 0.08444839, 0.84313726)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tvp1w"]
+shader = ExtResource("5_5i7k8")
+shader_parameter/blur_amount = 2.3330001108175
+shader_parameter/tint_color = Color(0.016533816, 0.024426617, 0.08444839, 0.84313726)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_37y46"]
 shader = ExtResource("5_5i7k8")
 shader_parameter/blur_amount = 2.8110001335225
 shader_parameter/tint_color = Color(0, 0, 0, 0.8)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37y46"]
-bg_color = Color(0.17550641, 0.36448157, 0.4257892, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kw6m"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.56173867, 0.43449205, 0.7967112, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.37506118, 0.15632331, 0.49908602, 1)
 
 [node name="Game" type="Control" unique_id=1540590080]
 layout_mode = 3
@@ -26,9 +70,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_tvp1w")
 script = ExtResource("1_j2uxf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1002838186]
+material = SubResource("ShaderMaterial_5i7k8")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,11 +84,27 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 
-[node name="Board" parent="." unique_id=2076508139 instance=ExtResource("2_tvp1w")]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1218930507]
+custom_minimum_size = Vector2(512, 512)
 layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5i7k8")
+
+[node name="Board" parent="PanelContainer" unique_id=2076508139 instance=ExtResource("2_tvp1w")]
+layout_mode = 2
 default_position = SubResource("Resource_b2suf")
 
-[node name="LegalMoveIndicator" type="Control" parent="Board" unique_id=1838650763]
+[node name="LegalMoveIndicator" type="Control" parent="PanelContainer/Board" unique_id=1838650763]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,12 +119,13 @@ mouse_filter = 2
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="BlackSelectOpenings" unique_id=1418593039]
-material = SubResource("ShaderMaterial_37y46")
+material = SubResource("ShaderMaterial_xrsjc")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_tvp1w")
 
 [node name="MarginContainer" type="MarginContainer" parent="BlackSelectOpenings/ColorRect" unique_id=150192482]
 layout_mode = 1
@@ -81,16 +144,20 @@ mouse_filter = 2
 
 [node name="Label" type="Label" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=990283906]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("7_dmmvp")
+theme_override_font_sizes/font_size = 48
 text = "You're Playing as Black!"
 horizontal_alignment = 1
 
 [node name="Label2" type="RichTextLabel" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=489538450]
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+theme_override_constants/outline_size = 11
 bbcode_enabled = true
-text = "Choose one of these [i]totally[/i] randomly selected, completely fair positions :)"
+text = "Choose one of these [wave]totally[/wave] randomly selected, [wave]completely fair[/wave] positions :)"
 fit_content = true
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Control" type="Control" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=526056821]
 custom_minimum_size = Vector2(0, 62.245)
@@ -98,7 +165,9 @@ layout_mode = 2
 
 [node name="OpeningDisplayContainer" type="HBoxContainer" parent="BlackSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=337351841]
 unique_name_in_owner = true
+clip_contents = true
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 16
 alignment = 1
 
@@ -106,13 +175,13 @@ alignment = 1
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="WhiteSelectOpenings" unique_id=545570198]
-material = SubResource("ShaderMaterial_37y46")
+material = SubResource("ShaderMaterial_tvp1w")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_behavior_recursive = 1
+theme = ExtResource("6_tvp1w")
 
 [node name="MarginContainer" type="MarginContainer" parent="WhiteSelectOpenings/ColorRect" unique_id=1612620230]
 layout_mode = 1
@@ -132,7 +201,8 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=1954911263]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("7_dmmvp")
+theme_override_font_sizes/font_size = 48
 text = "You're Playing as White!"
 horizontal_alignment = 1
 
@@ -145,11 +215,13 @@ horizontal_alignment = 1
 [node name="UselessTipBox" type="PanelContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer" unique_id=2116704549]
 layout_mode = 2
 size_flags_vertical = 6
-theme_override_styles/panel = SubResource("StyleBoxFlat_37y46")
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("7_viour")
 script = ExtResource("6_5kw6m")
 
 [node name="MarginContainer" type="MarginContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox" unique_id=863635878]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
@@ -157,9 +229,11 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox/MarginContainer" unique_id=954072841]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="WhiteSelectOpenings/ColorRect/MarginContainer/VBoxContainer/UselessTipBox/MarginContainer/VBoxContainer" unique_id=461363932]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("7_dmmvp")
 theme_override_font_sizes/font_size = 32
 text = "Did you know?"
 horizontal_alignment = 1
@@ -181,19 +255,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_behavior_recursive = 1
+theme = ExtResource("6_tvp1w")
 
-[node name="MarginContainer" type="MarginContainer" parent="GameOverUI/ColorRect" unique_id=2068336859]
+[node name="MarginContainer" type="PanelContainer" parent="GameOverUI/ColorRect" unique_id=232107525]
 layout_mode = 1
-anchors_preset = 13
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -184.5
-offset_right = 184.5
+anchor_bottom = 0.5
+offset_left = -305.0
+offset_top = -77.5
+offset_right = 305.0
+offset_bottom = 77.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_bottom = 32
+theme_override_styles/panel = SubResource("StyleBoxFlat_5kw6m")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/ColorRect/MarginContainer" unique_id=1664076406]
 layout_mode = 2
@@ -201,7 +278,8 @@ size_flags_vertical = 4
 
 [node name="Label" type="Label" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=842474683]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("7_dmmvp")
+theme_override_font_sizes/font_size = 48
 text = "Game Over!"
 horizontal_alignment = 1
 
@@ -210,7 +288,14 @@ layout_mode = 2
 text = "[insert why game overed here]"
 horizontal_alignment = 1
 
+[node name="Control" type="Control" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=74246640]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
 [node name="Label3" type="Label" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=569259666]
 layout_mode = 2
-text = "yes ill implement an actual game over screen later promise"
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.007843138, 0.05490196, 0.11372549, 1)
+theme_override_font_sizes/font_size = 16
+text = "(yes ill implement an actual game over screen later i promise)"
 horizontal_alignment = 1
