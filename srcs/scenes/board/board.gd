@@ -85,6 +85,16 @@ func _update_background_squares() -> void:
 			
 			new_square.square_pos_on_board = board_pos
 			new_square.gui_input.connect(_on_square_gui_input.bind(board_pos))
+			new_square.mouse_entered.connect(
+				func() -> void:
+					if pieces.get(board_pos):
+						pieces[board_pos].is_mouse_hovering = true
+			)
+			new_square.mouse_exited.connect(
+				func() -> void:
+					if pieces.get(board_pos):
+						pieces[board_pos].is_mouse_hovering = false
+			)
 			new_square.setup(square_size, square_color)
 
 

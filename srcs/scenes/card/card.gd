@@ -5,7 +5,6 @@ class_name VisualCard
 @export var card :Card
 
 
-var _hover_tween :Tween
 
 
 @onready var card_title_label:Label = $Visual/BackSide/MarginContainer/VBoxContainer/Label
@@ -33,4 +32,7 @@ func _update() -> void:
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	
+
+func set_card(new_card: Card) -> void:
+	card = new_card
+	_update()

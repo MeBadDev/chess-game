@@ -1,13 +1,13 @@
 extends Control
 
 
-@onready var board :ChessboardVisualizer = $PanelContainer/Board
+@onready var board :ChessboardVisualizer = $BoardContainer/Board
 @onready var card_container :CardContainer = $CardContainer
 @onready var black_openings_menu :CanvasLayer = $BlackSelectOpenings
 @onready var white_openings_menu :CanvasLayer = $WhiteSelectOpenings
 
 @onready var game_over_menu: GameOverUI = $GameOverUI
-@onready var legal_move_indicate_storer := $PanelContainer/Board/LegalMoveIndicator
+@onready var legal_move_indicate_storer := $BoardContainer/Board/LegalMoveIndicator
 
 var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_displayer/OpeningDisplayer.tscn")
 var legal_move_indicator :PackedScene = preload("res://srcs/scenes/board/legal_move_indicator/LegalMoveIndicator.tscn")
@@ -15,8 +15,16 @@ var legal_move_indicator :PackedScene = preload("res://srcs/scenes/board/legal_m
 var local_side :Piece.SIDE = Piece.SIDE.WHITE
 var current_state :Dictionary = {}
 var selected_square := Vector2i(-1, -1)
-
 var current_position :ChessPosition
+
+signal mana_count_changed(mana: int)
+signal turn_changed(side: Piece.SIDE, local_side: Piece.SIDE)
+
+var _current_mana: int = -1
+
+# assign to -1 because leaving it unassigned defaults to Piece.SIDE.WHITE which is not what we want
+@warning_ignore("int_as_enum_without_match")
+var _current_side :Piece.SIDE = -1 as Piece.SIDE
 func _ready() -> void:
 	Networking.game_opening_choice.connect(_on_opening_choice)
 	Networking.game_state_updated.connect(_on_state_updated)
@@ -75,18 +83,30 @@ func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictio
 	_apply_state(state)
 	if event == &"opening_chosen":
 		set_opening_menu_state(false)
-	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1)) as GamePhase.PHASE
-	
-	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
-		set_opening_menu_state(true)
 	
 	if local_side == Piece.SIDE.BLACK:
 		board.flipped = true
+	
+	var current_side :Piece.SIDE = state.get("current_side")
+	if current_side == null:
+		return
+	
+	if _current_side != current_side:
+		turn_changed.emit(current_side, local_side)
+		_current_side = current_side
+
 
 func _apply_state(state: Dictionary) -> void:
 	if state.is_empty():
 		print('no state')
 		return
+	
+	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1)) as GamePhase.PHASE
+	
+	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
+		set_opening_menu_state(true)
+	
+
 	
 	var position_data :Dictionary = state.get("position", {})
 	if not position_data.is_empty():
@@ -99,6 +119,10 @@ func _apply_state(state: Dictionary) -> void:
 	var hand :Array[Dictionary] = state.get("hand", [])
 	card_container.render_hand(hand)
 	
+	var mana_count :int = state["mana"][local_side]
+	if _current_mana != mana_count:
+		_current_mana = mana_count
+		mana_count_changed.emit(mana_count)
 
 func _on_first_selection(pos: Vector2i) -> void:
 	clear_indicators()

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bfaj4m4kccsds"]
+
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="1_1d0qv"]
+[ext_resource type="Script" uid="uid://dsdd1i7wervwb" path="res://srcs/scenes/game/resources_display/side_display.gd" id="2_lpm1b"]
+[ext_resource type="PackedScene" uid="uid://be0iacxmy8uoe" path="res://srcs/scenes/card/card.tscn" id="3_xjh0l"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_1356y"]
+
+[node name="SideDisplay" type="VBoxContainer" unique_id=1852923662]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("1_1d0qv")
+alignment = 1
+script = ExtResource("2_lpm1b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1727272923]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1952952054]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=308631397]
+layout_mode = 2
+text = "Active End Condition"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=292522231]
+layout_mode = 2
+alignment = 1
+
+[node name="Card" parent="VBoxContainer/HBoxContainer" unique_id=1281509487 instance=ExtResource("3_xjh0l")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(225, 315)
+custom_maximum_size = Vector2(225, 315)
+layout_mode = 2
+
+[node name="TurnLabel" type="RichTextLabel" parent="." unique_id=115384936]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
+theme_override_fonts/normal_font = ExtResource("6_1356y")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "Waiting for opponent..."
+horizontal_alignment = 1
+vertical_alignment = 1

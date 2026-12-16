@@ -7,10 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="4_dmmvp"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="5_5i7k8"]
 [ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/useless_tip_box.gd" id="6_5kw6m"]
+[ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_736cx"]
+[ext_resource type="Script" uid="uid://ujvyqibt3qdb" path="res://srcs/scenes/game/resources_display/mana_display.gd" id="6_rwlva"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="6_tvp1w"]
 [ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="7_dmmvp"]
 [ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/game/game_over_ui.gd" id="7_j2uxf"]
 [ext_resource type="StyleBox" uid="uid://hkksn01o0at2" path="res://srcs/resources/style_boxes/important_panel.tres" id="7_viour"]
+[ext_resource type="PackedScene" uid="uid://bfaj4m4kccsds" path="res://srcs/scenes/game/side_display.tscn" id="9_rwlva"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i7k8"]
 shader = ExtResource("3_5i7k8")
@@ -84,7 +87,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.073319875, 0.12318831, 0.013915732, 1)
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1218930507]
+[node name="BoardContainer" type="PanelContainer" parent="." unique_id=1218930507]
 custom_minimum_size = Vector2(512, 512)
 layout_mode = 1
 anchors_preset = 8
@@ -98,13 +101,14 @@ offset_right = 256.0
 offset_bottom = 256.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5i7k8")
 
-[node name="Board" parent="PanelContainer" unique_id=2076508139 instance=ExtResource("2_tvp1w")]
+[node name="Board" parent="BoardContainer" unique_id=2076508139 instance=ExtResource("2_tvp1w")]
 layout_mode = 2
 default_position = SubResource("Resource_b2suf")
 
-[node name="LegalMoveIndicator" type="Control" parent="PanelContainer/Board" unique_id=1838650763]
+[node name="LegalMoveIndicator" type="Control" parent="BoardContainer/Board" unique_id=1838650763]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,6 +116,48 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="GameOverlay" type="CanvasLayer" parent="." unique_id=491098062]
+
+[node name="ResourceOverlay" type="Control" parent="GameOverlay" unique_id=566904175]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 159.0
+offset_bottom = 117.0
+theme = ExtResource("6_tvp1w")
+
+[node name="ManaDisplay" type="MarginContainer" parent="GameOverlay/ResourceOverlay" unique_id=1643429162]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("6_rwlva")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameOverlay/ResourceOverlay/ManaDisplay" unique_id=81441261]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverlay/ResourceOverlay/ManaDisplay/HBoxContainer" unique_id=1284144346]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="GameOverlay/ResourceOverlay/ManaDisplay/HBoxContainer/VBoxContainer" unique_id=1173628418]
+layout_mode = 2
+texture = ExtResource("6_736cx")
+
+[node name="Label" type="Label" parent="GameOverlay/ResourceOverlay/ManaDisplay/HBoxContainer/VBoxContainer" unique_id=1656045051]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_dmmvp")
+text = "MANA"
+
+[node name="Label" type="Label" parent="GameOverlay/ResourceOverlay/ManaDisplay/HBoxContainer" unique_id=1339945481]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "x0"
+
+[node name="SideDisplay" parent="GameOverlay" unique_id=1852923662 instance=ExtResource("9_rwlva")]
 
 [node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("4_dmmvp")]
 
@@ -299,3 +345,5 @@ theme_override_colors/font_outline_color = Color(0.007843138, 0.05490196, 0.1137
 theme_override_font_sizes/font_size = 16
 text = "(yes ill implement an actual game over screen later i promise)"
 horizontal_alignment = 1
+
+[connection signal="mana_count_changed" from="." to="GameOverlay/ResourceOverlay/ManaDisplay" method="_on_game_mana_count_changed"]

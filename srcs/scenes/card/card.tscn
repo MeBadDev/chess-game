@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bl6eogcdxvjyd" path="res://srcs/game_backend/card/Card.gd" id="4_3i3h0"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="5_fd1hn"]
 [ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_6cf17"]
+[ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="6_fd1hn"]
 
 [sub_resource type="Resource" id="Resource_fienv"]
 script = ExtResource("4_3i3h0")
@@ -94,13 +95,22 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer" unique_id=668862911]
+[node name="Label" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer" unique_id=277040532]
+custom_minimum_size = Vector2(10, 32)
+clip_contents = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_6cf17")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Card Title"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("6_fd1hn")
+watch_text_change = true
+max_font_size = 42
+metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
 [node name="TextureRect" type="TextureRect" parent="Visual/BackSide/MarginContainer/VBoxContainer" unique_id=888945356]
 layout_mode = 2
@@ -122,7 +132,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_7xy7j")
 
-[node name="Label2" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=56312646]
+[node name="Label2" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=1650396004]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -133,10 +143,16 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 10
 text = "Card Description
 
 Lets see what a really long card description looks like"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("6_fd1hn")
+watch_text_change = true
+max_font_size = 16
+metadata/_custom_type_script = "uid://d11kfgsd6jgt"

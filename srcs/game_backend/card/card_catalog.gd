@@ -3,7 +3,7 @@ class_name CardCatalog
 
 
 const DEFAULT_EFFECT_TYPE :StringName = &"plus_2_mana"
-const DEFAULT_END_CONDITION_TYPE :StringName = &"force_stop_in_10"
+const DEFAULT_END_CONDITION_TYPE :StringName = &"king_capture"
 
 
 static var _effect_card_id :Dictionary[StringName, GDScript] = {
@@ -12,7 +12,8 @@ static var _effect_card_id :Dictionary[StringName, GDScript] = {
 }
 
 static var _end_condition_card_id: Dictionary[StringName, GDScript] = {
-	&"force_stop_in_10": ForceStopIn10
+	&"force_stop_in_10": ForceStopIn10,
+	&"king_capture": KingCapture
 }
 
 

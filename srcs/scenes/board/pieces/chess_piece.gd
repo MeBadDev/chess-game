@@ -67,8 +67,11 @@ func _ready() -> void:
 func tween_jump() -> void:
 	var tween := get_tree().create_tween()
 	var jump_target := Vector2(0, -24)
-
-	tween.tween_property(texture_rect, "offset_transform_position", jump_target, 0.08) \
+	
+	tween.parallel().tween_property(texture_rect, "scale", Vector2.ONE, fade_out_time)
+	tween.parallel().tween_property(texture_rect, "rotation_degrees", 0, fade_in_time)
+		
+	tween.parallel().tween_property(texture_rect, "offset_transform_position", jump_target, 0.08) \
 		.set_trans(Tween.TRANS_QUAD) \
 		.set_ease(Tween.EASE_OUT)
 

@@ -218,6 +218,11 @@ func get_piece_at_pos(pos: Vector2i) -> Piece:
 	var piece :Piece= piece_lookup_dict.get(pos)
 	return piece
 
+func lookup_piece(type: Piece.TYPE, side: Piece.SIDE) -> Array[Vector2i]:
+	var squares :Array[Vector2i]= position.get(side, {}).get(type, [])
+	
+	# BRUH ARRAYS PASS BY REFERENCE
+	return squares.duplicate()
 
 func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 	var piece := get_piece_at_pos(from)
