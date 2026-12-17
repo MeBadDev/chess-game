@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://co8c3rik3eq8j"]
 
+[ext_resource type="Script" uid="uid://c43d045lselhu" path="res://srcs/scenes/board/legal_move_indicator/legal_move_indicator.gd" id="1_qkndv"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv3pe"]
-bg_color = Color(0, 0, 0, 0.72156864)
+bg_color = Color(0.14622876, 0.14622876, 0.1462287, 1)
 corner_radius_top_left = 64
 corner_radius_top_right = 64
 corner_radius_bottom_right = 64
@@ -16,7 +18,9 @@ offset_left = -32.0
 offset_top = -32.0
 offset_right = 32.0
 offset_bottom = 32.0
+offset_transform_enabled = true
 mouse_filter = 2
+script = ExtResource("1_qkndv")
 
 [node name="LegalMoveIndicator" type="Panel" parent="." unique_id=909835271]
 layout_mode = 1

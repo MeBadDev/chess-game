@@ -2,12 +2,16 @@
 
 extends OpeningPosition
 
-class_name SicilianNajdorf
+func get_opening_name() -> String:
+	return "Sicilian Defense: Najdorf Variation"
 
+func get_opening_description() -> String:
+	return "wow najdorf sicilian i feel like a grandmaster just watching this"
+
+func get_opening_id() -> StringName:
+	return &"najdorf_sicilian"
 
 func _init() -> void:
-	name = "Sicilian Defense: Najdorf Variation"
-	description = "wow najdorf sicilian i feel like a grandmaster just watching this"
 	position = {
 		Piece.SIDE.WHITE: {
 			Piece.TYPE.PAWN: encode_arr_as_vec(["a2", "b2", "c2", "e4", "f2", "g2", "h2"]),

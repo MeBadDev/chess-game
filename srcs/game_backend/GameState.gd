@@ -3,7 +3,6 @@ class_name GameState
 
 
 const PROGRESS := GameProgress.PROGRESS
-
 @export_storage var current_progress :GameProgress.PROGRESS = GameProgress.PROGRESS.CONTINUE
 @export_storage var current_position :ChessPosition
 @export_storage var end_condition :EndConditionCard

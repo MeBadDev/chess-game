@@ -2,12 +2,16 @@
 
 extends OpeningPosition
 
-class_name FourKnightsGame
+func get_opening_name() -> String:
+	return "Four Knights Game: Italian Variation"
 
+func get_opening_description() -> String:
+	return "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"
+
+func get_opening_id() -> StringName:
+	return &"four_knights_italian"
 
 func _init() -> void:
-	name = "Four Knights Game: Italian Variation"
-	description = "A classic symmetry variation! Probably the most common opening but I'm too lazy to fact check"
 	position = {
 		Piece.SIDE.WHITE: {
 			Piece.TYPE.PAWN: encode_arr_as_vec(["a2", "b2", "c2", "d2", "e4", "f2", "g2", "h2"]),

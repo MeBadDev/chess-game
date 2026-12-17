@@ -2,12 +2,16 @@
 
 extends OpeningPosition
 
-class_name FoolsMate
+func get_opening_name() -> String:
+	return "Fool's Mate"
 
+func get_opening_description() -> String:
+	return "how not to play chess"
+
+func get_opening_id() -> StringName:
+	return &"fools_mate"
 
 func _init() -> void:
-	name = "Fool's Mate"
-	description = "how not to play chess"
 	position = {
 		Piece.SIDE.WHITE: {
 			Piece.TYPE.PAWN: encode_arr_as_vec(["a2", "b2", "c2", "d2", "e2", "f3", "g4", "h2"]),

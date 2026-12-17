@@ -1,21 +1,38 @@
 extends RefCounted
 class_name OpeningCatalog
 
+const OPENING_PATH := "res://srcs/game_backend/chess/starting_positions/"
+static var _openings :Dictionary[StringName, GDScript] = {}
 
-static var OPENINGS :Dictionary[StringName, GDScript] = {
-	&"standard": OpeningPosition,
-	&"fools_mate": FoolsMate,
-	&"four_knights_italian": FourKnightsGame,
-	&"najdorf_sicilian": SicilianNajdorf
-}
-
-
+static func get_openings() -> Dictionary[StringName, GDScript]:
+	if _openings.is_empty():
+		var dir := DirAccess.open(OPENING_PATH)
+		
+		for file in dir.get_files():
+			if not file.ends_with(".gd"):
+				continue
+		
+			var script_path := OPENING_PATH.path_join(file)
+			var script :GDScript= load(script_path)
+			
+			if script == null or script.is_abstract() or not script.can_instantiate():
+				continue
+			
+			var raw_obj :Variant = script.new()
+			
+			if not raw_obj is OpeningPosition:
+				continue
+			
+			var position_id := (raw_obj as OpeningPosition).get_opening_id()
+			_openings[position_id] = script
+	
+	return _openings
 static func has_opening(opening_id: StringName) -> bool:
-	return OPENINGS.has(opening_id)
+	return get_openings().has(opening_id)
 
 
 static func create(opening_id: StringName) -> OpeningPosition:
-	var script :GDScript = OPENINGS.get(opening_id)
+	var script :GDScript = get_openings().get(opening_id)
 	if script == null:
 		return null
 	return script.new() as OpeningPosition
@@ -23,7 +40,7 @@ static func create(opening_id: StringName) -> OpeningPosition:
 
 static func get_ids() -> Array[StringName]:
 	var ids :Array[StringName] = []
-	for opening_id: StringName in OPENINGS:
+	for opening_id: StringName in get_openings():
 		ids.append(opening_id)
 	return ids
 
@@ -37,14 +54,14 @@ static func get_by_id(id:StringName) -> OpeningPosition:
 
 static func list_for_choice() -> Array[Dictionary]:
 	var entries :Array[Dictionary] = []
-	for opening_id: StringName in OPENINGS:
+	for opening_id: StringName in get_openings():
 		var opening := create(opening_id)
 		if opening == null:
 			continue
 		entries.append({
 			"id": opening_id,
-			"name": opening.name,
-			"description": opening.description
+			"name": opening.get_opening_name(),
+			"description": opening.get_opening_description()
 		})
 	return entries
 

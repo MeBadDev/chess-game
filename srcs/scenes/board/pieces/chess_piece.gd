@@ -3,7 +3,7 @@
 extends Control
 class_name VisualChessPiece
 
-@export var piece :Piece:
+var piece :Piece:
 	set(new_piece):
 		piece = new_piece
 		_update()
@@ -17,12 +17,13 @@ var is_mouse_hovering := false:
 	set(new_state):
 		if new_state == is_mouse_hovering:
 			return
-
-		var tween := get_tree().create_tween()
+		var tween := create_tween()
 		if new_state == true:
+			z_index = 10
 			tween.parallel().tween_property(texture_rect, "scale", Vector2.ONE * 1.4, fade_in_time)
 			tween.parallel().tween_property(texture_rect, "rotation_degrees", randf_range(-40, 40), fade_in_time)
 		else:
+			z_index = 0
 			tween.parallel().tween_property(texture_rect, "scale", Vector2.ONE, fade_out_time)
 			tween.parallel().tween_property(texture_rect, "rotation_degrees", 0, fade_in_time)
 		

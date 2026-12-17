@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="1_10hqy"]
 [ext_resource type="Script" uid="uid://clnt2jjcwnah8" path="res://srcs/scenes/game/opening_displayer/opening_display.gd" id="1_tkfea"]
 [ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="2_mbtav"]
-[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="3_25ajl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10hqy"]
 bg_color = Color(0.56173867, 0.43449205, 0.7967112, 1)
@@ -12,9 +11,6 @@ border_width_top = 8
 border_width_right = 8
 border_width_bottom = 8
 border_color = Color(0.37506118, 0.15632331, 0.49908602, 1)
-
-[sub_resource type="Resource" id="Resource_f3si1"]
-script = ExtResource("3_25ajl")
 
 [node name="OpeningDisplay" type="PanelContainer" unique_id=88317354]
 custom_maximum_size = Vector2(280, 450)
@@ -51,7 +47,6 @@ custom_maximum_size = Vector2(192, 192)
 layout_mode = 2
 mouse_filter = 2
 square_size = 24
-default_position = SubResource("Resource_f3si1")
 disable_child_input = true
 disable_self_input = true
 

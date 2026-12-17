@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://fddmd2v1daed"]
+
+[ext_resource type="Script" uid="uid://fefrxt6n1fqf" path="res://addons/gdscript_check/load_all_scripts_node.gd" id="1_01xhn"]
+
+[node name="LoadAllScripts" type="Node" unique_id=1948857945]
+script = ExtResource("1_01xhn")

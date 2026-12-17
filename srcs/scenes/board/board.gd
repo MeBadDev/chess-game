@@ -10,16 +10,18 @@ class_name ChessboardVisualizer
 	set(new_color):
 		dark_square_color = new_color
 		_update_ui()
+
 @export var light_square_color :Color:
 	set(new_color):
 		light_square_color = new_color
 		_update_ui()
 
-@export var default_position:= OpeningPosition.new():
+var default_position :OpeningPosition = StandardPosition.new():
 	set(new_opening_pos):
 		default_position = new_opening_pos
 		_update_ui()
-@export var flipped := false:
+
+var flipped := false:
 	set(new_state):
 		if new_state == flipped:
 			return

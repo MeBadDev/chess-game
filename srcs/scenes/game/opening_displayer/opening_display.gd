@@ -42,8 +42,8 @@ func display_position_id(position_id: StringName) -> void:
 	
 	_position_id = position_id
 	var display_position := OpeningCatalog.get_by_id(position_id)
-	var new_board_name := display_position.name
-	var new_board_description := display_position.description
+	var new_board_name := display_position.get_opening_name()
+	var new_board_description := display_position.get_opening_description()
 	
 	board.render_position(display_position)
 	

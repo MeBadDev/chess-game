@@ -1,9 +1,7 @@
 @tool
 extends Control
 class_name VisualCard
-
-@export var card :Card
-
+var card :Card
 
 
 

@@ -63,7 +63,7 @@ func start_game(room: Room) -> bool:
 	var guest_piece_side := Piece.other_side(host_piece_side)
 
 	var state := GameState.new()
-	state.current_position = OpeningPosition.new()
+	state.current_position = StandardPosition.new()
 	state.end_condition = CardCatalog.get_default_end_condition()
 	state.current_side = Piece.SIDE.WHITE
 	state.current_progress = GameProgress.PROGRESS.CONTINUE

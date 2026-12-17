@@ -1,13 +1,14 @@
-@tool
+extends OpeningPosition
+class_name StandardPosition 
 
-extends ChessPosition
-class_name OpeningPosition
+func get_opening_name() -> String:
+	return "Standard Position"
 
+func get_opening_description() -> String:
+	return "The classic position that every chess nerds knows and love!"
 
-@export var name := "Standard Position"
-@export var description := "The ancient position that every chess nerd knows and loves!"
-
-
+func get_opening_id() -> StringName:
+	return &"standard"
 
 func _init() -> void:
 	position = {

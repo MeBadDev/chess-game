@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c384u8fmriuok" path="res://srcs/scenes/game/game_controller.gd" id="1_j2uxf"]
 [ext_resource type="PackedScene" uid="uid://bc1runcycnwp" path="res://srcs/scenes/board/Board.tscn" id="2_tvp1w"]
 [ext_resource type="Shader" uid="uid://rhsfs12mdg7r" path="res://srcs/shaders/dotted_background.gdshader" id="3_5i7k8"]
-[ext_resource type="Script" uid="uid://dh7y6vvohote" path="res://srcs/game_backend/chess/starting_positions/starting_positions.gd" id="3_viour"]
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="4_dmmvp"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="5_5i7k8"]
 [ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/useless_tip_box.gd" id="6_5kw6m"]
@@ -35,9 +34,6 @@ border_width_top = 16
 border_width_right = 16
 border_width_bottom = 16
 border_color = Color(0.56078434, 0.43529412, 0.79607844, 1)
-
-[sub_resource type="Resource" id="Resource_b2suf"]
-script = ExtResource("3_viour")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xrsjc"]
 shader = ExtResource("5_5i7k8")
@@ -106,7 +102,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5i7k8")
 
 [node name="Board" parent="BoardContainer" unique_id=2076508139 instance=ExtResource("2_tvp1w")]
 layout_mode = 2
-default_position = SubResource("Resource_b2suf")
 
 [node name="LegalMoveIndicator" type="Control" parent="BoardContainer/Board" unique_id=1838650763]
 layout_mode = 1
