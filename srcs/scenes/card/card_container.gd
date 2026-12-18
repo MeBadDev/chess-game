@@ -23,7 +23,7 @@ func render_hand(entries: Array[Dictionary]) -> void:
 		var card_definition := CardCatalog.get_effect_card(type_id)
 		if card_definition == null:
 			continue
-		
+	
 		var card_node := card_scene.instantiate() as VisualCard
 		card_node.card = card_definition
 		card_node.set_meta("instance_id", int(entry.get("id", -1)))
@@ -34,9 +34,52 @@ func render_hand(entries: Array[Dictionary]) -> void:
 func _on_card_gui_input(event: InputEvent, card_node: VisualCard) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		card_play_requested.emit(int(card_node.get_meta("instance_id", -1)))
+		toggle_visibility()
+
+func fade_in() -> void:
+	hbox.visible = true
+	input_blocker.visible = currently_visible
+	
+	var tween := create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	
+	tween.tween_property(input_blocker, "modulate", Color.WHITE, 0.15)
+	var cards := hbox.get_children()
+	for i in cards.size():
+		var card := cards[i]
+		card.offset_transform_position = Vector2(0, 275)
+		tween.parallel().tween_property(card, "offset_transform_position", Vector2.ZERO, 0.2).set_delay(i * 0.1)
+	currently_visible = true
+		
+func fade_out() -> void:
+	var tween := create_tween()
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	
+	tween.tween_property(input_blocker, "modulate", Color.TRANSPARENT, 0.15)
+
+	var cards := hbox.get_children()
+	for i in cards.size():
+		var card := cards[i]
+		card.offset_transform_position = Vector2(0, 0)
+		tween.parallel().tween_property(card, "offset_transform_position", Vector2(0, 275), 0.2).set_delay(i * 0.1)
+	
+	await tween.finished
+	hbox.visible = false
+	currently_visible = false
+	input_blocker.visible = currently_visible
+
+func toggle_visibility() -> void:
+	currently_visible = !currently_visible
+	
+	
+	$CardContainer/HBoxContainer2/Show.text = "HIDE CARDS..." if currently_visible else "SHOW CARDS!"
+	
+	if currently_visible:
+		fade_in()
+	else:
+		fade_out()
 
 func _on_show_pressed() -> void:
-	currently_visible = !currently_visible
-	$CardContainer/HBoxContainer2/Show.text = "HIDE CARDS..." if currently_visible else "SHOW CARDS!"
-	hbox.visible = currently_visible
-	input_blocker.visible = currently_visible
+	toggle_visibility()

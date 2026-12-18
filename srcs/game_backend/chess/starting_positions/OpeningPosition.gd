@@ -1,4 +1,3 @@
-@tool
 @abstract extends ChessPosition
 class_name OpeningPosition
 

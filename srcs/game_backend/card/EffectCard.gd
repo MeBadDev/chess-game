@@ -1,8 +1,12 @@
-@tool
 @abstract extends Card
 class_name EffectCard
 
 
-@export var mana_cost := 1
 
 @abstract func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, _targets: Dictionary = {}) -> GameState
+
+@abstract func get_mana_cost() -> int
+
+@abstract func get_action_string() -> String
+func get_card_texture() -> Texture2D:
+	return preload("res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png")

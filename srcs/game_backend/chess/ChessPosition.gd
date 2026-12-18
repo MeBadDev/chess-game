@@ -1,4 +1,4 @@
-extends Resource
+extends RefCounted
 
 
 ## Helper class that handles everything on a chess position, including things like castling and en passant.

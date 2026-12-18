@@ -2,9 +2,9 @@ extends RefCounted
 class_name OpeningCatalog
 
 const OPENING_PATH := "res://srcs/game_backend/chess/starting_positions/"
-static var _openings :Dictionary[StringName, GDScript] = {}
+static var _openings :Dictionary[StringName, OpeningPosition] = {}
 
-static func get_openings() -> Dictionary[StringName, GDScript]:
+static func get_openings() -> Dictionary[StringName, OpeningPosition]:
 	if _openings.is_empty():
 		var dir := DirAccess.open(OPENING_PATH)
 		
@@ -14,7 +14,6 @@ static func get_openings() -> Dictionary[StringName, GDScript]:
 		
 			var script_path := OPENING_PATH.path_join(file)
 			var script :GDScript= load(script_path)
-			
 			if script == null or script.is_abstract() or not script.can_instantiate():
 				continue
 			
@@ -24,18 +23,12 @@ static func get_openings() -> Dictionary[StringName, GDScript]:
 				continue
 			
 			var position_id := (raw_obj as OpeningPosition).get_opening_id()
-			_openings[position_id] = script
+			_openings[position_id] = raw_obj
 	
 	return _openings
 static func has_opening(opening_id: StringName) -> bool:
 	return get_openings().has(opening_id)
 
-
-static func create(opening_id: StringName) -> OpeningPosition:
-	var script :GDScript = get_openings().get(opening_id)
-	if script == null:
-		return null
-	return script.new() as OpeningPosition
 
 
 static func get_ids() -> Array[StringName]:
@@ -50,12 +43,12 @@ static func pick_random_id() -> StringName:
 	return ids.pick_random()
 
 static func get_by_id(id:StringName) -> OpeningPosition:
-	return create(id)
+	return get_openings().get(id, null)
 
 static func list_for_choice() -> Array[Dictionary]:
 	var entries :Array[Dictionary] = []
 	for opening_id: StringName in get_openings():
-		var opening := create(opening_id)
+		var opening := get_by_id(opening_id)
 		if opening == null:
 			continue
 		entries.append({

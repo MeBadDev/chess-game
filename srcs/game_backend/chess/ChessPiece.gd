@@ -1,5 +1,4 @@
-@tool 
-extends Resource
+extends RefCounted
 class_name Piece
 
 
@@ -30,15 +29,9 @@ const VALUE :Dictionary[TYPE, int] = {
 	TYPE.QUEEN: 9
 }
 
-@export var piece_type: TYPE:
-	set(new_type):
-		piece_type = new_type
-		changed.emit()
+@export var piece_type: TYPE
 
-@export var piece_side: SIDE:
-	set(new_side):
-		piece_side = new_side
-		changed.emit()
+@export var piece_side: SIDE
 
 static func other_side(side: Piece.SIDE) -> Piece.SIDE:
 	return Piece.SIDE.BLACK if side == Piece.SIDE.WHITE else Piece.SIDE.WHITE

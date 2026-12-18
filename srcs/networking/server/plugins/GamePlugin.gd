@@ -68,8 +68,8 @@ func start_game(room: Room) -> bool:
 	state.current_side = Piece.SIDE.WHITE
 	state.current_progress = GameProgress.PROGRESS.CONTINUE
 
-	for type_id: StringName in CardCatalog.default_deck():
-		state.add_card_to_deck(type_id)
+	for card in CardCatalog.default_deck():
+		state.add_card_to_deck(card.get_card_id())
 	state.deck.shuffle()
 	state.draw(Piece.SIDE.WHITE, 3)
 	state.draw(Piece.SIDE.BLACK, 3)
@@ -234,7 +234,7 @@ func _handle_choose_opening(peer_id: int, msg: Dictionary) -> void:
 	var raw_opening_id :Variant= msg.get("opening_id")
 	
 	var opening_id := StringName(raw_opening_id)
-	var opening := OpeningCatalog.create(opening_id)
+	var opening := OpeningCatalog.get_by_id(opening_id)
 	if opening == null:
 		_send_error(peer_id, &"INVALID_OPENING", "Unknown opening `%s`." % opening_id)
 		return
@@ -289,7 +289,7 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	if card == null:
 		_send_error(peer_id, &"UNKNOWN_CARD", "Unknown card type `%s`." % instance.type_id)
 		return
-	if session.state.mana[side] < card.mana_cost:
+	if session.state.mana[side] < card.get_mana_cost():
 		_send_error(peer_id, &"NOT_ENOUGH_MANA", "Not enough mana to play that card.")
 		return
 
@@ -299,18 +299,19 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	if next_state == null:
 		_send_error(peer_id, &"CARD_FAILED", "The card could not be activated.")
 		return
-
 	session.state = next_state
-	session.state.mana[side] -= card.mana_cost
+	session.state.mana[side] -= card.get_mana_cost()
 	session.state.remove_card_from_hand(side, instance_id)
-
+	
 	card_played.emit(session.room_id, side, instance_id)
 	_broadcast_state(session, &"card_played", {
 		"instance_id": instance_id,
 		"type_id": instance.type_id,
 		"side": int(side)
 	})
-
+	
+	if session.state.chess_move_left_this_turn <= 0:
+		_finish_turn(session, {})
 
 func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 	var session := _get_session(peer_id)

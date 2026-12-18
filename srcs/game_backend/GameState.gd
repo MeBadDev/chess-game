@@ -84,7 +84,7 @@ func serialize_for(viewer_side: Piece.SIDE, revealed: Array[Dictionary] = []) ->
 		"current_side": int(current_side),
 		"progress": int(current_progress),
 		"position": current_position.serialize() if current_position else {},
-		"end_condition": end_condition.type_id if end_condition else &"",
+		"end_condition": end_condition.get_card_id() if end_condition else &"",
 		"move_left": chess_move_left_this_turn,
 		"mana": [mana[Piece.SIDE.WHITE], mana[Piece.SIDE.BLACK]],
 		"hand": get_hand_entries(viewer_side),

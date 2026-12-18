@@ -90,8 +90,6 @@ func _update() -> void:
 	if not piece:
 		return
 	
-	if not piece.changed.is_connected(_update):
-		piece.changed.connect(_update)
 
 	var piece_texture :Texture2D= PIECE_TEXTURE[piece.piece_side][piece.piece_type]
 	texture_rect.texture = piece_texture

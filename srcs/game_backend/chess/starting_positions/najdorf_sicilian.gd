@@ -1,5 +1,3 @@
-@tool
-
 extends OpeningPosition
 
 func get_opening_name() -> String:
