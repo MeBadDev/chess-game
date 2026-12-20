@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bat0jd5t7c432" path="res://srcs/textures/pieces/White/King White 288px.png" id="2_3i3h0"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="5_fd1hn"]
 [ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_6cf17"]
+[ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_7xy7j"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="6_fd1hn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cf17"]
@@ -24,10 +25,6 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xy7j"]
-content_margin_left = 32.0
-content_margin_top = 32.0
-content_margin_right = 32.0
-content_margin_bottom = 32.0
 bg_color = Color(0.56173867, 0.43449205, 0.7967112, 1)
 border_width_left = 4
 border_width_top = 4
@@ -43,6 +40,7 @@ anchors_preset = 0
 offset_right = 200.0
 offset_bottom = 280.0
 offset_transform_enabled = true
+theme = ExtResource("5_fd1hn")
 script = ExtResource("1_fienv")
 
 [node name="Visual" type="Control" parent="." unique_id=1682134103]
@@ -123,18 +121,24 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_7xy7j")
 
-[node name="Label2" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=1650396004]
-custom_minimum_size = Vector2(1, 0)
+[node name="MarginContainer" type="MarginContainer" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=684786811]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label2" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=1650396004]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "Card Description
 
 Lets see what a really long card description looks like"
@@ -142,8 +146,27 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 clip_text = true
-text_overrun_behavior = 3
+text_overrun_behavior = 2
 script = ExtResource("6_fd1hn")
 watch_text_change = true
+min_font_size = 4
 max_font_size = 16
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
+
+[node name="ManaCostDisplay" type="HBoxContainer" parent="." unique_id=265956451]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -25.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ManaCostDisplay" unique_id=1174723216]
+layout_mode = 2
+texture = ExtResource("6_7xy7j")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="ManaCostDisplay" unique_id=1162642008]
+layout_mode = 2
+text = "x3"

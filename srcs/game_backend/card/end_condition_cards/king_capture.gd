@@ -7,13 +7,13 @@ func check(_game_state: GameState) -> GameProgress.PROGRESS:
 	var white_king_gone := position.lookup_piece(Piece.TYPE.KING, Piece.SIDE.WHITE).is_empty()
 	
 	if white_king_gone and black_king_gone:
-		return GameProgress.PROGRESS.DRAW_BY_MIRACLE
+		return GameProgress.PROGRESS.DRAW
 	
 	if white_king_gone:
-		return GameProgress.PROGRESS.BLACK_WIN_BY_KING_CAPTURE
+		return GameProgress.PROGRESS.BLACK_WIN_BY_END_CONDITION
 	
 	if black_king_gone:
-		return GameProgress.PROGRESS.WHITE_WIN_BY_KING_CAPTURE
+		return GameProgress.PROGRESS.WHITE_WIN_BY_END_CONDITION
 	
 	return GameProgress.PROGRESS.CONTINUE
 
@@ -25,3 +25,6 @@ func get_card_description() -> String:
 
 func get_card_id() -> StringName:
 	return "king_capture"
+
+func get_end_message(side_won: Piece.SIDE) -> String:
+	return "%s captured the King!" % Piece.SIDE_STRING[side_won]

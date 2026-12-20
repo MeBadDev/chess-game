@@ -3,31 +3,31 @@ class_name GameProgress
 
 enum PROGRESS {
 	CONTINUE,
-	WHITE_WIN_BY_CHECKMATE,
-	WHITE_WIN_BY_KING_CAPTURE,
-	BLACK_WIN_BY_CHECKMATE,
-	BLACK_WIN_BY_KING_CAPTURE,
-	WHITE_WIN_ON_TIME,
-	BLACK_WIN_ON_TIME,
-	STALEMATE,
-	DRAW_BY_AGREEMENT,
-	DRAW_BY_MIRACLE,
+	WHITE_WIN_BY_END_CONDITION,
+	BLACK_WIN_BY_END_CONDITION,
 	WHITE_WIN_BY_RESIGNATION,
 	BLACK_WIN_BY_RESIGNATION,
+	WHITE_WIN_ON_TIME,
+	BLACK_WIN_ON_TIME,
+	DRAW,
 	ABORTED
 }
 
-const READABLE_STRINGS: Dictionary[GameProgress.PROGRESS, String] = {
-	GameProgress.PROGRESS.CONTINUE: "Game is not over yet you dummy",
-	GameProgress.PROGRESS.WHITE_WIN_BY_CHECKMATE: "White win by checkmate",
-	GameProgress.PROGRESS.WHITE_WIN_BY_KING_CAPTURE: "White win by capturing the king",
-	GameProgress.PROGRESS.BLACK_WIN_BY_CHECKMATE: "Black win by checkmate",
-	GameProgress.PROGRESS.BLACK_WIN_BY_KING_CAPTURE: "Black win by capturing the king",
-	GameProgress.PROGRESS.WHITE_WIN_ON_TIME: "White win on time",
-	GameProgress.PROGRESS.STALEMATE: "Draw by Stalemate",
-	GameProgress.PROGRESS.DRAW_BY_AGREEMENT: "Draw by agreement",
-	GameProgress.PROGRESS.DRAW_BY_MIRACLE: "Draw by miracle. how tf did yall got this to happen???",
-	GameProgress.PROGRESS.WHITE_WIN_BY_RESIGNATION: "White win, black resigned",
-	GameProgress.PROGRESS.BLACK_WIN_BY_RESIGNATION: "Black win, white resigned",
-	GameProgress.PROGRESS.ABORTED: "Game Aborted"
-}
+
+static func side_won(progress: PROGRESS) -> Piece.SIDE:
+	var white_wins :Array[PROGRESS] = [
+		PROGRESS.WHITE_WIN_BY_END_CONDITION, 
+		PROGRESS.WHITE_WIN_BY_RESIGNATION,
+		PROGRESS.WHITE_WIN_ON_TIME
+	]
+	var black_wins :Array[PROGRESS] = [
+		PROGRESS.BLACK_WIN_BY_END_CONDITION, 
+		PROGRESS.BLACK_WIN_BY_RESIGNATION,
+		PROGRESS.BLACK_WIN_ON_TIME
+	]
+	
+	if progress in white_wins:
+		return Piece.SIDE.WHITE
+	elif progress in black_wins:
+		return Piece.SIDE.BLACK
+	return Piece.SIDE.NEITHER

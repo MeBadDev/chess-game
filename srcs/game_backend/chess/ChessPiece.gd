@@ -5,6 +5,7 @@ class_name Piece
 enum SIDE {
 	WHITE,
 	BLACK,
+	NEITHER
 }
 
 enum TYPE {
@@ -13,7 +14,8 @@ enum TYPE {
 	KNIGHT,
 	BISHOP,
 	KING,
-	QUEEN
+	QUEEN,
+	DUCK
 }
 
 enum BOARD_SIDE {
@@ -29,6 +31,11 @@ const VALUE :Dictionary[TYPE, int] = {
 	TYPE.QUEEN: 9
 }
 
+const SIDE_STRING :Dictionary[SIDE, String] = {
+	SIDE.WHITE: "White",
+	SIDE.BLACK: "Black",
+	SIDE.NEITHER: "Neither"
+}
 @export var piece_type: TYPE
 
 @export var piece_side: SIDE

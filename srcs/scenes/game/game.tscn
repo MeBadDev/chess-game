@@ -288,7 +288,6 @@ text = "Despite popular beliefs, En Passant isn't a forced move!"
 horizontal_alignment = 1
 
 [node name="GameOverUI" type="CanvasLayer" parent="." unique_id=590531793]
-visible = false
 script = ExtResource("7_j2uxf")
 
 [node name="ColorRect" type="ColorRect" parent="GameOverUI" unique_id=283394603]
@@ -298,7 +297,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_behavior_recursive = 1
 theme = ExtResource("6_tvp1w")
 
 [node name="MarginContainer" type="PanelContainer" parent="GameOverUI/ColorRect" unique_id=232107525]
@@ -336,13 +334,9 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=569259666]
+[node name="GameEndButton" type="Button" parent="GameOverUI/ColorRect/MarginContainer/VBoxContainer" unique_id=2109581205]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_colors/font_outline_color = Color(0.007843138, 0.05490196, 0.11372549, 1)
-theme_override_font_sizes/font_size = 16
-text = "(yes ill implement an actual game over screen later i promise)"
-horizontal_alignment = 1
+text = "Cool, take me back!"
 
 [node name="PlayedCardOverlay" type="CanvasLayer" parent="." unique_id=150633098]
 layer = 5
@@ -389,17 +383,18 @@ size_flags_horizontal = 4
 [node name="Label" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1281509487, 1272439061) index="0" unique_id=277040532]
 custom_minimum_size = Vector2(10, 64)
 theme_override_constants/outline_size = 22
-theme_override_font_sizes/font_size = 43
+theme_override_font_sizes/font_size = 9
 
-[node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel" parent_id_path=PackedInt32Array(1281509487, 599621940) index="0" unique_id=1650396004]
+[node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1281509487, 684786811) index="0" unique_id=1650396004]
 theme_override_constants/outline_size = 13
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 5
 text = "Card Description
 Lets see what a really long card description looks like"
 max_font_size = 24
 
 [node name="Label2" type="Label" parent="PlayedCardOverlay/ColorRect/VBoxContainer" unique_id=974102794]
 custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(718, -1)
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 38
@@ -420,5 +415,6 @@ grow_horizontal = 2
 color = Color(0.30588236, 0.5529412, 0.6117647, 1)
 
 [connection signal="mana_count_changed" from="." to="GameOverlay/ResourceOverlay/ManaDisplay" method="_on_game_mana_count_changed"]
+[connection signal="pressed" from="GameOverUI/ColorRect/MarginContainer/VBoxContainer/GameEndButton" to="GameOverUI" method="_on_game_end_button_pressed"]
 
 [editable path="PlayedCardOverlay/ColorRect/VBoxContainer/Card"]

@@ -13,9 +13,9 @@ var _requested_profile :Profile
 
 func _ready() -> void:
 	host_side_option.clear()
+	host_side_option.add_item(RoomConfig.host_side_name(RoomConfig.HOST_SIDE.RANDOM), RoomConfig.HOST_SIDE.RANDOM)
 	host_side_option.add_item(RoomConfig.host_side_name(RoomConfig.HOST_SIDE.WHITE), RoomConfig.HOST_SIDE.WHITE)
 	host_side_option.add_item(RoomConfig.host_side_name(RoomConfig.HOST_SIDE.BLACK), RoomConfig.HOST_SIDE.BLACK)
-	host_side_option.add_item(RoomConfig.host_side_name(RoomConfig.HOST_SIDE.RANDOM), RoomConfig.HOST_SIDE.RANDOM)
 	await Networking.state_ready()
 	Networking.client.get_channel("profile").connect(_profile_channel)
 	Networking.room_list_received.connect(_on_room_list_received)

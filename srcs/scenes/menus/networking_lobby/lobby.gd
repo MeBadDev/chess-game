@@ -79,6 +79,5 @@ func _on_kicked() -> void:
 	_return_to_list()
 
 func _return_to_list() -> void:
-	Networking.current_room = null
-	Networking.current_room_id = -1
+	Networking.clear_room_state()
 	get_tree().change_scene_to_file("res://srcs/scenes/menus/networking_lobby/MultiplayerList.tscn")

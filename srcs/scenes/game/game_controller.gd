@@ -195,8 +195,32 @@ func _on_game_error(code: StringName, message: String) -> void:
 	push_warning("Game error `%s`: %s" % [code, message])
 
 
-func _on_game_ended(progress: int, state: Dictionary) -> void:
+func _on_game_ended(progress: GameProgress.PROGRESS, state: Dictionary) -> void:
 	current_state = state
 	_apply_state(state)
 	
-	game_over_menu.display(progress)
+	var win_by_end_condition :Array[GameProgress.PROGRESS] = [
+		GameProgress.PROGRESS.WHITE_WIN_BY_END_CONDITION,
+		GameProgress.PROGRESS.BLACK_WIN_BY_END_CONDITION
+	]
+	
+	if progress in win_by_end_condition:
+		var side_won := GameProgress.side_won(progress)
+	
+		var end_condition_id :StringName = state.get("end_condition", "")
+		var end_condition := CardCatalog.get_end_condition(end_condition_id)
+	
+		game_over_menu.display_with_condition(end_condition, side_won)
+	else:
+		var win_msg :Dictionary[GameProgress.PROGRESS, String] = {
+			GameProgress.PROGRESS.WHITE_WIN_BY_RESIGNATION: "Black resigned",
+			GameProgress.PROGRESS.BLACK_WIN_BY_RESIGNATION: "White Resigned",
+			GameProgress.PROGRESS.WHITE_WIN_ON_TIME: "White won on time",
+			GameProgress.PROGRESS.BLACK_WIN_ON_TIME: "Black won on time",
+			GameProgress.PROGRESS.DRAW: "It's a draw!",
+			GameProgress.PROGRESS.ABORTED: "Game aborted!"
+		}
+		
+		game_over_menu.display(win_msg[progress])
+	
+	Networking.leave_active_game()

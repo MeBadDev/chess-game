@@ -32,7 +32,7 @@ func state_ready() -> void:
 		await ready
 	if client == null:
 		await _client_initialized
-	if not client.is_connected:
+	if not client.connected_to_server:
 		await client.connected
 	return
 
@@ -131,3 +131,23 @@ func send_game_action(action: StringName, payload: Dictionary = {}) -> void:
 	var data := payload.duplicate()
 	data["action"] = action
 	client.send_message(Packet.create(&"game", data))
+
+func clear_room_state() -> void:
+	current_room = null
+	current_room_id = -1
+
+func leave_active_game() -> void:
+	if is_server:
+		return
+	
+	if current_room_id == -1:
+		clear_room_state()
+		return
+	client.send_message(Packet.create(
+		"room",
+		{
+			"action": &"leave"
+		}
+	))
+	
+	clear_room_state()

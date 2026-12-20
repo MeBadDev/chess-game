@@ -2,9 +2,6 @@ extends RefCounted
 class_name CardCatalog
 
 
-const DEFAULT_EFFECT_TYPE :StringName = &"plus_2_mana"
-const DEFAULT_END_CONDITION_TYPE :StringName = &"king_capture"
-
 
 const EFFECT_CARD_DIR := "res://srcs/game_backend/card/effect_cards/"
 const END_CONDITION_CARD_DIR := "res://srcs/game_backend/card/end_condition_cards/"
@@ -65,7 +62,10 @@ static func get_end_condition(type_id: StringName) -> EndConditionCard:
 	return get_end_condition_cards().get(type_id)
 
 static func get_default_end_condition() -> EndConditionCard:
-	return get_end_condition(DEFAULT_END_CONDITION_TYPE)
+	var random_id :StringName = get_end_condition_ids().pick_random()
+	var random_card := get_end_condition(random_id)
+	
+	return random_card
 
 static func default_deck() -> Array[EffectCard]:
 	var deck :Array[EffectCard] = []

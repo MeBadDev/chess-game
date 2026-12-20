@@ -3,9 +3,9 @@ class_name RoomConfig
 
 
 enum HOST_SIDE {
+	RANDOM,
 	WHITE,
 	BLACK,
-	RANDOM
 }
 
 
