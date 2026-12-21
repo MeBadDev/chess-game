@@ -4,6 +4,8 @@ func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, _targ
 	var new_game_state :GameState= game_state.duplicate()
 	
 	var current_end_condition := new_game_state.end_condition.get_card_id()
+	if CardCatalog.get_end_condition_ids().size() == 1:
+		return new_game_state
 	
 	var random_end_condition :StringName= CardCatalog.get_end_condition_ids().pick_random()
 	

@@ -3,7 +3,7 @@ class_name EffectCard
 
 
 
-@abstract func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, _targets: Dictionary = {}) -> GameState
+@abstract func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, _targets: Dictionary = {}) -> GameState
 
 @abstract func get_mana_cost() -> int
 

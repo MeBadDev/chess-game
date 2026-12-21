@@ -293,15 +293,17 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"NOT_ENOUGH_MANA", "Not enough mana to play that card.")
 		return
 
+	session.state.remove_card_from_hand(side, instance_id)
+	
 	var raw_targets :Variant = msg.get("targets", {})
 	var targets :Dictionary = raw_targets if raw_targets is Dictionary else {}
 	var next_state := card.activate(session.state, side, targets)
 	if next_state == null:
+		session.state.add_card_to_hand(instance.type_id, side)
 		_send_error(peer_id, &"CARD_FAILED", "The card could not be activated.")
 		return
 	session.state = next_state
 	session.state.mana[side] -= card.get_mana_cost()
-	session.state.remove_card_from_hand(side, instance_id)
 	
 	card_played.emit(session.room_id, side, instance_id)
 	_broadcast_state(session, &"card_played", {
@@ -428,6 +430,7 @@ func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
 func _start_turn(state: GameState, side: Piece.SIDE) -> void:
 	state.current_side = side
 	state.mana[side] = mini(state.mana[side] + 1, 10)
+	state.draw(side, 1)
 
 
 func _is_valid_square(pos: Vector2i) -> bool:
