@@ -34,14 +34,14 @@ func display(played_card: EffectCard, self_played := false) -> void:
 	color_rect.modulate = Color.TRANSPARENT
 	card_displayer.offset_transform_position = Vector2(0, 500)
 	description_label.offset_transform_position = Vector2(0, 300)
-	display_progress.size.x = get_window().size.x
+	display_progress.size.x = get_viewport().get_visible_rect().size.x
 	var tween := create_tween()
 	tween.tween_property(color_rect, "modulate", Color.WHITE, 0.5)
 	tween.parallel().tween_property(card_displayer, "offset_transform_position", Vector2.ZERO, 0.3)
 	tween.tween_property(description_label, "offset_transform_position", Vector2.ZERO, 0.25)
 	var display_progress_height := display_progress.size.y
 	
-	tween.tween_property(display_progress, "size", Vector2(0, display_progress_height), 3)
+	tween.tween_property(display_progress, "size", Vector2(0, display_progress_height), 1.5)
 	
 	tween.tween_property(color_rect, "modulate", Color.TRANSPARENT, 0.5)
 	tween.parallel().tween_property(card_displayer, "offset_transform_position", Vector2(0, 500), 0.3)

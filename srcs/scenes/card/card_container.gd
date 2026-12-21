@@ -38,7 +38,7 @@ func _on_card_gui_input(event: InputEvent, card_node: VisualCard) -> void:
 
 func fade_in() -> void:
 	hbox.visible = true
-	input_blocker.visible = currently_visible
+	input_blocker.visible = true
 	
 	var tween := create_tween()
 	tween.set_ease(Tween.EASE_OUT)
@@ -68,7 +68,7 @@ func fade_out() -> void:
 	await tween.finished
 	hbox.visible = false
 	currently_visible = false
-	input_blocker.visible = currently_visible
+	input_blocker.visible = false
 
 func toggle_visibility() -> void:
 	currently_visible = !currently_visible

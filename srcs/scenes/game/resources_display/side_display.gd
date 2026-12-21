@@ -28,6 +28,8 @@ func _on_game_state_updated(state: GameStateView, _event: StringName, _event_dat
 	
 	var card := CardCatalog.get_end_condition(state.end_condition_id)
 	card_displayer.set_card(card)
+	
+	_current_end_condition_id = state.end_condition_id
 
 func _on_game_turn_changed(side: Piece.SIDE) -> void:
 	if _tween and _tween.is_running():

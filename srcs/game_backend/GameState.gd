@@ -53,7 +53,7 @@ func draw(side: Piece.SIDE, amount: int) -> void:
 
 
 func get_card_instance(instance_id: int) -> CardInstance:
-	return cards.get(instance_id)
+	return get_card_from_id(instance_id)
 
 
 func has_card_in_hand(side: Piece.SIDE, instance_id: int) -> bool:
@@ -67,11 +67,14 @@ func remove_card_from_hand(side: Piece.SIDE, instance_id: int) -> bool:
 	hand[side].remove_at(index)
 	return true
 
+func get_card_from_id(id: int) -> CardInstance:
+	var instance :CardInstance = cards.get(id, null)
+	return instance
 
 func get_hand_entries(side: Piece.SIDE) -> Array[Dictionary]:
 	var entries :Array[Dictionary] = []
 	for instance_id: int in hand[side]:
-		var instance :CardInstance = cards.get(instance_id)
+		var instance :CardInstance = get_card_from_id(instance_id)
 		if instance:
 			entries.append(instance.serialize())
 	return entries

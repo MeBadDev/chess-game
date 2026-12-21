@@ -341,7 +341,6 @@ text = "Cool, take me back!"
 
 [node name="PlayedCardOverlay" type="CanvasLayer" parent="." unique_id=150633098]
 layer = 5
-visible = false
 script = ExtResource("14_7v3vh")
 
 [node name="ColorRect" type="ColorRect" parent="PlayedCardOverlay" unique_id=1316464469]
@@ -384,11 +383,11 @@ size_flags_horizontal = 4
 [node name="Label" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1281509487, 1272439061) index="0" unique_id=277040532]
 custom_minimum_size = Vector2(10, 64)
 theme_override_constants/outline_size = 22
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 43
 
 [node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1281509487, 684786811) index="0" unique_id=1650396004]
 theme_override_constants/outline_size = 13
-theme_override_font_sizes/font_size = 5
+theme_override_font_sizes/font_size = 24
 text = "Card Description
 Lets see what a really long card description looks like"
 max_font_size = 24
