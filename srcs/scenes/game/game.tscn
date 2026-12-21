@@ -288,6 +288,7 @@ text = "Despite popular beliefs, En Passant isn't a forced move!"
 horizontal_alignment = 1
 
 [node name="GameOverUI" type="CanvasLayer" parent="." unique_id=590531793]
+visible = false
 script = ExtResource("7_j2uxf")
 
 [node name="ColorRect" type="ColorRect" parent="GameOverUI" unique_id=283394603]

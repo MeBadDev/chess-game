@@ -128,10 +128,10 @@ func _cleanup_session(session: GameSession) -> void:
 	games.erase(session.room_id)
 
 
-func _snapshot_for(session: GameSession, side: Piece.SIDE) -> Dictionary:
-	var snapshot := session.state.serialize_for(side, session.revealed)
-	snapshot["phase"] = int(session.phase)
-	return snapshot
+func _get_state_for_side(session: GameSession, side: Piece.SIDE) -> Dictionary:
+	var view := GameStateView.create_from_state(session.state, side)
+	view.phase = session.phase
+	return view.serialize()
 
 
 func _send_started(session: GameSession, peer_id: int) -> void:
@@ -140,7 +140,7 @@ func _send_started(session: GameSession, peer_id: int) -> void:
 		"action": &"started",
 		"side": int(side),
 		"phase": int(session.phase),
-		"state": _snapshot_for(session, side)
+		"state": _get_state_for_side(session, side)
 	}))
 
 
@@ -162,7 +162,7 @@ func _broadcast_state(session: GameSession, event: StringName = &"", event_data:
 			"action": &"state",
 			"event": event,
 			"event_data": event_data,
-			"state": _snapshot_for(session, side)
+			"state": _get_state_for_side(session, side)
 		}))
 
 
@@ -172,7 +172,7 @@ func _send_state(session: GameSession, peer_id: int) -> void:
 		"action": &"state",
 		"event": &"resync",
 		"event_data": {},
-		"state": _snapshot_for(session, side)
+		"state": _get_state_for_side(session, side)
 	}))
 
 
@@ -184,7 +184,7 @@ func _broadcast_ended(session: GameSession, exclude_peer: int = -1) -> void:
 		server.send_to_peer(peer_id, Packet.create(&"game", {
 			"action": &"ended",
 			"progress": int(session.state.current_progress),
-			"state": _snapshot_for(session, side)
+			"state": _get_state_for_side(session, side)
 		}))
 	game_ended.emit(session.room_id, int(session.state.current_progress))
 

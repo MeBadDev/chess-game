@@ -75,20 +75,3 @@ func get_hand_entries(side: Piece.SIDE) -> Array[Dictionary]:
 		if instance:
 			entries.append(instance.serialize())
 	return entries
-
-
-func serialize_for(viewer_side: Piece.SIDE, revealed: Array[Dictionary] = []) -> Dictionary:
-	var opponent := Piece.other_side(viewer_side)
-	return {
-		"viewer": int(viewer_side),
-		"current_side": int(current_side),
-		"progress": int(current_progress),
-		"position": current_position.serialize() if current_position else {},
-		"end_condition": end_condition.get_card_id() if end_condition else &"",
-		"move_left": chess_move_left_this_turn,
-		"mana": [mana[Piece.SIDE.WHITE], mana[Piece.SIDE.BLACK]],
-		"hand": get_hand_entries(viewer_side),
-		"opponent_hand_count": hand[opponent].size(),
-		"deck_count": deck.size(),
-		"revealed": revealed
-	}

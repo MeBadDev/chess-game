@@ -10,15 +10,15 @@ func _ready() -> void:
 	Networking.game_state_updated.connect(_on_game_state_updated)
 
 
-func _on_game_state_updated(state: Dictionary, event: StringName, event_data: Dictionary) -> void:
+func _on_game_state_updated(state: GameStateView, event: StringName, event_data: Dictionary) -> void:
 	if event != &"card_played":
 		return
 	
 	var type_id :StringName= event_data.get("type_id", &"")
 	var card := CardCatalog.get_effect_card(type_id)
 	
-	var current_side :Piece.SIDE = state.get("current_side", -1)
-	var local_side :Piece.SIDE= state.get("viewer", -1)
+	var current_side := state.current_side
+	var local_side := state.viewer
 	
 	display(card, current_side == local_side)
 func display(played_card: EffectCard, self_played := false) -> void:

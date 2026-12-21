@@ -13,7 +13,7 @@ var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_dis
 var legal_move_indicator :PackedScene = preload("res://srcs/scenes/board/legal_move_indicator/LegalMoveIndicator.tscn")
 
 var local_side :Piece.SIDE = Piece.SIDE.WHITE
-var current_state :Dictionary = {}
+var current_state :GameStateView
 var selected_square := Vector2i(-1, -1)
 var current_position :ChessPosition
 
@@ -77,9 +77,9 @@ func clear_indicators() -> void:
 	for child in legal_move_indicate_storer.get_children():
 		child.queue_free()
 	
-func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictionary) -> void:
+func _on_state_updated(state: GameStateView, event: StringName, _event_data: Dictionary) -> void:
 	current_state = state
-	local_side = state["viewer"]
+	local_side = state.viewer
 	_apply_state(state)
 	if event == &"opening_chosen":
 		set_opening_menu_state(false)
@@ -87,39 +87,31 @@ func _on_state_updated(state: Dictionary, event: StringName, _event_data: Dictio
 	if local_side == Piece.SIDE.BLACK:
 		board.flipped = true
 	
-	var current_side :Piece.SIDE = state.get("current_side")
-	if current_side == null:
-		return
+	var current_side :Piece.SIDE = state.current_side
+
 	
 	if _current_side != current_side:
 		turn_changed.emit(current_side, local_side)
 		_current_side = current_side
 
 
-func _apply_state(state: Dictionary) -> void:
-	if state.is_empty():
-		print('no state')
-		return
-	
-	var game_phrase :GamePhase.PHASE = int(state.get("phase", -1)) as GamePhase.PHASE
+func _apply_state(state: GameStateView) -> void:
+	var game_phrase := state.phase
 	
 	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
 		set_opening_menu_state(true)
 	
 
 	
-	var position_data :Dictionary = state.get("position", {})
-	if not position_data.is_empty():
-		clear_indicators()
-		
-		var chess_pos := ChessPosition.deserialize(position_data)
-		current_position = chess_pos
-		board.render_position(current_position)
+
+	var chess_pos := state.position
+	current_position = chess_pos
+	board.render_position(current_position)
 	
-	var hand :Array[Dictionary] = state.get("hand", [])
+	var hand := state.hand
 	card_container.render_hand(hand)
 	
-	var mana_count :int = state["mana"][local_side]
+	var mana_count := state.mana[local_side]
 	if _current_mana != mana_count:
 		_current_mana = mana_count
 		mana_count_changed.emit(mana_count)
@@ -148,12 +140,11 @@ func _on_first_selection(pos: Vector2i) -> void:
 
 
 func _on_square_clicked(pos: Vector2i) -> void:
-	if current_state.is_empty():
+	if current_state == null:
 		return
-	
 	var selecting_new_square := (selected_square == Vector2i(-1, -1))
 	
-	if int(current_state.get("current_side", -1) as Piece.SIDE) != int(local_side):
+	if current_state.current_side != local_side:
 		clear_indicators()
 		var piece :VisualChessPiece= board.pieces.get(pos)
 		if piece:
@@ -181,9 +172,9 @@ func _on_square_clicked(pos: Vector2i) -> void:
 		_on_first_selection(pos)
 
 func _on_card_play_requested(instance_id: int) -> void:
-	if current_state.is_empty():
+	if current_state == null:
 		return
-	if int(current_state.get("current_side", -1) as Piece.SIDE) != int(local_side):
+	if current_state.current_side != local_side:
 		return
 	Networking.send_game_action(&"play_card", {
 		"instance_id": instance_id,
@@ -195,7 +186,7 @@ func _on_game_error(code: StringName, message: String) -> void:
 	push_warning("Game error `%s`: %s" % [code, message])
 
 
-func _on_game_ended(progress: GameProgress.PROGRESS, state: Dictionary) -> void:
+func _on_game_ended(progress: GameProgress.PROGRESS, state: GameStateView) -> void:
 	current_state = state
 	_apply_state(state)
 	
@@ -207,8 +198,7 @@ func _on_game_ended(progress: GameProgress.PROGRESS, state: Dictionary) -> void:
 	if progress in win_by_end_condition:
 		var side_won := GameProgress.side_won(progress)
 	
-		var end_condition_id :StringName = state.get("end_condition", "")
-		var end_condition := CardCatalog.get_end_condition(end_condition_id)
+		var end_condition := CardCatalog.get_end_condition(state.end_condition_id)
 	
 		game_over_menu.display_with_condition(end_condition, side_won)
 	else:

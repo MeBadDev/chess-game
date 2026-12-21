@@ -20,11 +20,11 @@ signal room_updated(room: Room)
 signal kicked_from_room
 signal game_start
 
-signal game_started(side: int, phase: int, state: Dictionary)
+signal game_started(side: int, state: GameStateView)
 signal game_opening_choice(openings: Array)
-signal game_state_updated(state: Dictionary, event: StringName, event_data: Dictionary)
+signal game_state_updated(state: GameStateView, event: StringName, event_data: Dictionary)
 signal game_error(code: StringName, message: String)
-signal game_ended(progress: int, state: Dictionary)
+signal game_ended(progress: int, state: GameStateView)
 
 
 func state_ready() -> void:
@@ -102,14 +102,13 @@ func _game_channel(data: Dictionary) -> void:
 		&"started":
 			game_started.emit(
 				int(data.get("side", Piece.SIDE.WHITE)),
-				int(data.get("phase", 0)),
-				data.get("state", {})
+				GameStateView.deserialize(data.get("state", {}))
 			)
 		&"opening_choice":
 			game_opening_choice.emit(data.get("openings", []))
 		&"state":
 			game_state_updated.emit(
-				data.get("state", {}),
+				GameStateView.deserialize(data.get("state", {})),
 				StringName(data.get("event", &"")),
 				data.get("event_data", {})
 			)
@@ -121,7 +120,7 @@ func _game_channel(data: Dictionary) -> void:
 		&"ended":
 			game_ended.emit(
 				int(data.get("progress", 0)),
-				data.get("state", {})
+				GameStateView.deserialize(data.get("state", {}))
 			)
 
 

@@ -16,22 +16,17 @@ var local_side :Piece.SIDE = -1 as Piece.SIDE
 func _ready() -> void:
 	Networking.game_state_updated.connect(_on_game_state_updated)
 
-func _on_game_state_updated(state: Dictionary, _event: StringName, _event_data: Dictionary) -> void:
-	local_side = state["viewer"]
-
-	var current_side :Piece.SIDE = state.get("current_side")
-	if current_side == null:
+func _on_game_state_updated(state: GameStateView, _event: StringName, _event_data: Dictionary) -> void:
+	local_side = state.viewer
+	
+	if _current_side != state.current_side:
+		_on_game_turn_changed(state.current_side)
+		_current_side = state.current_side
+	
+	if state.end_condition_id == _current_end_condition_id:
 		return
 	
-	if _current_side != current_side:
-		_on_game_turn_changed(current_side)
-		_current_side = current_side
-	
-	var end_condition_id :StringName = state.get("end_condition", "")
-	if end_condition_id == _current_end_condition_id:
-		return
-	
-	var card := CardCatalog.get_end_condition(end_condition_id)
+	var card := CardCatalog.get_end_condition(state.end_condition_id)
 	card_displayer.set_card(card)
 
 func _on_game_turn_changed(side: Piece.SIDE) -> void:
