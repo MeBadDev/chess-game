@@ -4,8 +4,8 @@ func check(_game_state: GameState) -> GameProgress.PROGRESS:
 	var new_game_state :GameState = _game_state.duplicate()
 	var position := new_game_state.current_position
 	
-	var white_king_pos := position.lookup_piece(Piece.TYPE.KING, Piece.SIDE.WHITE)
-	var black_king_pos := position.lookup_piece(Piece.TYPE.KING, Piece.SIDE.BLACK)
+	var white_king_pos := position.lookup_pieces(Piece.TYPE.KING, Piece.SIDE.WHITE)
+	var black_king_pos := position.lookup_pieces(Piece.TYPE.KING, Piece.SIDE.BLACK)
 	
 	for pos in white_king_pos:
 		if pos.y == 7:

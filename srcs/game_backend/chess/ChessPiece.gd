@@ -40,12 +40,16 @@ const SIDE_STRING :Dictionary[SIDE, String] = {
 
 @export var piece_side: SIDE
 
+var piece_id := -1
+
+
 static func other_side(side: Piece.SIDE) -> Piece.SIDE:
 	return Piece.SIDE.BLACK if side == Piece.SIDE.WHITE else Piece.SIDE.WHITE
 
-static func create(type: TYPE, side: SIDE) -> Piece:
+static func create(type: TYPE, side: SIDE, id := -1) -> Piece:
 	var new_piece := Piece.new()
 	new_piece.piece_type = type
 	new_piece.piece_side = side
+	new_piece.piece_id = id
 	
 	return new_piece

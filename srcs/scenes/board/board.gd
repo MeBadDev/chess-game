@@ -125,19 +125,19 @@ func _draw_position(chess_position: ChessPosition) -> void:
 	for side: Piece.SIDE in chess_position.position:
 		for types: Piece.TYPE in chess_position.position[side]:
 			for pos: Vector2i in chess_position.position[side][types]:
-				create_piece(types, side, pos)
+				var piece := chess_position.get_piece_at_pos(pos)
+				if piece:
+					create_piece(piece, pos)
 
-func create_piece(piece_type: Piece.TYPE, piece_side: Piece.SIDE, piece_pos: Vector2i) -> void:
+func create_piece(piece: Piece, piece_pos: Vector2i) -> void:
 	if get_node_or_null("Pieces") == null:
 		return
-	var piece := Piece.create(piece_type, piece_side)
-	var piece_node :VisualChessPiece= piece_node_scene.instantiate()
+	var piece_node :VisualChessPiece = piece_node_scene.instantiate()
 	piece_node.piece_size = square_size
 	piece_node.piece = piece
 	piece_node.position = real_to_display(piece_pos) * square_size
 	piece_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$Pieces.add_child(piece_node)
-	
 	pieces[piece_pos] = piece_node
 
 func _update_ui() -> void:

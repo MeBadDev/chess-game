@@ -84,7 +84,7 @@ func _update() -> void:
 		return
 	size = Vector2.ONE * piece_size
 	pivot_offset = size / 2
-	
+	$Label.text = str(piece.piece_id)
 	texture_rect.custom_maximum_size = Vector2.ONE * piece_size
 	texture_rect.pivot_offset = size / 2
 	if not piece:

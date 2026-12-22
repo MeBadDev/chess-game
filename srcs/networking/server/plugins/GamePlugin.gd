@@ -362,7 +362,7 @@ func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"ILLEGAL_MOVE", "That move is not legal.")
 		return
 
-	session.state.current_position = session.state.current_position.remove_piece(from).create_piece(to, piece.piece_type, side)
+	session.state.current_position = session.state.current_position.move_piece(from, to)
 	session.state.chess_move_left_this_turn -= 1
 
 	var event_data := {
