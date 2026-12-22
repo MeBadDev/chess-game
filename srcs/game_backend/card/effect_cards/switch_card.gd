@@ -19,13 +19,14 @@ func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, _targe
 	
 	if self_type == opponent_type:
 		new_game_state.mana[side] += 3 + get_mana_cost()
+		return new_game_state
 	
 	new_game_state.remove_card_from_hand(side, random_self_instance)
 	new_game_state.remove_card_from_hand(opponent, random_opponent_instance)
 	
 	new_game_state.add_card_to_hand(opponent_type, side)
 	new_game_state.add_card_to_hand(self_type, opponent)
-	return game_state
+	return new_game_state
 
 func get_mana_cost() -> int:
 	return 2
