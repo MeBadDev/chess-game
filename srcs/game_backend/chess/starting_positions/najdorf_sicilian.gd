@@ -4,7 +4,7 @@ func get_opening_name() -> String:
 	return "Sicilian Defense: Najdorf Variation"
 
 func get_opening_description() -> String:
-	return "wow najdorf sicilian i feel like a grandmaster just watching this"
+	return "Wow najdorf sicilian! That looks so advance, I feel like a grandmaster just watching this"
 
 func get_opening_id() -> StringName:
 	return &"najdorf_sicilian"
