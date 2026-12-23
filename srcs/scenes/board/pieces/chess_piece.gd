@@ -79,6 +79,7 @@ func tween_jump() -> void:
 	tween.tween_property(texture_rect, "offset_transform_position", Vector2.ZERO, 0.08) \
 		.set_trans(Tween.TRANS_QUAD) \
 		.set_ease(Tween.EASE_IN)
+
 func _update() -> void:
 	if not texture_rect:
 		return
