@@ -111,7 +111,7 @@ func _rebuild_square_lookup() -> void:
 	position_lookup_dict = lookup
 
 func move_piece(from: Vector2i, to: Vector2i) -> ChessPosition:
-	if not _is_valid_square(from) or not _is_valid_square(to):
+	if not is_valid_square(from) or not is_valid_square(to):
 		push_error("Position out of range: [%s, %s]" % [from, to])
 		return _clone()
 	
@@ -147,10 +147,11 @@ func change_piece_type(pos: Vector2i, new_type: Piece.TYPE) -> ChessPosition:
 
 
 func remove_piece(pos: Vector2i) -> ChessPosition:
-	if not _is_valid_square(pos):
+	if not is_valid_square(pos):
 		push_error("Position out of range: %s" % pos)
 		return _clone()
-	
+	if get_piece_at_pos(pos) == null:
+		return _clone()
 	var next_pos := _clone()
 	next_pos._remove_piece_from_buckets(pos)
 	next_pos._sync_piece_ids()
@@ -159,7 +160,7 @@ func remove_piece(pos: Vector2i) -> ChessPosition:
 
 
 func create_piece(pos: Vector2i, piece_type: Piece.TYPE, piece_side: Piece.SIDE) -> ChessPosition:
-	if not _is_valid_square(pos):
+	if not is_valid_square(pos):
 		push_error("Position out of range: %s" % pos)
 		return _clone()
 	
@@ -171,7 +172,7 @@ func create_piece(pos: Vector2i, piece_type: Piece.TYPE, piece_side: Piece.SIDE)
 	next_pos._rebuild_square_lookup()
 	return next_pos
 
-func _is_valid_square(pos: Vector2i) -> bool:
+static func is_valid_square(pos: Vector2i) -> bool:
 	return pos.x >= 0 and pos.x <= 7 and pos.y >= 0 and pos.y <= 7
 
 
@@ -185,6 +186,12 @@ func serialize() -> Dictionary:
 		"en_passant": _en_passant_possible
 	}
 
+static func get_readable_square_name(square: Vector2i) -> String:
+	if not ChessPosition.is_valid_square(square):
+		return "INVALID"
+	const x = ["a", "b", "c", "d", "e", "f", "g", "h"]
+	
+	return "%s%d" % [x[square.x], square.y + 1]
 
 static func deserialize(data: Dictionary) -> ChessPosition:
 	var new_position := ChessPosition.new()
@@ -243,14 +250,14 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 			if piece_side == Piece.SIDE.BLACK:
 				var one_step := Vector2i(from.x, from.y - 1)
 				var two_step := Vector2i(from.x, from.y - 2)
-				if _is_valid_square(one_step) and get_piece_at_pos(one_step) == null:
+				if is_valid_square(one_step) and get_piece_at_pos(one_step) == null:
 					legal_moves.append(one_step)
-					if rank == 7 and _is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
+					if rank == 7 and is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
 						legal_moves.append(two_step)
 
 				for dx: int in [-1, 1]:
 					var capture_square := Vector2i(from.x + dx, from.y - 1)
-					if _is_valid_square(capture_square):
+					if is_valid_square(capture_square):
 						var target_piece := get_piece_at_pos(capture_square)
 						if target_piece != null and target_piece.piece_side == Piece.SIDE.WHITE:
 							legal_moves.append(capture_square)
@@ -258,14 +265,14 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 			elif piece_side == Piece.SIDE.WHITE:
 				var one_step := Vector2i(from.x, from.y + 1)
 				var two_step := Vector2i(from.x, from.y + 2)
-				if _is_valid_square(one_step) and get_piece_at_pos(one_step) == null:
+				if is_valid_square(one_step) and get_piece_at_pos(one_step) == null:
 					legal_moves.append(one_step)
-					if rank == 2 and _is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
+					if rank == 2 and is_valid_square(two_step) and get_piece_at_pos(two_step) == null:
 						legal_moves.append(two_step)
 
 				for dx: int in [-1, 1]:
 					var capture_square := Vector2i(from.x + dx, from.y + 1)
-					if _is_valid_square(capture_square):
+					if is_valid_square(capture_square):
 						var target_piece := get_piece_at_pos(capture_square)
 						if target_piece != null and target_piece.piece_side == Piece.SIDE.BLACK:
 							legal_moves.append(capture_square)
@@ -279,7 +286,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 
 		for dir in directions:
 			var target_square := from + dir
-			while _is_valid_square(target_square):
+			while is_valid_square(target_square):
 				var piece_on_target := get_piece_at_pos(target_square)
 				if piece_on_target == null:
 					legal_moves.append(target_square)
@@ -299,7 +306,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 
 		for dir in directions:
 			var target_square := from + dir
-			while _is_valid_square(target_square):
+			while is_valid_square(target_square):
 				var piece_on_target := get_piece_at_pos(target_square)
 				if piece_on_target == null:
 					legal_moves.append(target_square)
@@ -323,7 +330,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 
 		for dir in directions:
 			var target_square := from + dir
-			while _is_valid_square(target_square):
+			while is_valid_square(target_square):
 				var piece_on_target := get_piece_at_pos(target_square)
 				if piece_on_target == null:
 					legal_moves.append(target_square)
@@ -347,7 +354,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 		
 		for direction in directions:
 			var target_pos :Vector2i= from + direction
-			if _is_valid_square(target_pos):
+			if is_valid_square(target_pos):
 				var piece_on_pos := get_piece_at_pos(target_pos)
 				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
 					legal_moves.append(target_pos)
@@ -366,7 +373,7 @@ func get_legal_moves(from: Vector2i) -> Array[Vector2i]:
 		
 		for target in targets:
 			var target_pos :Vector2i= from + target
-			if _is_valid_square(target_pos):
+			if is_valid_square(target_pos):
 				var piece_on_pos := get_piece_at_pos(target_pos)
 				if piece_on_pos == null or piece_on_pos and piece_on_pos.piece_side != piece_side:
 					legal_moves.append(target_pos)
@@ -380,10 +387,10 @@ func get_piece_id_at(pos: Vector2i) -> int:
 	return id_lookup_dict.get(pos, -1)
 
 func get_piece_position(id: int) -> Vector2i:
-	var result :Vector2i= id_lookup_dict.find_key(id)
-	if result == null:
-		return Vector2i(-1, -1)
-	return result
+	for square in id_lookup_dict:
+		if id_lookup_dict[square] == id:
+			return square
+	return Vector2i(-1, -1)
 
 func _clone() -> ChessPosition:
 	var copy := ChessPosition.new()

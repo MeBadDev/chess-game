@@ -22,11 +22,17 @@ const PROGRESS := GameProgress.PROGRESS
 
 @export_storage var _next_card_instance_id := 1
 
+var _rng := RandomNumberGenerator.new()
 
-func add_card(type_id: StringName) -> CardInstance:
+func _init() -> void:
+	_rng.seed = randi()
+func add_card(type_id: StringName, instance_id := -1) -> CardInstance:
 	var instance := CardInstance.new()
-	instance.instance_id = _next_card_instance_id
-	_next_card_instance_id += 1
+	if instance_id == -1:
+		instance.instance_id = _next_card_instance_id
+		_next_card_instance_id += 1
+	else:
+		instance.instance_id = instance_id
 	instance.type_id = type_id
 	cards[instance.instance_id] = instance
 	return instance
@@ -38,9 +44,15 @@ func add_card_to_deck(type_id: StringName) -> int:
 	return instance.instance_id
 
 
-func add_card_to_hand(type_id: StringName, side: Piece.SIDE) -> int:
-	var instance := add_card(type_id)
+func add_card_to_hand(type_id: StringName, side: Piece.SIDE, generate_params := false, instance_id: int = -1) -> int:
+	var instance := add_card(type_id, instance_id)
 	hand[side].append(instance.instance_id)
+	
+	if generate_params:
+		var card := CardCatalog.get_effect_card(type_id)
+		instance.params = card.generate_params(self, side, _rng)
+	
+	
 	return instance.instance_id
 
 
@@ -49,6 +61,10 @@ func draw(side: Piece.SIDE, amount: int) -> void:
 		if deck.is_empty():
 			return
 		var instance_id :int = deck.pop_back()
+		var instance := get_card_instance(instance_id)
+		if instance:
+			var card := CardCatalog.get_effect_card(instance.type_id)
+			instance.params = card.generate_params(self, side, _rng)
 		hand[side].append(instance_id)
 
 

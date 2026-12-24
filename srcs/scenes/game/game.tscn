@@ -385,9 +385,13 @@ custom_minimum_size = Vector2(10, 64)
 theme_override_constants/outline_size = 22
 theme_override_font_sizes/font_size = 43
 
-[node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1281509487, 684786811) index="0" unique_id=1650396004]
+[node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1281509487, 684786811) index="0" unique_id=479754679]
 theme_override_constants/outline_size = 13
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
 text = "Card Description
 Lets see what a really long card description looks like"
 max_font_size = 24

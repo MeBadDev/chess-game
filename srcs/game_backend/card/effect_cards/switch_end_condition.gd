@@ -1,6 +1,6 @@
 extends EffectCard
 
-func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, _targets: Dictionary = {}) -> GameState:
+func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, params := {}, _targets: Dictionary = {}) -> GameState:
 	var new_game_state :GameState= game_state.duplicate()
 	
 	var current_end_condition := new_game_state.end_condition.get_card_id()

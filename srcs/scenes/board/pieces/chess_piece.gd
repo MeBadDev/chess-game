@@ -71,7 +71,7 @@ func tween_jump() -> void:
 	
 	tween.parallel().tween_property(texture_rect, "scale", Vector2.ONE, fade_out_time)
 	tween.parallel().tween_property(texture_rect, "rotation_degrees", 0, fade_in_time)
-		
+	
 	tween.parallel().tween_property(texture_rect, "offset_transform_position", jump_target, 0.08) \
 		.set_trans(Tween.TRANS_QUAD) \
 		.set_ease(Tween.EASE_OUT)
@@ -85,7 +85,6 @@ func _update() -> void:
 		return
 	size = Vector2.ONE * piece_size
 	pivot_offset = size / 2
-	$Label.text = str(piece.piece_id)
 	texture_rect.custom_maximum_size = Vector2.ONE * piece_size
 	texture_rect.pivot_offset = size / 2
 	if not piece:

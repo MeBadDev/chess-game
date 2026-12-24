@@ -258,6 +258,11 @@ func _handle_choose_opening(peer_id: int, msg: Dictionary) -> void:
 
 func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	var session := _get_session(peer_id)
+	
+	if _check_end(session):
+		return
+	if session.state.chess_move_left_this_turn <= 0:
+		return
 	if session == null:
 		_send_error(peer_id, &"GAME_NOT_ACTIVE", "You are not in an active game.")
 		return
@@ -297,9 +302,10 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	
 	var raw_targets :Variant = msg.get("targets", {})
 	var targets :Dictionary = raw_targets if raw_targets is Dictionary else {}
-	var next_state := card.activate(session.state, side, targets)
+	var next_state := card.activate(session.state, side, instance.params)
+	
 	if next_state == null:
-		session.state.add_card_to_hand(instance.type_id, side)
+		session.state.hand[side].append(instance_id)
 		_send_error(peer_id, &"CARD_FAILED", "The card could not be activated.")
 		return
 	session.state = next_state
@@ -309,9 +315,12 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	_broadcast_state(session, &"card_played", {
 		"instance_id": instance_id,
 		"type_id": instance.type_id,
-		"side": int(side)
+		"side": int(side),
+		"params": instance.params.duplicate(true)
 	})
 	
+	if _check_end(session):
+		return
 	if session.state.chess_move_left_this_turn <= 0:
 		_finish_turn(session, {})
 
@@ -364,13 +373,17 @@ func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 
 	session.state.current_position = session.state.current_position.move_piece(from, to)
 	session.state.chess_move_left_this_turn -= 1
-
+	
+	
 	var event_data := {
 		"from": from,
 		"to": to,
 		"side": int(side)
 	}
 	piece_moved.emit(session.room_id, from, to)
+	
+	if _check_end(session):
+		return
 
 	if session.state.chess_move_left_this_turn <= 0:
 		_finish_turn(session, event_data)
@@ -406,14 +419,23 @@ func _handle_surrender(peer_id: int) -> void:
 	_broadcast_ended(session)
 
 
-func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
-	session.state.moves_passed += 1
+func _check_end(session: GameSession) -> bool:
+	if session.phase == GamePhase.PHASE.ENDED:
+		return true
+		
 	var next_progress := session.state.end_condition.check(session.state) if session.state.end_condition else GameProgress.PROGRESS.CONTINUE
 	session.state.current_progress = next_progress
-
+	
 	if next_progress != GameProgress.PROGRESS.CONTINUE:
 		session.phase = GamePhase.PHASE.ENDED
 		_broadcast_ended(session)
+		return true
+	return false
+	
+func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
+	session.state.moves_passed += 1
+	
+	if _check_end(session):
 		return
 
 	session.state.chess_move_left_this_turn = 1

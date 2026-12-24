@@ -16,20 +16,20 @@ func _on_game_state_updated(state: GameStateView, event: StringName, event_data:
 	
 	var type_id :StringName= event_data.get("type_id", &"")
 	var card := CardCatalog.get_effect_card(type_id)
-	
+	var params :Dictionary= event_data.get("params", {})
 	var current_side := state.current_side
 	var local_side := state.viewer
 	
-	display(card, current_side == local_side)
-func display(played_card: EffectCard, self_played := false) -> void:
+	display(card, params, current_side == local_side)
+func display(played_card: EffectCard, params := {}, self_played := false) -> void:
 	show()
 
 	if self_played:
 		title_label.text = "You played:"
 	else:
 		title_label.text = "Your opponent played:"
-	card_displayer.set_card(played_card)
-	description_label.text = "...and %s" % played_card.get_action_string().to_lower()
+	card_displayer.set_card(played_card, false, params)
+	description_label.text = "...and %s" % played_card.get_formated_action_string(params).to_lower()
 	
 	color_rect.modulate = Color.TRANSPARENT
 	card_displayer.offset_transform_position = Vector2(0, 500)

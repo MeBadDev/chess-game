@@ -1,6 +1,6 @@
 extends EffectCard
 
-func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, _targets: Dictionary = {}) -> GameState:
+func activate(game_state: GameState, _side: Piece.SIDE = Piece.SIDE.WHITE, params := {}, _targets: Dictionary = {}) -> GameState:
 	var new_game_state := game_state.duplicate()
 	new_game_state.chess_move_left_this_turn += 1
 	return new_game_state

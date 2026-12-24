@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_6cf17"]
 [ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_7xy7j"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="6_fd1hn"]
+[ext_resource type="Script" uid="uid://leehmvr1x5lu" path="res://addons/AutoSizeText/ui/AutoSizeRichTextLabel.gd" id="6_libud"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cf17"]
 content_margin_left = 0.0
@@ -89,7 +90,7 @@ custom_minimum_size = Vector2(10, 32)
 clip_contents = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_6cf17")
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 21
 text = "Card Title"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -133,25 +134,29 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Label2" type="Label" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=1650396004]
+[node name="Label2" type="RichTextLabel" parent="Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=479754679]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 5
+theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/bold_font_size = 9
+theme_override_font_sizes/bold_italics_font_size = 9
+theme_override_font_sizes/italics_font_size = 9
+theme_override_font_sizes/mono_font_size = 9
+bbcode_enabled = true
 text = "Card Description
+[color=#edd26f][outline_size=4]awa[/outline_size][/color]
 
 Lets see what a really long card description looks like"
+autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
-clip_text = true
-text_overrun_behavior = 2
-script = ExtResource("6_fd1hn")
+script = ExtResource("6_libud")
 watch_text_change = true
 min_font_size = 4
 max_font_size = 16
-metadata/_custom_type_script = "uid://d11kfgsd6jgt"
+metadata/_custom_type_script = "uid://leehmvr1x5lu"
 
 [node name="ManaCostDisplay" type="HBoxContainer" parent="." unique_id=265956451]
 visible = false

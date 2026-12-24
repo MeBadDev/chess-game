@@ -20,15 +20,17 @@ func render_hand(entries: Array[Dictionary]) -> void:
 	
 	for entry: Dictionary in entries:
 		var type_id := StringName(entry.get("type", &""))
+		var instance_id := int(entry.get("id", -1))
+		var param := Dictionary(entry.get("params", {}))
 		var card := CardCatalog.get_effect_card(type_id)
 		if card == null:
 			continue
 	
 		var card_node := card_scene.instantiate() as VisualCard
-		card_node.set_meta("instance_id", int(entry.get("id", -1)))
+		card_node.set_meta("instance_id", instance_id)
 		card_node.gui_input.connect(_on_card_gui_input.bind(card_node))
 		hbox.add_child(card_node)
-		card_node.set_card(card, true)
+		card_node.set_card(card, true, param)
 
 
 func _on_card_gui_input(event: InputEvent, card_node: VisualCard) -> void:
