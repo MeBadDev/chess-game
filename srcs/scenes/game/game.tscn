@@ -341,6 +341,7 @@ text = "Cool, take me back!"
 
 [node name="PlayedCardOverlay" type="CanvasLayer" parent="." unique_id=150633098]
 layer = 5
+visible = false
 script = ExtResource("14_7v3vh")
 
 [node name="ColorRect" type="ColorRect" parent="PlayedCardOverlay" unique_id=1316464469]

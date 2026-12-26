@@ -146,7 +146,7 @@ theme_override_font_sizes/italics_font_size = 9
 theme_override_font_sizes/mono_font_size = 9
 bbcode_enabled = true
 text = "Card Description
-[color=#edd26f][outline_size=4]awa[/outline_size][/color]
+[color=#edd26f][outline_size=5]awa[/outline_size][/color]
 
 Lets see what a really long card description looks like"
 autowrap_mode = 2
