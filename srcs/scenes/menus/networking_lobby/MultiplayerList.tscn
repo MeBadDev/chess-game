@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://clm01gss3ebv3" path="res://srcs/scenes/menus/networking_lobby/multiplayer_list.gd" id="1_w86ib"]
 [ext_resource type="Material" uid="uid://dhfvyit84151v" path="res://srcs/resources/ui_background.tres" id="3_3v464"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="3_fwbcu"]
-[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="4_3v464"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="4_3v464"]
 
 [node name="MultiplayerList" type="Control" unique_id=703473660]
 layout_mode = 3

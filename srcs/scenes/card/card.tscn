@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://be0iacxmy8uoe"]
 
 [ext_resource type="Script" uid="uid://clsb78u414df5" path="res://srcs/scenes/card/visual_card.gd" id="1_fienv"]
-[ext_resource type="Texture2D" uid="uid://bat0jd5t7c432" path="res://srcs/textures/pieces/White/King White 288px.png" id="2_3i3h0"]
+[ext_resource type="Texture2D" uid="uid://bat0jd5t7c432" path="res://srcs/assets/textures/pieces/White/King White 288px.png" id="2_3i3h0"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="5_fd1hn"]
-[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_6cf17"]
-[ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_7xy7j"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_6cf17"]
+[ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/assets/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_7xy7j"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="6_fd1hn"]
 [ext_resource type="Script" uid="uid://leehmvr1x5lu" path="res://addons/AutoSizeText/ui/AutoSizeRichTextLabel.gd" id="6_libud"]
 
@@ -90,7 +90,7 @@ custom_minimum_size = Vector2(10, 32)
 clip_contents = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_6cf17")
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 9
 text = "Card Title"
 horizontal_alignment = 1
 vertical_alignment = 1

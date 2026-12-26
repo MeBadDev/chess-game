@@ -3,10 +3,9 @@
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="1_1d0qv"]
 [ext_resource type="Script" uid="uid://dsdd1i7wervwb" path="res://srcs/scenes/game/resources_display/side_display.gd" id="2_lpm1b"]
 [ext_resource type="PackedScene" uid="uid://be0iacxmy8uoe" path="res://srcs/scenes/card/card.tscn" id="3_xjh0l"]
-[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_1356y"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="6_1356y"]
 
 [node name="SideDisplay" type="VBoxContainer" unique_id=1852923662]
-anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0

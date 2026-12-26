@@ -9,7 +9,7 @@ class_name EffectCard
 @abstract func get_action_string() -> String
 
 func get_card_texture() -> Texture2D:
-	return preload("res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png")
+	return preload("res://srcs/assets/textures/ui_icons/Purple Lighting 2nd Outline 64px.png")
 
 func get_formated_action_string(params: Dictionary) -> String:
 	return get_action_string()

@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="4_dmmvp"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="5_5i7k8"]
 [ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/useless_tip_box.gd" id="6_5kw6m"]
-[ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_736cx"]
+[ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/assets/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_736cx"]
 [ext_resource type="Script" uid="uid://ujvyqibt3qdb" path="res://srcs/scenes/game/resources_display/mana_display.gd" id="6_rwlva"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="6_tvp1w"]
-[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="7_dmmvp"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="7_dmmvp"]
 [ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/game/game_over_ui.gd" id="7_j2uxf"]
 [ext_resource type="StyleBox" uid="uid://hkksn01o0at2" path="res://srcs/resources/style_boxes/important_panel.tres" id="7_viour"]
 [ext_resource type="PackedScene" uid="uid://bfaj4m4kccsds" path="res://srcs/scenes/game/side_display.tscn" id="9_rwlva"]
@@ -32,11 +32,11 @@ shader_parameter/gradiant_val = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5i7k8"]
 bg_color = Color(0, 0, 0, 1)
-border_width_left = 16
-border_width_top = 16
-border_width_right = 16
-border_width_bottom = 16
-border_color = Color(0.56078434, 0.43529412, 0.79607844, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.20586905, 0.13157097, 0.3292124, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xrsjc"]
 shader = ExtResource("5_5i7k8")
@@ -156,6 +156,7 @@ theme_override_font_sizes/font_size = 48
 text = "x0"
 
 [node name="SideDisplay" parent="GameOverlay" unique_id=1852923662 instance=ExtResource("9_rwlva")]
+anchors_preset = 11
 
 [node name="CardContainer" parent="." unique_id=747258527 instance=ExtResource("4_dmmvp")]
 
@@ -384,15 +385,14 @@ size_flags_horizontal = 4
 [node name="Label" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1281509487, 1272439061) index="0" unique_id=277040532]
 custom_minimum_size = Vector2(10, 64)
 theme_override_constants/outline_size = 22
-theme_override_font_sizes/font_size = 43
 
 [node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1281509487, 684786811) index="0" unique_id=479754679]
 theme_override_constants/outline_size = 13
-theme_override_font_sizes/normal_font_size = 24
-theme_override_font_sizes/bold_font_size = 24
-theme_override_font_sizes/bold_italics_font_size = 24
-theme_override_font_sizes/italics_font_size = 24
-theme_override_font_sizes/mono_font_size = 24
+theme_override_font_sizes/normal_font_size = 5
+theme_override_font_sizes/bold_font_size = 5
+theme_override_font_sizes/bold_italics_font_size = 5
+theme_override_font_sizes/italics_font_size = 5
+theme_override_font_sizes/mono_font_size = 5
 text = "Card Description
 Lets see what a really long card description looks like"
 max_font_size = 24

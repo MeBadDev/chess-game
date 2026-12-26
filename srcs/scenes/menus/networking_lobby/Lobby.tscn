@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="1_h5yj8"]
 [ext_resource type="Script" uid="uid://fttklg5a6jn5" path="res://srcs/scenes/menus/networking_lobby/lobby.gd" id="1_lobby"]
 [ext_resource type="Material" uid="uid://dhfvyit84151v" path="res://srcs/resources/ui_background.tres" id="3_n4tun"]
-[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="4_45g56"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="4_45g56"]
 [ext_resource type="StyleBox" uid="uid://hkksn01o0at2" path="res://srcs/resources/style_boxes/important_panel.tres" id="4_h1d2b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37y46"]

@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://b0yfyiamluxj4"]
 
-[ext_resource type="FontFile" uid="uid://g2mdocy4rayh" path="res://srcs/fonts/Jua/Jua-Regular.ttf" id="1_fh8f6"]
-[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="2_afmvy"]
+[ext_resource type="FontFile" uid="uid://g2mdocy4rayh" path="res://srcs/assets/fonts/Jua/Jua-Regular.ttf" id="1_fh8f6"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="2_afmvy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fh8f6"]
 content_margin_left = 8.0
