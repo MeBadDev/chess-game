@@ -17,7 +17,7 @@ func _update(card: Card, params := {}) -> void:
 	if not card:
 		return
 	
-	card_title_label.text = card.get_card_name()
+	card_title_label.text = card.get_formatted_name(params)
 	card_description_label.text = card.get_formated_description(params)
 	card_texture_rect.texture = card.get_card_texture()
 	if card is EffectCard:

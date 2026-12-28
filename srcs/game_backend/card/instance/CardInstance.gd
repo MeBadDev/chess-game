@@ -1,7 +1,6 @@
 extends RefCounted
 class_name CardInstance
 
-
 var instance_id := -1
 var type_id :StringName = &""
 var params := {}

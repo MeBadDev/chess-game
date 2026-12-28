@@ -15,3 +15,6 @@ func mark_special(text: String) -> String:
 
 func get_formated_description(params: Dictionary) -> String:
 	return get_card_description()
+
+func get_formatted_name(params: Dictionary) -> String:
+	return get_card_name()

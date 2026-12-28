@@ -64,9 +64,9 @@ func start_game(room: Room) -> bool:
 
 	var state := GameState.new()
 	state.current_position = StandardPosition.new()
-	state.end_condition = CardCatalog.get_default_end_condition()
 	state.current_side = Piece.SIDE.WHITE
 	state.current_progress = GameProgress.PROGRESS.CONTINUE
+	state.end_condition = state.roll_end_condition()
 
 	for card in CardCatalog.default_deck():
 		state.add_card_to_deck(card.get_card_id())
@@ -423,7 +423,13 @@ func _check_end(session: GameSession) -> bool:
 	if session.phase == GamePhase.PHASE.ENDED:
 		return true
 		
-	var next_progress := session.state.end_condition.check(session.state) if session.state.end_condition else GameProgress.PROGRESS.CONTINUE
+	var next_progress := GameProgress.PROGRESS.CONTINUE
+	var condition := session.state.end_condition
+	if condition:
+		var definition := CardCatalog.get_end_condition(condition.type_id)
+		if definition:
+			next_progress = definition.check(session.state, condition.params)
+	
 	session.state.current_progress = next_progress
 	
 	if next_progress != GameProgress.PROGRESS.CONTINUE:

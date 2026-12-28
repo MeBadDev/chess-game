@@ -5,7 +5,7 @@ extends Control
 
 var _tween: Tween
 
-var _current_end_condition_id :StringName
+var _current_end_condition :Dictionary = {}
 
 @warning_ignore_start("int_as_enum_without_match")
 var _current_side :Piece.SIDE = -1 as Piece.SIDE
@@ -23,13 +23,15 @@ func _on_game_state_updated(state: GameStateView, _event: StringName, _event_dat
 		_on_game_turn_changed(state.current_side)
 		_current_side = state.current_side
 	
-	if state.end_condition_id == _current_end_condition_id:
+	var condition := EndConditionCardInstance.deserialize(state.end_condition)
+	var params := condition.params
+	var card := CardCatalog.get_end_condition(condition.type_id)
+	params = card.get_display_params(state, params)
+	if card == null:
 		return
 	
-	var card := CardCatalog.get_end_condition(state.end_condition_id)
-	card_displayer.set_card(card)
-	
-	_current_end_condition_id = state.end_condition_id
+	card_displayer.set_card(card, false, params)
+	_current_end_condition = state.end_condition
 
 func _on_game_turn_changed(side: Piece.SIDE) -> void:
 	if _tween and _tween.is_running():

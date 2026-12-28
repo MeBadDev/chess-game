@@ -190,17 +190,19 @@ func _on_game_ended(progress: GameProgress.PROGRESS, state: GameStateView) -> vo
 	current_state = state
 	_apply_state(state)
 	
-	var win_by_end_condition :Array[GameProgress.PROGRESS] = [
+	var ended_by_condition :Array[GameProgress.PROGRESS] = [
 		GameProgress.PROGRESS.WHITE_WIN_BY_END_CONDITION,
-		GameProgress.PROGRESS.BLACK_WIN_BY_END_CONDITION
+		GameProgress.PROGRESS.BLACK_WIN_BY_END_CONDITION,
+		GameProgress.PROGRESS.DRAW_BY_END_CONDITION
 	]
 	
-	if progress in win_by_end_condition:
+	if progress in ended_by_condition:
 		var side_won := GameProgress.side_won(progress)
 	
-		var end_condition := CardCatalog.get_end_condition(state.end_condition_id)
-	
-		game_over_menu.display_with_condition(end_condition, side_won)
+		var condition := EndConditionCardInstance.deserialize(state.end_condition)
+		var end_condition := CardCatalog.get_end_condition(condition.type_id)
+		if end_condition:
+			game_over_menu.display_with_condition(end_condition, condition.params, side_won)
 	else:
 		var win_msg :Dictionary[GameProgress.PROGRESS, String] = {
 			GameProgress.PROGRESS.WHITE_WIN_BY_RESIGNATION: "Black resigned",

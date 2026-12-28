@@ -1,6 +1,6 @@
 extends EndConditionCard
 
-func check(_game_state: GameState) -> GameProgress.PROGRESS:
+func check(_game_state: GameState, _params :Dictionary) -> GameProgress.PROGRESS:
 	var position := _game_state.current_position
 	
 	var black_king_gone := position.lookup_pieces(Piece.TYPE.KING, Piece.SIDE.BLACK).is_empty()
@@ -26,5 +26,5 @@ func get_card_description() -> String:
 func get_card_id() -> StringName:
 	return "king_capture"
 
-func get_end_message(side_won: Piece.SIDE) -> String:
+func get_end_message(side_won: Piece.SIDE, _params: Dictionary) -> String:
 	return "%s captured the King!" % Piece.SIDE_STRING[side_won]

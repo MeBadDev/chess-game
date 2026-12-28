@@ -5,12 +5,12 @@ class_name GameState
 const PROGRESS := GameProgress.PROGRESS
 @export_storage var current_progress :GameProgress.PROGRESS = GameProgress.PROGRESS.CONTINUE
 @export_storage var current_position :ChessPosition
-@export_storage var end_condition :EndConditionCard
+@export_storage var end_condition :EndConditionCardInstance
 @export_storage var current_side := Piece.SIDE.WHITE
 @export_storage var chess_move_left_this_turn := 1
 @export_storage var moves_passed := 0
 @export_storage var deck :Array[int] = []
-@export_storage var cards :Dictionary[int, CardInstance] = {}
+@export_storage var cards :Dictionary[int, EffectCardInstance] = {}
 @export_storage var hand :Dictionary[Piece.SIDE, Array] = {
 	Piece.SIDE.WHITE: [],
 	Piece.SIDE.BLACK: []
@@ -21,13 +21,12 @@ const PROGRESS := GameProgress.PROGRESS
 }
 
 @export_storage var _next_card_instance_id := 1
-
 var _rng := RandomNumberGenerator.new()
 
 func _init() -> void:
 	_rng.seed = randi()
-func add_card(type_id: StringName, instance_id := -1) -> CardInstance:
-	var instance := CardInstance.new()
+func add_card(type_id: StringName, instance_id := -1) -> EffectCardInstance:
+	var instance := EffectCardInstance.new()
 	if instance_id == -1:
 		instance.instance_id = _next_card_instance_id
 		_next_card_instance_id += 1
@@ -68,7 +67,7 @@ func draw(side: Piece.SIDE, amount: int) -> void:
 		hand[side].append(instance_id)
 
 
-func get_card_instance(instance_id: int) -> CardInstance:
+func get_card_instance(instance_id: int) -> EffectCardInstance:
 	return get_card_from_id(instance_id)
 
 
@@ -83,14 +82,34 @@ func remove_card_from_hand(side: Piece.SIDE, instance_id: int) -> bool:
 	hand[side].remove_at(index)
 	return true
 
-func get_card_from_id(id: int) -> CardInstance:
-	var instance :CardInstance = cards.get(id, null)
+func get_card_from_id(id: int) -> EffectCardInstance:
+	var instance :EffectCardInstance = cards.get(id, null)
 	return instance
 
 func get_hand_entries(side: Piece.SIDE) -> Array[Dictionary]:
 	var entries :Array[Dictionary] = []
 	for instance_id: int in hand[side]:
-		var instance :CardInstance = get_card_from_id(instance_id)
+		var instance :EffectCardInstance = get_card_from_id(instance_id)
 		if instance:
 			entries.append(instance.serialize())
 	return entries
+
+func create_end_condition(type_id: StringName) -> EndConditionCardInstance:
+	var card := CardCatalog.get_end_condition(type_id)
+	if not card:
+		return null
+	
+	var instance := EndConditionCardInstance.new()
+	instance.type_id = type_id
+	instance.params = card.generate_params(self, _rng)
+	
+	return instance
+
+
+func roll_end_condition(exclude_type_id: StringName = &"") -> EndConditionCardInstance:
+	#var ids := CardCatalog.get_end_condition_ids()
+	#if exclude_type_id != &"" and ids.size() > 1:
+		#ids.erase(exclude_type_id)
+	#var chosen_id :StringName = ids.pick_random()
+	var chosen_id := "force_stop_in_10"
+	return create_end_condition(chosen_id)
