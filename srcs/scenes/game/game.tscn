@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://byk8ywbj4uow5" path="res://srcs/scenes/game/played_card_overlay.gd" id="14_7v3vh"]
 [ext_resource type="PackedScene" uid="uid://be0iacxmy8uoe" path="res://srcs/scenes/card/card.tscn" id="14_rwlva"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="16_ycw82"]
+[ext_resource type="Script" uid="uid://bhqsn0kftu24a" path="res://srcs/scenes/game/end_condition_revealed_ui.gd" id="17_t4jti"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i7k8"]
 shader = ExtResource("3_5i7k8")
@@ -385,6 +386,7 @@ size_flags_horizontal = 4
 [node name="Label" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1281509487, 1272439061) index="0" unique_id=277040532]
 custom_minimum_size = Vector2(10, 64)
 theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 9
 
 [node name="Label2" parent="PlayedCardOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1281509487, 684786811) index="0" unique_id=479754679]
 theme_override_constants/outline_size = 13
@@ -395,7 +397,6 @@ theme_override_font_sizes/italics_font_size = 5
 theme_override_font_sizes/mono_font_size = 5
 text = "Card Description
 Lets see what a really long card description looks like"
-max_font_size = 24
 
 [node name="Label2" type="Label" parent="PlayedCardOverlay/ColorRect/VBoxContainer" unique_id=974102794]
 custom_minimum_size = Vector2(0, 64)
@@ -419,7 +420,74 @@ offset_bottom = 16.0
 grow_horizontal = 2
 color = Color(0.30588236, 0.5529412, 0.6117647, 1)
 
+[node name="EndConditionRevealUI" type="CanvasLayer" parent="." unique_id=1467863256]
+visible = false
+script = ExtResource("17_t4jti")
+
+[node name="ColorRect" type="ColorRect" parent="EndConditionRevealUI" unique_id=776797948]
+material = SubResource("ShaderMaterial_xrsjc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_tvp1w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndConditionRevealUI/ColorRect" unique_id=269888183]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="EndConditionRevealUI/ColorRect/VBoxContainer" unique_id=387021105]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("7_dmmvp")
+theme_override_font_sizes/font_size = 64
+text = "Win Condition Choosen!"
+horizontal_alignment = 1
+
+[node name="Card" parent="EndConditionRevealUI/ColorRect/VBoxContainer" unique_id=1833995657 instance=ExtResource("14_rwlva")]
+custom_minimum_size = Vector2(300, 420)
+custom_maximum_size = Vector2(300, 420)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" parent="EndConditionRevealUI/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1833995657, 1272439061) index="0" unique_id=277040532]
+custom_minimum_size = Vector2(10, 64)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 9
+
+[node name="Label2" parent="EndConditionRevealUI/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1833995657, 684786811) index="0" unique_id=479754679]
+theme_override_constants/outline_size = 13
+theme_override_font_sizes/normal_font_size = 5
+theme_override_font_sizes/bold_font_size = 5
+theme_override_font_sizes/bold_italics_font_size = 5
+theme_override_font_sizes/italics_font_size = 5
+theme_override_font_sizes/mono_font_size = 5
+text = "Card Description
+Lets see what a really long card description looks like"
+
+[node name="ProgressBar" type="ColorRect" parent="EndConditionRevealUI/ColorRect" unique_id=558788133]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 16.0
+grow_horizontal = 2
+color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
 [connection signal="mana_count_changed" from="." to="GameOverlay/ResourceOverlay/ManaDisplay" method="_on_game_mana_count_changed"]
 [connection signal="pressed" from="GameOverUI/ColorRect/MarginContainer/VBoxContainer/GameEndButton" to="GameOverUI" method="_on_game_end_button_pressed"]
+[connection signal="revealed" from="EndConditionRevealUI" to="." method="_on_selected_opening_card_revealed"]
 
 [editable path="PlayedCardOverlay/ColorRect/VBoxContainer/Card"]
+[editable path="EndConditionRevealUI/ColorRect/VBoxContainer/Card"]

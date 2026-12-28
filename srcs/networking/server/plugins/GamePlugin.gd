@@ -91,8 +91,6 @@ func start_game(room: Room) -> bool:
 	peer_game[host_peer] = room.id
 	peer_game[guest_peer] = room.id
 
-	for peer_id: int in session.sides:
-		_send_started(session, peer_id)
 	_send_opening_choice(session)
 
 	game_started.emit(room.id)
@@ -134,14 +132,6 @@ func _get_state_for_side(session: GameSession, side: Piece.SIDE) -> Dictionary:
 	return view.serialize()
 
 
-func _send_started(session: GameSession, peer_id: int) -> void:
-	var side :Piece.SIDE = session.sides[peer_id]
-	server.send_to_peer(peer_id, Packet.create(&"game", {
-		"action": &"started",
-		"side": int(side),
-		"phase": int(session.phase),
-		"state": _get_state_for_side(session, side)
-	}))
 
 
 func _send_opening_choice(session: GameSession) -> void:
@@ -458,7 +448,9 @@ func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
 func _start_turn(state: GameState, side: Piece.SIDE) -> void:
 	state.current_side = side
 	state.mana[side] = mini(state.mana[side] + 1, 10)
-	state.draw(side, 1)
+	var card_count := state.hand[side].size()
+	if card_count < 5:
+		state.draw(side, 1)
 
 
 func _is_valid_square(pos: Vector2i) -> bool:

@@ -4,7 +4,7 @@ func get_opening_name() -> String:
 	return "Bongcloud Countergambit: Hotbox Variation"
 
 func get_opening_description() -> String:
-	return "Forced draw by threefold repetition if both players are gentlemens!"
+	return "Forced draw by threefold repetition if both players know ball ;)"
 
 func get_opening_id() -> StringName:
 	return &"bongcloud_hotbox"

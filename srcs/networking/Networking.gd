@@ -20,7 +20,6 @@ signal room_updated(room: Room)
 signal kicked_from_room
 signal game_start
 
-signal game_started(side: int, state: GameStateView)
 signal game_opening_choice(openings: Array)
 signal game_state_updated(state: GameStateView, event: StringName, event_data: Dictionary)
 signal game_error(code: StringName, message: String)
@@ -104,11 +103,6 @@ func _game_channel(data: Dictionary) -> void:
 	var action := StringName(data.get("action", &""))
 	
 	match action:
-		&"started":
-			game_started.emit(
-				int(data.get("side", Piece.SIDE.WHITE)),
-				GameStateView.deserialize(data.get("state", {}))
-			)
 		&"opening_choice":
 			game_opening_choice.emit(data.get("openings", []))
 		&"state":

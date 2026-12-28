@@ -43,7 +43,6 @@ func set_opening_menu_state(make_visible: bool) -> void:
 
 func _on_opening_choice(openings: Array[StringName]) -> void:
 	_build_opening_buttons(openings)
-	set_opening_menu_state(true)
 
 func _build_opening_buttons(openings: Array[StringName]) -> void:
 	var container := %OpeningDisplayContainer as HBoxContainer
@@ -98,10 +97,6 @@ func _on_state_updated(state: GameStateView, event: StringName, _event_data: Dic
 func _apply_state(state: GameStateView) -> void:
 	var game_phrase := state.phase
 	
-	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
-		set_opening_menu_state(true)
-	
-
 	
 
 	var chess_pos := state.position
@@ -158,6 +153,7 @@ func _on_square_clicked(pos: Vector2i) -> void:
 	
 	if pos == selected_square:
 		selected_square = Vector2i(-1, -1)
+		_on_first_selection(pos)
 		return
 	var is_move_legal := current_position.is_move_legal(selected_square, pos)
 	
@@ -216,3 +212,7 @@ func _on_game_ended(progress: GameProgress.PROGRESS, state: GameStateView) -> vo
 		game_over_menu.display(win_msg[progress])
 	
 	Networking.leave_active_game()
+
+
+func _on_selected_opening_card_revealed() -> void:
+	set_opening_menu_state(true)

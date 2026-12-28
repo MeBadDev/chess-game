@@ -89,8 +89,9 @@ mouse_filter = 2
 custom_minimum_size = Vector2(10, 32)
 clip_contents = true
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("6_6cf17")
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 21
 text = "Card Title"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -155,7 +156,7 @@ vertical_alignment = 1
 script = ExtResource("6_libud")
 watch_text_change = true
 min_font_size = 4
-max_font_size = 16
+max_font_size = 24
 metadata/_custom_type_script = "uid://leehmvr1x5lu"
 
 [node name="ManaCostDisplay" type="HBoxContainer" parent="." unique_id=265956451]

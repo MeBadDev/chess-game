@@ -107,9 +107,8 @@ func create_end_condition(type_id: StringName) -> EndConditionCardInstance:
 
 
 func roll_end_condition(exclude_type_id: StringName = &"") -> EndConditionCardInstance:
-	#var ids := CardCatalog.get_end_condition_ids()
-	#if exclude_type_id != &"" and ids.size() > 1:
-		#ids.erase(exclude_type_id)
-	#var chosen_id :StringName = ids.pick_random()
-	var chosen_id := "force_stop_in_10"
+	var ids := CardCatalog.get_end_condition_ids()
+	if exclude_type_id != &"" and ids.size() > 1:
+		ids.erase(exclude_type_id)
+	var chosen_id :StringName = ids.pick_random()
 	return create_end_condition(chosen_id)
