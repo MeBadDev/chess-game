@@ -20,7 +20,6 @@ signal room_updated(room: Room)
 signal kicked_from_room
 signal game_start
 
-signal game_started(side: int, state: GameStateView)
 signal game_opening_choice(openings: Array)
 signal game_state_updated(state: GameStateView, event: StringName, event_data: Dictionary)
 signal game_error(code: StringName, message: String)
@@ -36,8 +35,12 @@ func state_ready() -> void:
 		await client.connected
 	return
 
+func _promote_to_main() -> void:
+	var tree := get_tree()
+	get_parent().remove_child.call_deferred(self)
+	await tree_exited
+	tree.change_scene_to_node(self)
 func _start_server() -> void:
-	
 	server = Server.new()
 	is_server = true
 	add_child(server)
@@ -48,7 +51,8 @@ func _start_server() -> void:
 	for plugin in plugins:
 		server.register_plugin(plugin)
 	server.finish_register_plugin()
-
+	
+	_promote_to_main()
 func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
 		_start_server()
@@ -99,11 +103,6 @@ func _game_channel(data: Dictionary) -> void:
 	var action := StringName(data.get("action", &""))
 	
 	match action:
-		&"started":
-			game_started.emit(
-				int(data.get("side", Piece.SIDE.WHITE)),
-				GameStateView.deserialize(data.get("state", {}))
-			)
 		&"opening_choice":
 			game_opening_choice.emit(data.get("openings", []))
 		&"state":

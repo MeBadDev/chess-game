@@ -1,11 +1,11 @@
 extends EndConditionCard
 
-func check(_game_state: GameState) -> GameProgress.PROGRESS:
+func check(_game_state: GameState, _params: Dictionary) -> GameProgress.PROGRESS:
 	var new_game_state :GameState = _game_state.duplicate()
 	var position := new_game_state.current_position
 	
-	var white_king_pos := position.lookup_piece(Piece.TYPE.KING, Piece.SIDE.WHITE)
-	var black_king_pos := position.lookup_piece(Piece.TYPE.KING, Piece.SIDE.BLACK)
+	var white_king_pos := position.lookup_pieces(Piece.TYPE.KING, Piece.SIDE.WHITE)
+	var black_king_pos := position.lookup_pieces(Piece.TYPE.KING, Piece.SIDE.BLACK)
 	
 	for pos in white_king_pos:
 		if pos.y == 7:
@@ -17,7 +17,7 @@ func check(_game_state: GameState) -> GameProgress.PROGRESS:
 	
 	return GameProgress.PROGRESS.CONTINUE
 
-func get_end_message(side_won: Piece.SIDE) -> String:
+func get_end_message(side_won: Piece.SIDE, _params: Dictionary) -> String:
 	return "%s brought their king to opponent back rank!" % Piece.SIDE_STRING[side_won]
 
 func get_card_id() -> StringName:

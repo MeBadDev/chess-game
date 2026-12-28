@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Cursor="*uid://dyx4rwcrwxbfj"
 Networking="*uid://cy6cnvj7a3odd"
+AudioManager="*uid://dlr5mrpat8ior"
 
 [debug]
 

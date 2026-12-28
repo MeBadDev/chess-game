@@ -5,8 +5,9 @@ class_name GameOverUI
 
 func _ready() -> void:
 	hide()
-func display_with_condition(last_end_condition:EndConditionCard, side_won: Piece.SIDE) -> void:
-	display(last_end_condition.get_end_message(side_won))
+	
+func display_with_condition(last_end_condition:EndConditionCard, params: Dictionary, side_won: Piece.SIDE) -> void:
+	display(last_end_condition.get_end_message(side_won, params))
 
 func display(reason_text: String) -> void:
 	show()

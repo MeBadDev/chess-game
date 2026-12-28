@@ -1,6 +1,6 @@
 extends EffectCard
 
-func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, _targets: Dictionary = {}) -> GameState:
+func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, params := {}, _targets: Dictionary = {}) -> GameState:
 	var new_game_state :GameState= game_state.duplicate()	
 	var opponent := Piece.other_side(side)
 	
@@ -24,8 +24,8 @@ func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, _targe
 	new_game_state.remove_card_from_hand(side, random_self_instance)
 	new_game_state.remove_card_from_hand(opponent, random_opponent_instance)
 	
-	new_game_state.add_card_to_hand(opponent_type, side)
-	new_game_state.add_card_to_hand(self_type, opponent)
+	new_game_state.add_card_to_hand(opponent_type, side, true)
+	new_game_state.add_card_to_hand(self_type, opponent, true)
 	return new_game_state
 
 func get_mana_cost() -> int:

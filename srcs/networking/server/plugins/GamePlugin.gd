@@ -64,9 +64,9 @@ func start_game(room: Room) -> bool:
 
 	var state := GameState.new()
 	state.current_position = StandardPosition.new()
-	state.end_condition = CardCatalog.get_default_end_condition()
 	state.current_side = Piece.SIDE.WHITE
 	state.current_progress = GameProgress.PROGRESS.CONTINUE
+	state.end_condition = state.roll_end_condition()
 
 	for card in CardCatalog.default_deck():
 		state.add_card_to_deck(card.get_card_id())
@@ -91,8 +91,6 @@ func start_game(room: Room) -> bool:
 	peer_game[host_peer] = room.id
 	peer_game[guest_peer] = room.id
 
-	for peer_id: int in session.sides:
-		_send_started(session, peer_id)
 	_send_opening_choice(session)
 
 	game_started.emit(room.id)
@@ -134,14 +132,6 @@ func _get_state_for_side(session: GameSession, side: Piece.SIDE) -> Dictionary:
 	return view.serialize()
 
 
-func _send_started(session: GameSession, peer_id: int) -> void:
-	var side :Piece.SIDE = session.sides[peer_id]
-	server.send_to_peer(peer_id, Packet.create(&"game", {
-		"action": &"started",
-		"side": int(side),
-		"phase": int(session.phase),
-		"state": _get_state_for_side(session, side)
-	}))
 
 
 func _send_opening_choice(session: GameSession) -> void:
@@ -258,6 +248,11 @@ func _handle_choose_opening(peer_id: int, msg: Dictionary) -> void:
 
 func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	var session := _get_session(peer_id)
+	
+	if _check_end(session):
+		return
+	if session.state.chess_move_left_this_turn <= 0:
+		return
 	if session == null:
 		_send_error(peer_id, &"GAME_NOT_ACTIVE", "You are not in an active game.")
 		return
@@ -297,9 +292,10 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	
 	var raw_targets :Variant = msg.get("targets", {})
 	var targets :Dictionary = raw_targets if raw_targets is Dictionary else {}
-	var next_state := card.activate(session.state, side, targets)
+	var next_state := card.activate(session.state, side, instance.params)
+	
 	if next_state == null:
-		session.state.add_card_to_hand(instance.type_id, side)
+		session.state.hand[side].append(instance_id)
 		_send_error(peer_id, &"CARD_FAILED", "The card could not be activated.")
 		return
 	session.state = next_state
@@ -309,9 +305,12 @@ func _handle_play_card(peer_id: int, msg: Dictionary) -> void:
 	_broadcast_state(session, &"card_played", {
 		"instance_id": instance_id,
 		"type_id": instance.type_id,
-		"side": int(side)
+		"side": int(side),
+		"params": instance.params.duplicate(true)
 	})
 	
+	if _check_end(session):
+		return
 	if session.state.chess_move_left_this_turn <= 0:
 		_finish_turn(session, {})
 
@@ -362,15 +361,19 @@ func _handle_play_move(peer_id: int, msg: Dictionary) -> void:
 		_send_error(peer_id, &"ILLEGAL_MOVE", "That move is not legal.")
 		return
 
-	session.state.current_position = session.state.current_position.remove_piece(from).create_piece(to, piece.piece_type, side)
+	session.state.current_position = session.state.current_position.move_piece(from, to)
 	session.state.chess_move_left_this_turn -= 1
-
+	
+	
 	var event_data := {
 		"from": from,
 		"to": to,
 		"side": int(side)
 	}
 	piece_moved.emit(session.room_id, from, to)
+	
+	if _check_end(session):
+		return
 
 	if session.state.chess_move_left_this_turn <= 0:
 		_finish_turn(session, event_data)
@@ -406,14 +409,29 @@ func _handle_surrender(peer_id: int) -> void:
 	_broadcast_ended(session)
 
 
-func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
-	session.state.moves_passed += 1
-	var next_progress := session.state.end_condition.check(session.state) if session.state.end_condition else GameProgress.PROGRESS.CONTINUE
+func _check_end(session: GameSession) -> bool:
+	if session.phase == GamePhase.PHASE.ENDED:
+		return true
+		
+	var next_progress := GameProgress.PROGRESS.CONTINUE
+	var condition := session.state.end_condition
+	if condition:
+		var definition := CardCatalog.get_end_condition(condition.type_id)
+		if definition:
+			next_progress = definition.check(session.state, condition.params)
+	
 	session.state.current_progress = next_progress
-
+	
 	if next_progress != GameProgress.PROGRESS.CONTINUE:
 		session.phase = GamePhase.PHASE.ENDED
 		_broadcast_ended(session)
+		return true
+	return false
+	
+func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
+	session.state.moves_passed += 1
+	
+	if _check_end(session):
 		return
 
 	session.state.chess_move_left_this_turn = 1
@@ -430,7 +448,9 @@ func _finish_turn(session: GameSession, move_event: Dictionary) -> void:
 func _start_turn(state: GameState, side: Piece.SIDE) -> void:
 	state.current_side = side
 	state.mana[side] = mini(state.mana[side] + 1, 10)
-	state.draw(side, 1)
+	var card_count := state.hand[side].size()
+	if card_count < 5:
+		state.draw(side, 1)
 
 
 func _is_valid_square(pos: Vector2i) -> bool:

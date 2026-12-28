@@ -61,17 +61,12 @@ static func get_effect_card(type_id: StringName) -> EffectCard:
 static func get_end_condition(type_id: StringName) -> EndConditionCard:
 	return get_end_condition_cards().get(type_id)
 
-static func get_default_end_condition() -> EndConditionCard:
-	var random_id :StringName = get_end_condition_ids().pick_random()
-	var random_card := get_end_condition(random_id)
-	
-	return random_card
-
 static func default_deck() -> Array[EffectCard]:
 	var deck :Array[EffectCard] = []
 	for _i in range(15):
 		var random_id :StringName= get_effect_card_ids().pick_random()
 		deck.push_back(get_effect_card(random_id))
+	
 	return deck
 
 

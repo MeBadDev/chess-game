@@ -43,7 +43,6 @@ func set_opening_menu_state(make_visible: bool) -> void:
 
 func _on_opening_choice(openings: Array[StringName]) -> void:
 	_build_opening_buttons(openings)
-	set_opening_menu_state(true)
 
 func _build_opening_buttons(openings: Array[StringName]) -> void:
 	var container := %OpeningDisplayContainer as HBoxContainer
@@ -98,10 +97,6 @@ func _on_state_updated(state: GameStateView, event: StringName, _event_data: Dic
 func _apply_state(state: GameStateView) -> void:
 	var game_phrase := state.phase
 	
-	if (game_phrase == GamePhase.PHASE.CHOOSE_OPENING):
-		set_opening_menu_state(true)
-	
-
 	
 
 	var chess_pos := state.position
@@ -158,6 +153,7 @@ func _on_square_clicked(pos: Vector2i) -> void:
 	
 	if pos == selected_square:
 		selected_square = Vector2i(-1, -1)
+		_on_first_selection(pos)
 		return
 	var is_move_legal := current_position.is_move_legal(selected_square, pos)
 	
@@ -190,17 +186,19 @@ func _on_game_ended(progress: GameProgress.PROGRESS, state: GameStateView) -> vo
 	current_state = state
 	_apply_state(state)
 	
-	var win_by_end_condition :Array[GameProgress.PROGRESS] = [
+	var ended_by_condition :Array[GameProgress.PROGRESS] = [
 		GameProgress.PROGRESS.WHITE_WIN_BY_END_CONDITION,
-		GameProgress.PROGRESS.BLACK_WIN_BY_END_CONDITION
+		GameProgress.PROGRESS.BLACK_WIN_BY_END_CONDITION,
+		GameProgress.PROGRESS.DRAW_BY_END_CONDITION
 	]
 	
-	if progress in win_by_end_condition:
+	if progress in ended_by_condition:
 		var side_won := GameProgress.side_won(progress)
 	
-		var end_condition := CardCatalog.get_end_condition(state.end_condition_id)
-	
-		game_over_menu.display_with_condition(end_condition, side_won)
+		var condition := EndConditionCardInstance.deserialize(state.end_condition)
+		var end_condition := CardCatalog.get_end_condition(condition.type_id)
+		if end_condition:
+			game_over_menu.display_with_condition(end_condition, condition.params, side_won)
 	else:
 		var win_msg :Dictionary[GameProgress.PROGRESS, String] = {
 			GameProgress.PROGRESS.WHITE_WIN_BY_RESIGNATION: "Black resigned",
@@ -214,3 +212,7 @@ func _on_game_ended(progress: GameProgress.PROGRESS, state: GameStateView) -> vo
 		game_over_menu.display(win_msg[progress])
 	
 	Networking.leave_active_game()
+
+
+func _on_selected_opening_card_revealed() -> void:
+	set_opening_menu_state(true)
