@@ -22,6 +22,12 @@ signal turn_changed(side: Piece.SIDE, local_side: Piece.SIDE)
 
 var _current_mana: int = -1
 
+# audio for picking up pieces
+const PIECE_SELECT_SFX :Array[AudioStream] = [
+	preload('res://srcs/assets/sounds/sfx/kenney_interface-sounds/Audio/select_001.ogg'),
+	preload('res://srcs/assets/sounds/sfx/kenney_interface-sounds/Audio/select_002.ogg'),
+]
+
 # assign to -1 because leaving it unassigned defaults to Piece.SIDE.WHITE which is not what we want
 @warning_ignore("int_as_enum_without_match")
 var _current_side :Piece.SIDE = -1 as Piece.SIDE
@@ -113,6 +119,7 @@ func _apply_state(state: GameStateView) -> void:
 
 func _on_first_selection(pos: Vector2i) -> void:
 	clear_indicators()
+	AudioManager.play(PIECE_SELECT_SFX.pick_random())
 	selected_square = pos
 	
 	if not current_position.get_piece_at_pos(pos):
@@ -138,6 +145,7 @@ func _on_square_clicked(pos: Vector2i) -> void:
 	if current_state == null:
 		return
 	var selecting_new_square := (selected_square == Vector2i(-1, -1))
+	
 	
 	if current_state.current_side != local_side:
 		clear_indicators()
@@ -165,8 +173,10 @@ func _on_square_clicked(pos: Vector2i) -> void:
 		clear_indicators()
 		selected_square = Vector2i(-1, -1)
 	else:
-		_on_first_selection(pos)
-
+		var first_selected_piece :VisualChessPiece = board.pieces.get(selected_square)
+		first_selected_piece.tween_reject()
+		clear_indicators()
+		selected_square = Vector2i(-1, -1)
 func _on_card_play_requested(instance_id: int) -> void:
 	if current_state == null:
 		return

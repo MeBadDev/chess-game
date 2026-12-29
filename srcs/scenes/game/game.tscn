@@ -106,6 +106,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5i7k8")
 
 [node name="Board" parent="BoardContainer" unique_id=2076508139 instance=ExtResource("2_tvp1w")]
 layout_mode = 2
+enable_sfx = true
 
 [node name="LegalMoveIndicator" type="Control" parent="BoardContainer/Board" unique_id=1838650763]
 layout_mode = 1

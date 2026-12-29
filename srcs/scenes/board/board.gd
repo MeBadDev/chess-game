@@ -30,6 +30,8 @@ var flipped := false:
 		_update_ui()
 @export var disable_child_input := false
 @export var disable_self_input := false
+@export var enable_sfx := false
+var player :AudioStreamPlayer
 @onready var background_grid :GridContainer = $Background
 
 var _current_position :ChessPosition = null
@@ -48,12 +50,18 @@ func _on_mouse_entered() -> void:
 	var hovered_control :Control = get_viewport().gui_get_hovered_control()
 	if hovered_control == self:
 		is_mouse_hovering = true
-
+func _exit_tree() -> void:
+	AudioManager.give_back_stream_player(player)
 func _ready() -> void:
 	_update_ui()
+	
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(func() -> void: is_mouse_hovering = false)
-
+	
+	if Engine.is_editor_hint():
+		return
+	if enable_sfx and not player:
+		player = AudioManager.request_stream_player(false)
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mouse_button_event :InputEventMouseButton = event
@@ -137,6 +145,7 @@ func create_piece(piece: Piece, piece_pos: Vector2i) -> void:
 	piece_node.piece = piece
 	piece_node.position = real_to_display(piece_pos) * square_size
 	piece_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	piece_node.player = player
 	$Pieces.add_child(piece_node)
 	pieces[piece_pos] = piece_node
 

@@ -64,7 +64,8 @@ static func get_end_condition(type_id: StringName) -> EndConditionCard:
 static func default_deck() -> Array[EffectCard]:
 	var deck :Array[EffectCard] = []
 	for _i in range(15):
-		var random_id :StringName= get_effect_card_ids().pick_random()
+		#var random_id :StringName= get_effect_card_ids().pick_random()
+		var random_id := "sacrifice_pawns"
 		deck.push_back(get_effect_card(random_id))
 	
 	return deck

@@ -2,7 +2,6 @@ extends ServerPlugin
 class_name GamePlugin
 
 
-signal game_started(room_id: int)
 signal opening_chosen(room_id: int, opening_id: StringName)
 signal turn_started(room_id: int, side: Piece.SIDE)
 signal card_played(room_id: int, side: Piece.SIDE, instance_id: int)
@@ -93,7 +92,6 @@ func start_game(room: Room) -> bool:
 
 	_send_opening_choice(session)
 
-	game_started.emit(room.id)
 	return true
 
 

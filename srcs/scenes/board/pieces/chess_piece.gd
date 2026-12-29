@@ -1,5 +1,3 @@
-@tool
-
 extends Control
 class_name VisualChessPiece
 
@@ -10,15 +8,24 @@ var piece :Piece:
 @export var piece_size := 64
 
 @onready var texture_rect :TextureRect = $TextureRect
+
+const PIECE_HOVER_SFX :AudioStream = preload('res://srcs/assets/sounds/sfx/kenney_interface-sounds/Audio/tick_002.ogg')
+
+
 var fade_in_time := 0.08
 var fade_out_time := 0.15
-
+var player: AudioStreamPlayer
 var is_mouse_hovering := false:
 	set(new_state):
 		if new_state == is_mouse_hovering:
 			return
 		var tween := create_tween()
 		if new_state == true:
+			if player:
+				player.stream = PIECE_HOVER_SFX
+				player.pitch_scale = randf_range(0.92, 1.08)
+				player.volume_db = randf_range(-2.0, -0.5)
+				player.play()
 			z_index = 10
 			tween.parallel().tween_property(texture_rect, "scale", Vector2.ONE * 1.4, fade_in_time)
 			tween.parallel().tween_property(texture_rect, "rotation_degrees", randf_range(-40, 40), fade_in_time)
@@ -50,13 +57,6 @@ const PIECE_TEXTURE := {
 		}
 }
 
-
-func _get_configuration_warnings() -> PackedStringArray:
-	var warnings :PackedStringArray = []
-	if not piece:
-		warnings.append("Piece is not assigned!")
-	return warnings
-
 func _ready() -> void:
 	_update()
 	if Engine.is_editor_hint():
@@ -80,7 +80,28 @@ func tween_jump() -> void:
 		.set_trans(Tween.TRANS_QUAD) \
 		.set_ease(Tween.EASE_IN)
 
+func tween_reject() -> void:
+	texture_rect.pivot_offset = texture_rect.size / 2.0
+	
+	var tween := create_tween()
+	var amount := deg_to_rad(55.0)
+	
+	texture_rect.offset_transform_rotation = 0.0
+	tween.tween_property(texture_rect, ^"offset_transform_scale", Vector2.ONE * 0.9, 0.08)
+	tween.parallel().tween_property(texture_rect, ^"offset_transform_rotation", -amount, 0.08) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(texture_rect, ^"offset_transform_rotation", amount * 0.65, 0.12) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(texture_rect, ^"offset_transform_rotation", -amount * 0.35, 0.10) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(texture_rect, ^"offset_transform_rotation", amount * 0.15, 0.09) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(texture_rect, ^"offset_transform_rotation", 0.0, 0.08) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(texture_rect, ^"offset_transform_scale", Vector2.ONE, 0.08)
+
 func _update() -> void:
+
 	if not texture_rect:
 		return
 	size = Vector2.ONE * piece_size

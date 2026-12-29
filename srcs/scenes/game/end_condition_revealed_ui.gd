@@ -7,7 +7,7 @@ signal revealed
 func _ready() -> void:
 	Networking.game_state_updated.connect(game_state_updated)
 
-func game_state_updated(view: GameStateView, event: StringName, event_data: Dictionary) -> void:
+func game_state_updated(view: GameStateView, _event: StringName, _event_data: Dictionary) -> void:
 	if view.phase != GamePhase.PHASE.CHOOSE_OPENING:
 		return
 	
