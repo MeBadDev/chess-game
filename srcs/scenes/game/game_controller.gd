@@ -9,6 +9,9 @@ extends Control
 @onready var game_over_menu: GameOverUI = $GameOverUI
 @onready var legal_move_indicate_storer := $BoardContainer/Board/LegalMoveIndicator
 
+@onready var played_card_overlay :StateUpdateOverlay = $PlayedCardOverlay
+@onready var end_condition_update_overlay :StateUpdateOverlay = $EndConditionUpdateOverlay
+
 var opening_displayer :PackedScene = preload("res://srcs/scenes/game/opening_displayer/OpeningDisplayer.tscn")
 var legal_move_indicator :PackedScene = preload("res://srcs/scenes/board/legal_move_indicator/LegalMoveIndicator.tscn")
 
@@ -21,6 +24,7 @@ signal mana_count_changed(mana: int)
 signal turn_changed(side: Piece.SIDE, local_side: Piece.SIDE)
 
 var _current_mana: int = -1
+var _current_end_condition_id := -1
 
 # audio for picking up pieces
 const PIECE_SELECT_SFX :Array[AudioStream] = [
@@ -82,10 +86,15 @@ func clear_indicators() -> void:
 	for child in legal_move_indicate_storer.get_children():
 		child.queue_free()
 	
-func _on_state_updated(state: GameStateView, event: StringName, _event_data: Dictionary) -> void:
+func _on_state_updated(state: GameStateView, event: StringName, event_data: Dictionary) -> void:
 	current_state = state
 	local_side = state.viewer
 	_apply_state(state)
+	
+	if state.phase == GamePhase.PHASE.CHOOSE_OPENING:
+		end_condition_update_overlay.display(state, event, event_data)
+		await end_condition_update_overlay.finished
+		set_opening_menu_state(true)
 	if event == &"opening_chosen":
 		set_opening_menu_state(false)
 	
@@ -98,8 +107,16 @@ func _on_state_updated(state: GameStateView, event: StringName, _event_data: Dic
 	if _current_side != current_side:
 		turn_changed.emit(current_side, local_side)
 		_current_side = current_side
-
-
+	
+	var end_condition := EndConditionCardInstance.deserialize(state.end_condition)
+	var end_condition_updated := (end_condition.instance_id) != _current_end_condition_id
+	if event == &"card_played":
+		played_card_overlay.display(state, event, event_data)
+		if end_condition_updated:
+			await played_card_overlay.finished
+			end_condition_update_overlay.display(state, event, event_data)
+	
+	_current_end_condition_id = end_condition.instance_id
 func _apply_state(state: GameStateView) -> void:
 	var game_phrase := state.phase
 	

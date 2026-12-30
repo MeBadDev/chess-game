@@ -5,18 +5,18 @@
 [ext_resource type="Shader" uid="uid://rhsfs12mdg7r" path="res://srcs/shaders/dotted_background.gdshader" id="3_5i7k8"]
 [ext_resource type="PackedScene" uid="uid://b6nxkav2wlo25" path="res://srcs/scenes/card/CardContainer.tscn" id="4_dmmvp"]
 [ext_resource type="Shader" uid="uid://bwrl6fveiykr0" path="res://srcs/shaders/blur.gdshader" id="5_5i7k8"]
-[ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/useless_tip_box.gd" id="6_5kw6m"]
+[ext_resource type="Script" uid="uid://bxeex304jki7s" path="res://srcs/scenes/game/uis/useless_tips/useless_tip_box.gd" id="6_5kw6m"]
 [ext_resource type="Texture2D" uid="uid://dc003meligcny" path="res://srcs/assets/textures/ui_icons/Purple Lighting 2nd Outline 64px.png" id="6_736cx"]
-[ext_resource type="Script" uid="uid://ujvyqibt3qdb" path="res://srcs/scenes/game/resources_display/mana_display.gd" id="6_rwlva"]
+[ext_resource type="Script" uid="uid://ujvyqibt3qdb" path="res://srcs/scenes/game/uis/mana_display/mana_display.gd" id="6_rwlva"]
 [ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="6_tvp1w"]
 [ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="7_dmmvp"]
-[ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/game/game_over_ui.gd" id="7_j2uxf"]
+[ext_resource type="Script" uid="uid://blh27fusdsgug" path="res://srcs/scenes/game/uis/game_over/game_over_ui.gd" id="7_j2uxf"]
 [ext_resource type="StyleBox" uid="uid://hkksn01o0at2" path="res://srcs/resources/style_boxes/important_panel.tres" id="7_viour"]
-[ext_resource type="PackedScene" uid="uid://bfaj4m4kccsds" path="res://srcs/scenes/game/side_display.tscn" id="9_rwlva"]
-[ext_resource type="Script" uid="uid://byk8ywbj4uow5" path="res://srcs/scenes/game/played_card_overlay.gd" id="14_7v3vh"]
+[ext_resource type="PackedScene" uid="uid://bfaj4m4kccsds" path="res://srcs/scenes/game/uis/side_display/side_display.tscn" id="9_rwlva"]
+[ext_resource type="Script" uid="uid://byk8ywbj4uow5" path="res://srcs/scenes/game/uis/played_card/played_card_overlay.gd" id="14_7v3vh"]
 [ext_resource type="PackedScene" uid="uid://be0iacxmy8uoe" path="res://srcs/scenes/card/card.tscn" id="14_rwlva"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="16_ycw82"]
-[ext_resource type="Script" uid="uid://bhqsn0kftu24a" path="res://srcs/scenes/game/end_condition_revealed_ui.gd" id="17_t4jti"]
+[ext_resource type="Script" uid="uid://bhqsn0kftu24a" path="res://srcs/scenes/game/uis/end_condition_update/end_condition_revealed_ui.gd" id="17_t4jti"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i7k8"]
 shader = ExtResource("3_5i7k8")
@@ -421,11 +421,11 @@ offset_bottom = 16.0
 grow_horizontal = 2
 color = Color(0.30588236, 0.5529412, 0.6117647, 1)
 
-[node name="EndConditionRevealUI" type="CanvasLayer" parent="." unique_id=1467863256]
+[node name="EndConditionUpdateOverlay" type="CanvasLayer" parent="." unique_id=1467863256]
 visible = false
 script = ExtResource("17_t4jti")
 
-[node name="ColorRect" type="ColorRect" parent="EndConditionRevealUI" unique_id=776797948]
+[node name="ColorRect" type="ColorRect" parent="EndConditionUpdateOverlay" unique_id=776797948]
 material = SubResource("ShaderMaterial_xrsjc")
 anchors_preset = 15
 anchor_right = 1.0
@@ -434,7 +434,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("6_tvp1w")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="EndConditionRevealUI/ColorRect" unique_id=269888183]
+[node name="VBoxContainer" type="VBoxContainer" parent="EndConditionUpdateOverlay/ColorRect" unique_id=269888183]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -448,7 +448,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="EndConditionRevealUI/ColorRect/VBoxContainer" unique_id=387021105]
+[node name="Label" type="Label" parent="EndConditionUpdateOverlay/ColorRect/VBoxContainer" unique_id=387021105]
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("7_dmmvp")
@@ -456,19 +456,19 @@ theme_override_font_sizes/font_size = 64
 text = "Win Condition Choosen!"
 horizontal_alignment = 1
 
-[node name="Card" parent="EndConditionRevealUI/ColorRect/VBoxContainer" unique_id=1833995657 instance=ExtResource("14_rwlva")]
+[node name="Card" parent="EndConditionUpdateOverlay/ColorRect/VBoxContainer" unique_id=1833995657 instance=ExtResource("14_rwlva")]
 custom_minimum_size = Vector2(300, 420)
 custom_maximum_size = Vector2(300, 420)
 propagate_maximum_size = true
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Label" parent="EndConditionRevealUI/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1833995657, 1272439061) index="0" unique_id=277040532]
+[node name="Label" parent="EndConditionUpdateOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1833995657, 1272439061) index="0" unique_id=277040532]
 custom_minimum_size = Vector2(10, 64)
 theme_override_constants/outline_size = 22
 theme_override_font_sizes/font_size = 9
 
-[node name="Label2" parent="EndConditionRevealUI/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1833995657, 684786811) index="0" unique_id=479754679]
+[node name="Label2" parent="EndConditionUpdateOverlay/ColorRect/VBoxContainer/Card/Visual/BackSide/MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" parent_id_path=PackedInt32Array(1833995657, 684786811) index="0" unique_id=479754679]
 theme_override_constants/outline_size = 13
 theme_override_font_sizes/normal_font_size = 5
 theme_override_font_sizes/bold_font_size = 5
@@ -478,7 +478,7 @@ theme_override_font_sizes/mono_font_size = 5
 text = "Card Description
 Lets see what a really long card description looks like"
 
-[node name="ProgressBar" type="ColorRect" parent="EndConditionRevealUI/ColorRect" unique_id=558788133]
+[node name="ProgressBar" type="ColorRect" parent="EndConditionUpdateOverlay/ColorRect" unique_id=558788133]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -488,7 +488,6 @@ color = Color(0.30588236, 0.5529412, 0.6117647, 1)
 
 [connection signal="mana_count_changed" from="." to="GameOverlay/ResourceOverlay/ManaDisplay" method="_on_game_mana_count_changed"]
 [connection signal="pressed" from="GameOverUI/ColorRect/MarginContainer/VBoxContainer/GameEndButton" to="GameOverUI" method="_on_game_end_button_pressed"]
-[connection signal="revealed" from="EndConditionRevealUI" to="." method="_on_selected_opening_card_revealed"]
 
 [editable path="PlayedCardOverlay/ColorRect/VBoxContainer/Card"]
-[editable path="EndConditionRevealUI/ColorRect/VBoxContainer/Card"]
+[editable path="EndConditionUpdateOverlay/ColorRect/VBoxContainer/Card"]

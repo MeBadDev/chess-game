@@ -1,24 +1,23 @@
-extends CanvasLayer
-signal revealed
+extends StateUpdateOverlay
 
 @onready var card_displayer :VisualCard = $ColorRect/VBoxContainer/Card
 @onready var title_label :Label = $ColorRect/VBoxContainer/Label
 @onready var progress_bar :ColorRect= $ColorRect/ProgressBar
-func _ready() -> void:
-	Networking.game_state_updated.connect(game_state_updated)
 
-func game_state_updated(view: GameStateView, _event: StringName, _event_data: Dictionary) -> void:
-	if view.phase != GamePhase.PHASE.CHOOSE_OPENING:
-		return
+var _is_first_reveal := true
+func display(view: GameStateView, _event: StringName, _event_data: Dictionary) -> void:
+	if _is_first_reveal:
+		title_label.text = "End Condition Selected!"
+	else:
+		title_label.text = "End Condition Updated!"
+	
+	_is_first_reveal = false
 	
 	var instance := EndConditionCardInstance.deserialize(view.end_condition)
 	var card := CardCatalog.get_end_condition(instance.type_id)
 	var params := instance.params
 	params = card.get_display_params(view, params)
 	
-	reveal(card, params)
-
-func reveal(card: Card, params: Dictionary) -> void:
 	show()
 	$ColorRect.modulate = Color.TRANSPARENT
 	progress_bar.size.x = get_viewport().get_visible_rect().size.x
@@ -38,4 +37,5 @@ func reveal(card: Card, params: Dictionary) -> void:
 
 	await tween.finished
 	hide()
-	revealed.emit()
+	
+	finished.emit()
