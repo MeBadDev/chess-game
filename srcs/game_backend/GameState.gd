@@ -20,7 +20,8 @@ const PROGRESS := GameProgress.PROGRESS
 	Piece.SIDE.BLACK: 0
 }
 
-@export_storage var _next_card_instance_id := 1
+@export_storage var _next_effect_instance_id := 1
+@export_storage var _next_end_condition_instance_id := 1
 var _rng := RandomNumberGenerator.new()
 
 func _init() -> void:
@@ -28,8 +29,8 @@ func _init() -> void:
 func add_card(type_id: StringName, instance_id := -1) -> EffectCardInstance:
 	var instance := EffectCardInstance.new()
 	if instance_id == -1:
-		instance.instance_id = _next_card_instance_id
-		_next_card_instance_id += 1
+		instance.instance_id = _next_effect_instance_id
+		_next_effect_instance_id += 1
 	else:
 		instance.instance_id = instance_id
 	instance.type_id = type_id
@@ -102,7 +103,8 @@ func create_end_condition(type_id: StringName) -> EndConditionCardInstance:
 	var instance := EndConditionCardInstance.new()
 	instance.type_id = type_id
 	instance.params = card.generate_params(self, _rng)
-	
+	instance.instance_id = _next_end_condition_instance_id
+	_next_end_condition_instance_id += 1
 	return instance
 
 

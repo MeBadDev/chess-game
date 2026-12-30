@@ -23,7 +23,7 @@ func generate_params(_game_state :GameState, _side: Piece.SIDE, _rng: RandomNumb
 	}
 
 func get_action_string() -> String:
-	return "Sacrificed half of their pawns to summon a new queen!"
+	return "Sacrificed some pawns to summon a new queen!"
 
 func get_card_id() -> StringName:
 	return "sacrifice_pawns"
