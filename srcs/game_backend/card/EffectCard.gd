@@ -16,3 +16,6 @@ func get_formated_action_string(params: Dictionary) -> String:
 
 func generate_params(_game_state :GameState, _side: Piece.SIDE, _rng: RandomNumberGenerator) -> Dictionary:
 	return {}
+
+func get_input_specs(_side: Piece.SIDE, _params: Dictionary) -> Array[CardInputSpec]:
+	return []

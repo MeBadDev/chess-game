@@ -10,6 +10,10 @@ func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, params
 			if not ChessPosition.is_valid_square(pos):
 				continue
 			
+			var piece_at_square := new_state.current_position.get_piece_at_pos(pos)
+			if piece_at_square and piece_at_square.piece_type == Piece.TYPE.KING:
+				continue
+			
 			new_state.current_position = new_state.current_position.remove_piece(pos)
 	
 	return new_state
@@ -23,7 +27,7 @@ func get_action_string() -> String:
 func get_formated_description(params: Dictionary) -> String:
 	var target_square :Vector2i = params.get("target", Vector2i.ZERO)
 	var readable_name := ChessPosition.get_readable_square_name(target_square)
-	return "Nuke %s and the surrounding 3x3 area." % mark_special(readable_name)
+	return "Nuke %s and the surrounding 3x3 area. Kings are immune to explosions." % mark_special(readable_name)
 
 func get_formated_action_string(params: Dictionary) -> String:
 	var target_square :Vector2i = params.get("target", Vector2i.ZERO)

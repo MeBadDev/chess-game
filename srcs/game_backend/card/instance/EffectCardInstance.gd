@@ -7,3 +7,11 @@ static func deserialize(data: Dictionary) -> EffectCardInstance:
 	instance.type_id = StringName(data.get("type", &""))
 	instance.params = data.get("params", {})
 	return instance
+
+
+static func deserialize_array(array: Array[Dictionary]) -> Array[EffectCardInstance]:
+	var arr : Array[EffectCardInstance] = []
+	for i in array:
+		arr.append(deserialize(i))
+	
+	return arr
