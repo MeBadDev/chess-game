@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://lc2trywmtvb1"]
+
+[ext_resource type="Material" uid="uid://dhfvyit84151v" path="res://srcs/resources/ui_background.tres" id="1_ftldc"]
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="2_1gv06"]
+[ext_resource type="Script" uid="uid://do1qpl0i1k3sn" path="res://srcs/scenes/menus/main_menu/main_menu.gd" id="2_a587a"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="3_a587a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftldc"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.56173867, 0.43449205, 0.7967112, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.37506118, 0.15632331, 0.49908602, 1)
+
+[node name="MainMenu" type="Control" unique_id=1849152797]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_1gv06")
+script = ExtResource("2_a587a")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1292188516]
+material = ExtResource("1_ftldc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.92941177, 0.96862745, 0.7411765, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=840833830]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=1973735518]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=896571354]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=991729571]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_1gv06")
+theme_override_constants/outline_size = 18
+theme_override_fonts/normal_font = ExtResource("3_a587a")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "ANARCHY CHESS"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1690753546]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer" unique_id=543455509]
+layout_mode = 2
+text = "silly thingy i made for hack club taiyaki :D"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1492516148]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="MultiplayerButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=61084388]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme = ExtResource("2_1gv06")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ftldc")
+text = "Join Multiplayer!"
+
+[node name="CatalogButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=524229133]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme = ExtResource("2_1gv06")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ftldc")
+text = "Card Catalog!"
+
+[node name="AboutButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=608734246]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme = ExtResource("2_1gv06")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ftldc")
+text = "About"
+
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2/CatalogButton" to="." method="_on_catalog_button_pressed"]
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2/AboutButton" to="." method="_on_about_button_pressed"]

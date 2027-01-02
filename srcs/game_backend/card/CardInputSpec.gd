@@ -38,11 +38,11 @@ func serialize() -> Dictionary:
 
 static func deserialize(data: Dictionary) -> CardInputSpec:
 	var spec := CardInputSpec.new()
-	spec.type = data.get("type", -1)
+	spec.type = data.get("type", Type.NONE)
 	spec.prompt = data.get("prompt", "") 
 	spec.min_select_count = data.get("min_count", 1)
 	spec.max_select_count = data.get("max_count", 1)
-	spec.selection_filter = data.get("filter", -1)
+	spec.selection_filter = data.get("filter", SelectionFilter.BOTH)
 	spec.allowed_piece_types = data.get("allowed_piece_types", [])
 	
 	return spec

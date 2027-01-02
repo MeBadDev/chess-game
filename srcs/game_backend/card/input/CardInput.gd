@@ -9,7 +9,9 @@ var SELECTION_TYPE: Dictionary[CardInputSpec.Type, Variant] = {
 	CardInputSpec.Type.SQUARE: TYPE_VECTOR2I,
 	CardInputSpec.Type.BOARD_PIECE_ID: TYPE_INT,
 	CardInputSpec.Type.HAND_CARD: TYPE_INT,
-	CardInputSpec.Type.EFFECT_CARD_TYPE: TYPE_STRING_NAME
+	CardInputSpec.Type.EFFECT_CARD_TYPE: TYPE_STRING_NAME,
+	CardInputSpec.Type.KNOWN_END_CONDITION: TYPE_INT,
+	CardInputSpec.Type.END_CONDITION_TYPES: TYPE_STRING_NAME
 }
 
 func select(obj: Variant) -> void:
@@ -30,7 +32,7 @@ func remove_from_selection(obj: Variant) -> void:
 	_selected.erase(obj)
 
 func get_selected() -> Array:
-	return _selected
+	return _selected.duplicate()
 
 func is_valid(view: GameStateView) -> bool:
 
@@ -108,8 +110,12 @@ static func deserialize(data: Dictionary) -> CardInput:
 	)
 	
 	var input := create(specs)
-	input._selected = data.get("selection")
-	
+	var selections :Array[Variant] = data.get("selection")
+	var seen := []
+	for item: Variant in selections:
+		if item in seen:
+			continue
+		seen.append(item)
 	return input
 
 func is_card_in_hand(card_id: int, hand: Array[Dictionary]) -> bool:

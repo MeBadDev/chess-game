@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dpmg4g5047dgc"]
+
+[ext_resource type="Theme" uid="uid://b0yfyiamluxj4" path="res://srcs/resources/ui_theme.tres" id="1_j5f8t"]
+[ext_resource type="Material" uid="uid://dhfvyit84151v" path="res://srcs/resources/ui_background.tres" id="1_vbkux"]
+[ext_resource type="FontFile" uid="uid://duie6jdkxts2b" path="res://srcs/assets/fonts/Darumadrop_One/DarumadropOne-Regular.ttf" id="3_v2y7s"]
+
+[node name="CatalogDisplayer" type="Control" unique_id=593287514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_j5f8t")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=772717828]
+material = ExtResource("1_vbkux")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.92941177, 0.96862745, 0.7411765, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=2024357938]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -17.5
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=328306590]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_v2y7s")
+theme_override_font_sizes/font_size = 48
+text = "Card Catalog!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer" unique_id=1771646864]
+layout_mode = 2

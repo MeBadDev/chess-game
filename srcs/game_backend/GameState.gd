@@ -19,6 +19,7 @@ const PROGRESS := GameProgress.PROGRESS
 	Piece.SIDE.WHITE: 0,
 	Piece.SIDE.BLACK: 0
 }
+@export_storage var appeared_end_condition :Array[int]
 
 @export_storage var _next_effect_instance_id := 1
 @export_storage var _next_end_condition_instance_id := 1
@@ -105,6 +106,8 @@ func create_end_condition(type_id: StringName) -> EndConditionCardInstance:
 	instance.params = card.generate_params(self, _rng)
 	instance.instance_id = _next_end_condition_instance_id
 	_next_end_condition_instance_id += 1
+	
+	
 	return instance
 
 
