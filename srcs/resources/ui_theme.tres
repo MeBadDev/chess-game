@@ -118,6 +118,39 @@ content_margin_right = 2.0
 content_margin_bottom = 2.0
 bg_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fx31q"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.52156866, 0.78039217, 0.6039216, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.27450982, 0.4745098, 0.34117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ui2j"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.19059175, 0.34205827, 0.24005175, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14xeh"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.27588275, 0.47491252, 0.34288955, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u8yg"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.77544427, 0.9311152, 0.8192817, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ux0ev"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -185,5 +218,11 @@ PopupMenu/styles/panel = SubResource("StyleBoxFlat_tb8o1")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_mch4r")
 RichTextLabel/colors/font_outline_color = Color(0.07058824, 0.20392157, 0.34509805, 1)
 RichTextLabel/constants/outline_size = 24
+TabContainer/colors/font_selected_color = Color(0.95, 0.95, 0.95, 1)
+TabContainer/colors/font_unselected_color = Color(0.14699247, 0.2741519, 0.19020718, 1)
+TabContainer/styles/panel = SubResource("StyleBoxFlat_fx31q")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_2ui2j")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_14xeh")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_7u8yg")
 TextEdit/styles/normal = SubResource("StyleBoxFlat_ux0ev")
 Tree/styles/panel = SubResource("StyleBoxFlat_juw53")

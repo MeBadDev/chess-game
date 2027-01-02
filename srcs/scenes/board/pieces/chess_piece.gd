@@ -54,7 +54,9 @@ const PIECE_TEXTURE := {
 			Piece.TYPE.BISHOP: preload("res://srcs/assets/textures/pieces/Black/Bishop Black Outline 288px.png"),
 			Piece.TYPE.QUEEN: preload("res://srcs/assets/textures/pieces/Black/Queen Black Outline 288px.png"),
 			Piece.TYPE.KING: preload("res://srcs/assets/textures/pieces/Black/King Black Outline 288px.png"),
-		}
+		},
+	Piece.SIDE.NEITHER:{
+		Piece.TYPE.DUCK: preload('res://srcs/assets/textures/pieces/brick.png')}
 }
 
 func _ready() -> void:

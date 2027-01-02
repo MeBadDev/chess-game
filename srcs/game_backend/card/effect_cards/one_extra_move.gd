@@ -12,7 +12,7 @@ func get_card_name() -> String:
 	return "Extra Move!"
 
 func get_card_description() -> String:
-	return "prototype card, gives you one more move"
+	return "Gives you one more Chess Move!"
 
 func get_mana_cost() -> int:
 	return 1

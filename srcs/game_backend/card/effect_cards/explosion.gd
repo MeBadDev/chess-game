@@ -1,5 +1,7 @@
 extends EffectCard
 
+
+
 func activate(game_state: GameState, side: Piece.SIDE = Piece.SIDE.WHITE, params := {}, _targets: Dictionary = {}) -> GameState:
 	var target_square :Vector2i = params.get("target", Vector2i.ZERO)
 	
@@ -35,7 +37,7 @@ func get_formated_action_string(params: Dictionary) -> String:
 	
 	return "nuked %s!" % readable_name
 func get_card_description() -> String:
-	return "w"
+	return "Nuke a random 3x3 area! Kings are immune to explosions so you can't instant win :)"
 
 func get_card_id() -> StringName:
 	return "nuke_random_square"
@@ -52,3 +54,6 @@ func generate_params(_game_state :GameState, _side: Piece.SIDE, _rng: RandomNumb
 	return {
 		"target": target_square
 	}
+
+func get_card_texture() -> Texture2D:
+	return preload('res://srcs/assets/textures/cursor/kenney_cursor-pack/Vector/Outline/tool_bomb.svg')

@@ -105,5 +105,6 @@ theme = ExtResource("2_1gv06")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ftldc")
 text = "About"
 
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2/MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
 [connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2/CatalogButton" to="." method="_on_catalog_button_pressed"]
 [connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2/AboutButton" to="." method="_on_about_button_pressed"]

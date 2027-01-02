@@ -9,7 +9,7 @@ func check(_game_state: GameState, params :Dictionary) -> GameProgress.PROGRESS:
 	return GameProgress.PROGRESS.CONTINUE
 
 func get_card_name() -> String:
-	return "e"
+	return "Force Draw!"
 
 func generate_params(_game_state: GameState, _rng: RandomNumberGenerator) -> Dictionary:
 	return {
@@ -18,11 +18,11 @@ func generate_params(_game_state: GameState, _rng: RandomNumberGenerator) -> Dic
 	}
 
 func get_card_description() -> String:
-	return "Force a draw after a set number of turns!"
+	return "Force a draw in %s moves!" % mark_special("random int between 5 and 15")
 
 func get_formated_description(params: Dictionary) -> String:
-	var turns_left :int = params.get("turns_left", 0)
-	return "Forced draw in %s moves!" % mark_special(str(turns_left))
+	var turns_left :int = params.get("turns_left", 5)
+	return "Forced draw in %s moves! this card was made purely to annoy ur opponent if they're winning :)" % mark_special(str(turns_left))
 
 func get_display_params(state_view: GameStateView, params: Dictionary) -> Dictionary:
 	var display_param := params.duplicate(true)
@@ -34,9 +34,12 @@ func get_display_params(state_view: GameStateView, params: Dictionary) -> Dictio
 
 func get_formatted_name(params: Dictionary) -> String:
 	var turns :int = int(params.get("turns", 10))
-	return "Stalemate in %d!" % turns
+	return "Draw in %d!" % turns
 func get_card_id() -> StringName:
 	return "force_stop_in_10"
 
 func get_end_message(_side_won: Piece.SIDE, params: Dictionary) -> String:
 	return "Forced draw after %s moves, LMAO" % params.get("turns")
+
+func get_card_texture() -> Texture2D:
+	return preload('res://srcs/assets/textures/cursor/kenney_cursor-pack/Vector/Outline/progress_CW_50.svg')

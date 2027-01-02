@@ -6,7 +6,7 @@ signal card_play_requested(instance_id: int)
 @onready var input_blocker := $InputBlocker
 
 var currently_visible := false
-var card_scene := preload("res://srcs/scenes/card/card.tscn")
+var card_scene :PackedScene= load("res://srcs/scenes/card/card.tscn")
 
 
 func _ready() -> void:
